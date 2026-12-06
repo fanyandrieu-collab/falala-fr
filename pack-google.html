@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pack Google · vos informations · FALALA</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@700;900&display=swap">
+<style>
+:root{--papier:#EEE8E2;--encre:#101010;--rouge:#D7362C;--jaune:#FFD23F;--vert:#1EA672;--indigo:#4A37E3;--blanc:#fff;
+--f-body:'Space Grotesk',system-ui,sans-serif;--f-cond:'Anton',Impact,sans-serif;--f-display:'Unbounded','Arial Black',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--encre);font-family:var(--f-body);font-size:17px;line-height:1.5}
+header{padding:28px 20px 8px;max-width:760px;margin:auto}
+.logo{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:900;font-size:22px;text-decoration:none;color:var(--encre)}
+.logo b{background:var(--rouge);color:#fff;padding:2px 8px;transform:rotate(-6deg);display:inline-block}
+main{max-width:760px;margin:auto;padding:8px 20px 60px}
+h1{font-family:var(--f-cond);font-size:clamp(38px,8vw,64px);line-height:1;margin:18px 0 10px;text-transform:uppercase}
+.intro{font-size:18px;margin:0 0 24px}
+.bloc{background:var(--blanc);border:2px solid var(--encre);box-shadow:5px 5px 0 var(--encre);padding:22px;margin:0 0 26px}
+.bloc h2{font-family:var(--f-display);font-size:18px;margin:0 0 14px;display:flex;gap:10px;align-items:center}
+.bloc h2 span{background:var(--jaune);border:2px solid var(--encre);border-radius:50%;width:34px;height:34px;display:inline-grid;place-items:center;font-size:15px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+label small{font-weight:400;color:#4d4a45;display:block}
+input,textarea,select{width:100%;font:inherit;padding:12px;border:2px solid var(--encre);background:#fff;border-radius:0}
+textarea{min-height:90px}
+.radios label{font-weight:400;display:flex;gap:8px;align-items:center;margin:6px 0}
+.radios input{width:auto}
+button{font-family:var(--f-display);font-weight:900;font-size:18px;background:var(--rouge);color:#fff;border:2px solid var(--encre);box-shadow:5px 5px 0 var(--encre);padding:16px 26px;cursor:pointer;width:100%}
+button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--encre)}
+.cache{position:absolute;left:-5000px}
+.note{font-size:15px;color:#4d4a45;margin-top:14px}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/"><b>FA</b>LALA</a></header>
+<main>
+<h1>Votre Pack Google</h1>
+<p class="intro">Merci pour votre commande&nbsp;! Remplissez ce formulaire (10 minutes). Avec vos réponses, je prépare votre fiche Google, prête en 48&nbsp;h ouvrées.</p>
+
+<form name="pack-google" id="pack-form" method="POST" action="merci-pack.html">
+<input type="hidden" name="form-name" value="pack-google">
+<p class="cache"><label>Ne pas remplir <input name="adresse-web"></label></p>
+
+<div class="bloc"><h2><span>1</span>Vous</h2>
+<label for="commerce">Nom du commerce</label><input id="commerce" name="commerce" required>
+<label for="contact">Votre prénom</label><input id="contact" name="contact" required>
+<label for="email">Email</label><input id="email" type="email" name="email" required>
+<label for="telephone">Téléphone</label><input id="telephone" type="tel" name="telephone" required>
+<label for="adresse">Adresse du commerce</label><input id="adresse" name="adresse" required>
+<label for="ville">Ville</label><input id="ville" name="ville" required>
+</div>
+
+<div class="bloc"><h2><span>2</span>Votre commerce</h2>
+<label for="activite">Votre activité, en quelques mots<small>Ex. : boulangerie bio, salon de coiffure, bar à vin…</small></label><input id="activite" name="activite" required>
+<label for="points_forts">Ce que vos clients préfèrent chez vous</label><textarea id="points_forts" name="points_forts" required></textarea>
+<label for="zone">D'où viennent vos clients&nbsp;?<small>Ex. : Vannes et le golfe, quartier de la gare…</small></label><input id="zone" name="zone">
+<label for="site">Votre site ou vos réseaux<small>Facultatif</small></label><input id="site" name="site">
+</div>
+
+<div class="bloc"><h2><span>3</span>Votre fiche Google</h2>
+<label for="fiche_google">Lien de votre fiche Google<small>Facultatif. Si vous ne l'avez pas, je la retrouve.</small></label><input id="fiche_google" name="fiche_google">
+<div class="radios"><label style="font-weight:700">Avez-vous accès à votre fiche&nbsp;?</label>
+<label><input type="radio" name="acces_google" value="Oui, je peux me connecter" required> Oui, je peux me connecter</label>
+<label><input type="radio" name="acces_google" value="Non ou je ne sais pas"> Non, ou je ne sais pas</label>
+<label><input type="radio" name="acces_google" value="Pas encore de fiche"> Je n'ai pas encore de fiche</label></div>
+</div>
+
+<div class="bloc"><h2><span>4</span>Vos horaires</h2>
+<label for="horaires">Horaires habituels</label><textarea id="horaires" name="horaires" required></textarea>
+<label for="horaires_fetes">Horaires pendant les fêtes</label><textarea id="horaires_fetes" name="horaires_fetes"></textarea>
+<label for="fermetures">Fermetures prévues (congés…)</label><input id="fermetures" name="fermetures">
+</div>
+
+<div class="bloc"><h2><span>5</span>Photos et avis</h2>
+<label for="photos">Vos photos<small>Où les trouver (lien Google Drive, WeTransfer…) ou « je les envoie par email ».</small></label><input id="photos" name="photos">
+<label for="avis_sensible">Un avis Google vous embête&nbsp;?<small>Facultatif. Racontez-moi le contexte, je vous proposerai une réponse avant de publier.</small></label><textarea id="avis_sensible" name="avis_sensible"></textarea>
+<div class="radios"><label style="font-weight:700">Avec vos clients, vous dites…</label>
+<label><input type="radio" name="vouvoiement" value="vous" checked> vous</label>
+<label><input type="radio" name="vouvoiement" value="tu"> tu</label></div>
+<label for="signature">Signature des réponses aux avis<small>Ex. : « Marie, de la Boulangerie du Port »</small></label><input id="signature" name="signature">
+</div>
+
+<button type="submit">Envoyer mes informations</button>
+<p class="note">Vos réponses servent seulement à préparer votre fiche Google. Une question&nbsp;? <a href="mailto:contact@falala.fr">contact@falala.fr</a></p>
+</form>
+<script>
+(() => {
+  const form = document.getElementById('pack-form');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (form.elements['adresse-web'].value) { location.href = 'merci-pack.html'; return; }
+    const btn = form.querySelector('button, [type=submit]'); if (btn) btn.disabled = true;
+    // envoi direct à la machine Make (FAB 08)
+    fetch('https://hook.eu1.make.com/865rfeu97dig4s9m7j0vw98ulpsvdv4h', {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:(() => { const fd = new FormData(form), p = new URLSearchParams(); p.append('form_name','pack-google'); for (const [k,v] of fd) if (k !== 'form-name' && k !== 'adresse-web') p.append('data['+k+']', v); return p.toString(); })()})
+      .then(() => { location.href = 'merci-pack.html'; })
+      .catch(() => { alert("Oups, l'envoi n'a pas marché. Réessayez dans un instant."); if (btn) btn.disabled = false; });
+  });
+})();
+</script>
+
+</main>
+</body>
+</html>
