@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Les solutions · FALALA</title>
+<title>Les offres · FALALA</title>
 <meta name="description" content="Visibilité des commerçants, artisans et TPE : Google, Instagram, les avis. Diagnostic gratuit en 3 minutes.">
 <link rel="canonical" href="https://falala.fr/solutions">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://falala.fr/solutions">
-<meta property="og:title" content="FALALA · Vous êtes FAbuleux">
+<meta property="og:title" content="Les offres · FALALA">
 <meta property="og:description" content="Vos clients vous cherchent. On s'assure qu'ils vous trouvent. Diagnostic gratuit en 3 minutes.">
 <meta property="og:image" content="https://falala.fr/image-partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -31,6 +31,46 @@
 .card .det summary::-webkit-details-marker{display:none}
 .card .det summary::after{content:" +"}
 .card .det[open] summary::after{content:" −"}
+
+.nav-offres{font:700 15px var(--f-body);color:var(--fg);text-decoration:none;padding:0 6px;white-space:nowrap}
+.nav-offres:hover,.nav-offres[aria-current]{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:600px){.nav-offres{display:none}}
+.plus{font-weight:700;font-size:15px;color:inherit;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+.plus::after{content:" →"}
+.detail{padding-block:clamp(48px,6vw,80px)}
+.detail h2.big{margin-bottom:clamp(20px,3vw,36px)}
+.dt{background:var(--blanc);color:var(--encre);border:2px solid var(--encre);border-radius:24px;box-shadow:4px 4px 0 var(--encre);padding:clamp(20px,3vw,34px);margin-top:28px;scroll-margin-top:90px}
+.dt-tete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;padding-bottom:16px;border-bottom:2px dashed var(--encre)}
+.dt-tete .lvl{display:inline-block;font-family:var(--f-cond);font-size:14px;letter-spacing:.14em;text-transform:uppercase;border:2px solid var(--encre);border-radius:999px;padding:3px 12px;background:var(--c,var(--soleil));margin-bottom:8px}
+.dt h3{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(24px,3vw,38px);line-height:1;margin:0}
+.dt .dt-px{font-family:var(--f-display);font-weight:900;font-size:clamp(22px,2.6vw,32px);line-height:1.1;text-align:right}
+.dt .dt-px small{display:block;font-family:var(--f-body);font-weight:700;font-size:14px}
+.dt-intro{margin:16px 0 0;font-size:17px;max-width:760px}
+.dt-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;margin-top:20px}
+.dt-cols h4{font-family:var(--f-cond);font-weight:400;font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+.dt-cols ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:15.5px;line-height:1.45}
+.dt-temps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 0;padding:0;list-style:none}
+.dt-temps li{border:2px solid var(--encre);border-radius:16px;padding:12px 14px;font-size:14.5px;line-height:1.4;background:color-mix(in srgb,var(--c,var(--rouge)) 14%,var(--blanc))}
+.dt-temps b{display:block;font-family:var(--f-cond);font-weight:400;letter-spacing:.1em;text-transform:uppercase;font-size:14px}
+.dt-pied{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:22px;padding-top:16px;border-top:2px dashed var(--encre);font-size:14.5px}
+.dt-pied .btn{background:var(--encre);color:var(--blanc)}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:8px}
+.opt{background:var(--blanc);color:var(--encre);border:2px dashed var(--encre);border-radius:20px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.opt svg{width:34px;height:34px}
+.opt b{font-family:var(--f-display);font-weight:900;font-size:18px;line-height:1.1}
+.opt p{margin:0;font-size:14.5px;line-height:1.45;flex:1}
+.opt .sd{font-family:var(--f-cond);letter-spacing:.12em;text-transform:uppercase;font-size:14px;border-top:2px dashed var(--encre);padding-top:8px}
+.choix{width:100%;border-collapse:separate;border-spacing:0;background:var(--blanc);color:var(--encre);border:2px solid var(--encre);border-radius:20px;overflow:hidden;font-size:15px;margin-top:8px}
+.choix th,.choix td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:2px solid color-mix(in srgb,var(--encre) 15%,transparent)}
+.choix tr:last-child td{border-bottom:0}
+.choix th{font-family:var(--f-cond);font-weight:400;letter-spacing:.1em;text-transform:uppercase;font-size:14px;background:var(--soleil)}
+.choix td:first-child{font-weight:700}
+.mentions-tva{margin:20px 0 0;font-size:13.5px;color:var(--fg-doux)}
+@media (max-width:900px){.dt-cols{grid-template-columns:1fr}.dt-temps{grid-template-columns:repeat(2,minmax(0,1fr))}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.dt-temps,.opts{grid-template-columns:1fr}.dt .dt-px{text-align:left}
+  .choix thead{display:none}.choix,.choix tbody,.choix tr,.choix td{display:block;width:100%}
+  .choix tr{border-bottom:2px solid color-mix(in srgb,var(--encre) 15%,transparent);padding:10px 0}.choix td{border:0;padding:3px 14px}
+  .choix td[data-l]::before{content:attr(data-l) " : ";font-family:var(--f-cond);letter-spacing:.08em;text-transform:uppercase;font-size:13px}}
 </style>
 <style>
 /* Affiche typographique : les mots font la mise en page, des formes remplacent des lettres,
@@ -558,6 +598,7 @@ body.menu-ouvert{overflow:hidden}
       <span class="fa">FA</span><span class="bu">LALA</span><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star5"/></svg>
     </a>
     <nav aria-label="Navigation principale">
+      <a class="nav-offres" href="solutions.html" aria-current="page">Les offres</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Menu</span></button>
       <button class="mode" id="son" type="button" aria-pressed="true" aria-label="Couper le son de la bille"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><g class="ondes" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></g><path class="barre" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"/></svg></button>
       <button class="mode" id="mode" type="button" aria-label="Passer en mode clair"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg></button>
@@ -573,11 +614,13 @@ body.menu-ouvert{overflow:hidden}
   </div>
   <div class="wrap m-grid">
     <div>
-      <h2>Les solutions</h2>
+      <h2>Les offres</h2>
       <ul>
+        <li><a href="#offres"><span><span class="m-dot" style="background:var(--fluo-citron)"></span><b>Toutes les offres</b><span class=q>Prix, contenu, délais</span></span><small>→</small></a></li>
+        <li><a href="#options"><span><span class="m-dot" style="background:var(--rose)"></span><b>Les options</b><span class=q>Stories animées, vidéos, site plus complet</span></span><small>sur devis</small></a></li>
         <li><a href="#offre-diagnostic"><span><span class="m-dot" style="background:var(--blanc)"></span><b>Diagnostic gratuit</b><span class=q>« Par où commencer ? »</span></span><small>0 €</small></a></li>
-        <li><a href="#offre-google"><span><span class="m-dot" style="background:var(--soleil)"></span><b>Standard</b><span class=q>Pack Google · « On ne me trouve pas »</span></span><small>99 €</small></a></li>
-        <li><a href="#offre-suivi"><span><span class="m-dot" style="background:var(--rouge)"></span><b>Intermédiaire</b><span class=q>Pack Google + suivi · « Je n’ai pas le temps »</span></span><small>99 € puis 79 €/mois</small></a></li>
+        <li><a href="#offre-google"><span><span class="m-dot" style="background:var(--soleil)"></span><b>Standard</b><span class=q>Pack Google · « On ne me trouve pas »</span></span><small>79 €</small></a></li>
+        <li><a href="#offre-suivi"><span><span class="m-dot" style="background:var(--rouge)"></span><b>Intermédiaire</b><span class=q>Mise à neuf + Plan FAbuleux · « Je n’ai pas le temps »</span></span><small>990 € puis 129 €/mois</small></a></li>
         <li><a href="#forfait"><span><span class="m-dot" style="background:var(--encre)"></span><b>Premium</b><span class=q>Forfait complet · « Je veux tout remettre à zéro »</span></span><small>1 990 €</small></a></li>
         <li><a href="#sur-mesure"><span><span class="m-dot" style="background:var(--lilas)"></span><b>Outils sur mesure</b><span class=q>À part : devis, relances, rendez-vous</span></span><small>sur devis</small></a></li>
       </ul>
@@ -611,8 +654,8 @@ body.menu-ouvert{overflow:hidden}
   <section class="hero sol-hero" data-way="0.08,46px 0.975,0.97">
     <svg class="fl" style="--d:2.2;--r:160;left:74%;top:10%;width:min(22vw,240px);height:min(22vw,240px);color:var(--rouge);opacity:.9"><use href="#s-burst"/></svg>
     <div class="wrap">
-      <p class="frame cap"><span>Toutes les solutions FALALA</span></p>
-      <h1>Toutes les<br><span class="w">solutions</span></h1>
+      <p class="frame cap"><span>Les offres FALALA</span></p>
+      <h1>Les<br><span class="w">offres</span></h1>
       <p><b>On vous enlève le stress de la visibilité.</b> On remet votre image au propre, une fois pour toutes. Puis la machine la fait vivre pour vous. Tout est détaillé ici&nbsp;: contenu, délai, conditions.</p>
       <a class="btn" href="#diagnostic">Mon diagnostic gratuit</a>
     </div>
@@ -635,11 +678,87 @@ body.menu-ouvert{overflow:hidden}
       </article>
       <p class="puis">Puis, 3 niveaux&nbsp;:</p>
       <div class="cards tiers">
-        <article id="offre-google" class="card tilt" style="--bg:var(--soleil);--pat:conic-gradient(var(--encre) 25%,var(--blanc) 0 50%,var(--encre) 0 75%,var(--blanc) 0) 0 0/16px 16px"><span class="lvl">Standard</span><span class="cap">«&nbsp;On ne me trouve pas&nbsp;»</span><h3>Le Pack Google</h3><div class="px2"><span class="px">99&nbsp;€ <small>une fois</small></span></div><ul><li>Fiche Google complète : description, catégories, horaires, photos</li><li>Horaires des fêtes et fermetures</li><li>3 posts Google prêts</li><li>5 réponses types aux avis</li><li>QR code pour récolter des avis</li></ul><p class="cond"><b>Délai</b> 48 h ouvrées<br><b>Conditions</b> prix fixe, payé à la commande<br><b>Option</b> visuel des fêtes +49 €</p><a class="btn small" href="#diagnostic" data-offre="pack">Je le veux</a></article>
-        <article id="offre-suivi" class="card tilt dk" style="--bg:var(--rouge);--pat:repeating-linear-gradient(-45deg,var(--encre) 0 8px,var(--blanc) 8px 16px)"><span class="lvl">Intermédiaire</span><span class="cap">«&nbsp;Je n'ai pas le temps&nbsp;»</span><h3>Pack Google + suivi</h3><div class="px2"><span class="px">99&nbsp;€ <small>une fois</small></span><span class="puis-mois">puis <b>79&nbsp;€</b> / mois</span></div><ul><li><b>Au départ (99 € une fois)</b> : tout le Pack Google</li><li><b>Puis chaque mois (79 €)</b> : vous envoyez une photo par email, vous recevez votre post prêt</li><li>4 posts Google par mois</li><li>Réponses à vos avis prêtes</li><li>Horaires et photos tenus à jour</li><li>Votre « avant / après » du mois</li></ul><p class="cond"><b>Délai</b> Pack Google en 48 h, puis le suivi démarre<br><b>Conditions</b> 99 € à la commande ; suivi 3 mois minimum, puis sans engagement (préavis 1 mois)</p><a class="btn small" href="#diagnostic" data-offre="accomp">En parler</a></article>
-        <article id="forfait" class="card tilt dk prem" style="--bg:var(--encre);--pat:radial-gradient(circle,var(--encre) 0 4px,transparent 4.5px) 0 0/16px 16px,var(--fluo-citron)"><span class="lvl">Premium</span><span class="cap">«&nbsp;Je veux tout remettre à zéro&nbsp;»</span><h3>Le forfait complet</h3><div class="px2"><span class="px"><s>2&nbsp;236&nbsp;€</s> 1&nbsp;990&nbsp;€ <small>une fois</small></span><span class="puis-mois">puis <b>79&nbsp;€</b> / mois si vous continuez</span></div><ul><li>Le Pack Google</li><li>Votre pack de marque : votre histoire en une phrase, charte (logo, couleurs, typos, ton), site vitrine jusqu'à 5 pages, 12 posts prêts à publier</li><li>3 mois de suivi inclus (photo par email, post prêt)</li></ul><p class="cond"><b>Délai</b> environ 4 semaines<br><b>Conditions</b> sur devis, 50&nbsp;% d'acompte à la commande, solde à la livraison</p><a class="btn small" href="#diagnostic" data-offre="accomp">En parler</a></article>
+        <article id="offre-google" class="card tilt" style="--bg:var(--soleil);--pat:conic-gradient(var(--encre) 25%,var(--blanc) 0 50%,var(--encre) 0 75%,var(--blanc) 0) 0 0/16px 16px"><span class="lvl">Standard</span><span class="cap">«&nbsp;On ne me trouve pas&nbsp;»</span><h3>Le Pack Google</h3><div class="px2"><span class="px">79&nbsp;€ <small>une fois</small></span></div><ul><li>Fiche Google complète : description, catégories, horaires, photos</li><li>Horaires des fêtes et fermetures</li><li>3 posts Google prêts</li><li>5 réponses types aux avis</li><li>QR code pour récolter des avis</li></ul><p class="cond"><b>Délai</b> 48 h ouvrées<br><b>Conditions</b> prix fixe, payé à la commande<br><b>Option</b> visuel des fêtes +49 €</p><a class="plus" href="#detail-google">En savoir plus</a><a class="btn small" href="#diagnostic" data-offre="pack">Je le veux</a></article>
+        <article id="offre-suivi" class="card tilt dk" style="--bg:var(--rouge);--pat:repeating-linear-gradient(-45deg,var(--encre) 0 8px,var(--blanc) 8px 16px)"><span class="lvl">Intermédiaire</span><span class="cap">«&nbsp;Je n'ai pas le temps&nbsp;»</span><h3>Mise à neuf + Plan FAbuleux</h3><div class="px2"><span class="px">990&nbsp;€ <small>une fois</small></span><span class="puis-mois">puis <b>129&nbsp;€</b> / mois</span></div><ul><li><b>La mise à neuf (990 € une fois)</b> : votre fiche Google refaite, une mini-charte à partir de votre logo, 10 modèles de posts, le plan de vos 3 premiers mois</li><li><b>Puis le Plan FAbuleux (129 € par mois)</b> : un objectif par trimestre, un thème par mois</li><li>8 posts prêts par mois (2 par semaine)</li><li>1 actu Google par mois</li><li>Votre bilan « Votre mois FAbuleux » : appels, itinéraires, clics et avis, comparés à votre point de départ</li></ul><p class="cond"><b>Conditions</b> 990 € à la commande ; Plan FAbuleux 3 mois minimum, puis sans engagement</p><a class="plus" href="#detail-suivi">En savoir plus</a><a class="btn small" href="#diagnostic" data-offre="accomp">En parler</a></article>
+        <article id="forfait" class="card tilt dk prem" style="--bg:var(--encre);--pat:radial-gradient(circle,var(--encre) 0 4px,transparent 4.5px) 0 0/16px 16px,var(--fluo-citron)"><span class="lvl">Premium</span><span class="cap">«&nbsp;Je veux tout remettre à zéro&nbsp;»</span><h3>Le forfait complet</h3><div class="px2"><span class="px">1&nbsp;990&nbsp;€ <small>une fois</small></span><span class="puis-mois">puis <b>129&nbsp;€</b> / mois</span></div><ul><li>Le Pack Google</li><li>Votre pack de marque : votre histoire en une phrase, charte (logo, couleurs, typos, ton), un site d'une page clair (plus de pages : sur devis), 12 posts prêts à publier</li><li>3 mois de Plan FAbuleux inclus</li></ul><p class="cond"><b>Délai</b> environ 4 semaines<br><b>Conditions</b> sur devis, 50&nbsp;% d'acompte à la commande, solde à la livraison</p><a class="plus" href="#detail-forfait">En savoir plus</a><a class="btn small" href="#diagnostic" data-offre="accomp">En parler</a></article>
       </div>
-      <div class="sur-mesure" id="sur-mesure"><div><span class="lvl">À part</span><b>Des outils sur mesure</b><span>No-code et IA, pour gagner du temps : devis, relances, prises de rendez-vous. Sur devis, après un diagnostic temps gratuit.</span></div><a class="btn small" href="#diagnostic" data-offre="accomp">En parler</a></div>
+      <div class="sur-mesure" id="sur-mesure"><div><span class="lvl">À part</span><b>Des outils sur mesure</b><span>No-code et IA, pour gagner du temps : devis, relances, prises de rendez-vous. Sur devis, après un diagnostic temps gratuit.</span></div><a class="btn small" href="#options">Voir les options</a></div>
+    </div>
+  </section>
+
+
+  <section class="detail" id="detail">
+    <div class="wrap">
+      <h2 class="big">En savoir<br><span class="w">plus</span></h2>
+
+      <article class="dt" id="detail-google" style="--c:var(--soleil)">
+        <div class="dt-tete"><div><span class="lvl">Standard</span><h3>Le Pack Google</h3></div><p class="dt-px">79&nbsp;€<small>une fois · prêt en 48&nbsp;h ouvrées</small></p></div>
+        <p class="dt-intro">Pour être trouvé sur Google et donner envie de venir, vite et pour pas cher.</p>
+        <div class="dt-cols">
+          <div><h4>Ce qui est inclus</h4><ul><li>Votre fiche remise au propre&nbsp;: description, catégories, services</li><li>Horaires, horaires des fêtes, fermetures</li><li>Photos rangées et mises en avant</li><li>3 posts Google prêts</li><li>5 réponses types à vos avis</li><li>Un lien et un QR code pour demander des avis</li></ul></div>
+          <div><h4>Ce que vous faites</h4><ul><li>Un formulaire de 10 minutes</li><li>Vous ajoutez FALALA comme gestionnaire de votre fiche (on vous guide)</li><li>Vous envoyez quelques photos</li></ul></div>
+          <div><h4>Ce que vous recevez</h4><ul><li>Une fiche Google complète</li><li>Un email «&nbsp;Voici votre fiche&nbsp;» avec l'avant / après</li><li>7 jours plus tard, une demande d'avis envoyée toute seule</li></ul></div>
+        </div>
+        <div class="dt-pied"><span><b>Option</b> visuel des fêtes +49&nbsp;€ · payé à la commande</span><a class="btn small" href="#diagnostic" data-offre="pack">Je le veux</a></div>
+      </article>
+
+      <article class="dt" id="detail-suivi" style="--c:var(--rouge)">
+        <div class="dt-tete"><div><span class="lvl" style="color:var(--blanc)">Intermédiaire</span><h3>Mise à neuf<br>+ Plan FAbuleux</h3></div><p class="dt-px">990&nbsp;€ une fois<small>puis 129&nbsp;€ / mois · 3 mois minimum</small></p></div>
+        <p class="dt-intro">Pour ceux qui n'ont pas le temps&nbsp;: on remet tout au propre une fois, puis on vous prépare chaque mois de quoi faire vivre votre commerce.</p>
+        <div class="dt-cols">
+          <div><h4>1. La mise à neuf · 990&nbsp;€</h4><ul><li>Le Pack Google complet</li><li>Une mini-charte à partir de votre logo&nbsp;: couleurs, polices, ton</li><li>10 modèles de posts à vos couleurs</li><li>Le plan de vos 3 premiers mois&nbsp;: objectif et calendrier</li><li>Environ 2 semaines</li></ul></div>
+          <div><h4>2. Le Plan FAbuleux · 129&nbsp;€/mois</h4><ul><li>Un objectif tous les 3 mois&nbsp;: se faire trouver, faire venir ou faire revenir</li><li>Un thème par mois, lié à votre saison</li><li>8 posts prêts par mois (2 par semaine)</li><li>1 actu Google par mois</li><li>Chaque nouvel avis Google reçoit sa réponse, écrite dans votre ton</li></ul></div>
+          <div><h4>Votre bilan chaque mois</h4><ul><li>«&nbsp;Votre mois FAbuleux&nbsp;»&nbsp;: de vrais chiffres</li><li>Appels, itinéraires, clics vers votre site, avis</li><li>Toujours comparés à votre point de départ</li><li>Jamais de «&nbsp;vues&nbsp;» ni d'«&nbsp;abonnés&nbsp;» pour faire joli</li></ul></div>
+        </div>
+        <ul class="dt-temps">
+          <li><b>Le 1er</b>Le thème du mois, vos 8 posts et votre actu Google</li>
+          <li><b>Chaque semaine</b>Vous publiez, ou vous envoyez une photo par email</li>
+          <li><b>Le 5</b>Votre bilan du mois</li>
+          <li><b>Chaque jour</b>Vos avis ont leur réponse</li>
+        </ul>
+        <div class="dt-pied"><span><b>Conditions</b> 990&nbsp;€ à la commande · Plan FAbuleux 3 mois minimum, puis sans engagement</span><a class="btn small" href="#diagnostic" data-offre="accomp">En parler</a></div>
+      </article>
+
+      <article class="dt" id="detail-forfait" style="--c:var(--fluo-citron)">
+        <div class="dt-tete"><div><span class="lvl">Premium</span><h3>Le forfait complet</h3></div><p class="dt-px">1&nbsp;990&nbsp;€ une fois<small>puis 129&nbsp;€ / mois à partir du 4<sup>e</sup> mois</small></p></div>
+        <p class="dt-intro">Pour tout remettre à zéro&nbsp;: une image claire, reconnue partout, de la vitrine à Google.</p>
+        <div class="dt-cols">
+          <div><h4>Ce qui est inclus</h4><ul><li>Le Pack Google</li><li>Votre pack de marque&nbsp;: votre histoire en une phrase, charte complète (logo, couleurs, typos, ton)</li><li>Un site d'une page, clair, pensé pour le téléphone</li><li>12 posts prêts à publier</li><li>3 mois de Plan FAbuleux inclus</li></ul></div>
+          <div><h4>Comment ça se passe</h4><ul><li>Environ 4 semaines</li><li>50&nbsp;% d'acompte à la commande</li><li>Le solde à la livraison</li><li>129&nbsp;€/mois à partir du 4<sup>e</sup> mois, sans engagement</li></ul></div>
+          <div><h4>Ce que vous recevez</h4><ul><li>Une image reconnue partout</li><li>Tous vos fichiers, à vous</li><li>Le Plan FAbuleux qui prend le relais</li></ul></div>
+        </div>
+        <div class="dt-pied"><span><b>Besoin d'un site plus complet</b> (plusieurs pages, réservation, boutique)&nbsp;? Sur devis.</span><a class="btn small" href="#diagnostic" data-offre="accomp">En parler</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="detail" id="options">
+    <div class="wrap">
+      <h2 class="big">Les<br><span class="w">options</span></h2>
+      <p style="max-width:720px;margin:0 0 20px">À ajouter à n'importe quelle offre, ou à demander seules. Sur devis, selon ce dont vous avez besoin.</p>
+      <div class="opts">
+        <div class="opt"><svg viewBox="0 0 100 100" style="color:var(--rose)" aria-hidden="true"><use href="#s-spark"/></svg><b>Petites animations pour vos stories</b><p>Vos photos et votre logo qui bougent, aux couleurs de votre commerce. Prêtes à poster.</p><span class="sd">Sur devis</span></div>
+        <div class="opt"><svg viewBox="0 0 100 100" style="color:var(--soleil)" aria-hidden="true"><use href="#s-star5"/></svg><b>Vidéos simples avec vos contenus</b><p>Vous filmez avec votre téléphone, je monte une vidéo courte et propre.</p><span class="sd">Sur devis</span></div>
+        <div class="opt"><svg viewBox="0 0 100 100" style="color:var(--rouge)" aria-hidden="true"><use href="#s-burst"/></svg><b>Un site plus complet</b><p>Plusieurs pages, prise de rendez-vous, boutique&nbsp;: un site à votre mesure.</p><span class="sd">Sur devis</span></div>
+        <div class="opt"><svg viewBox="0 0 100 100" style="color:var(--lilas)" aria-hidden="true"><use href="#s-flower"/></svg><b>Des outils sur mesure</b><p>Devis, relances, rendez-vous qui se font tout seuls. Après un diagnostic temps gratuit.</p><span class="sd">Sur devis</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail" id="choisir">
+    <div class="wrap">
+      <h2 class="big">Laquelle<br><span class="w">choisir&nbsp;?</span></h2>
+      <table class="choix">
+        <thead><tr><th>Offre</th><th>Prix</th><th>Pour qui</th><th>Délai</th></tr></thead>
+        <tbody>
+          <tr><td>Diagnostic</td><td data-l="Prix">Gratuit</td><td data-l="Pour qui">Vous ne savez pas par où commencer</td><td data-l="Délai">48&nbsp;h</td></tr>
+          <tr><td>Pack Google</td><td data-l="Prix">79&nbsp;€ une fois</td><td data-l="Pour qui">On ne vous trouve pas sur Google</td><td data-l="Délai">48&nbsp;h ouvrées</td></tr>
+          <tr><td>Mise à neuf + Plan FAbuleux</td><td data-l="Prix">990&nbsp;€ puis 129&nbsp;€/mois</td><td data-l="Pour qui">Vous n'avez pas le temps de faire vivre votre commerce</td><td data-l="Délai">environ 2 semaines</td></tr>
+          <tr><td>Forfait complet</td><td data-l="Prix">1&nbsp;990&nbsp;€ puis 129&nbsp;€/mois</td><td data-l="Pour qui">Votre image fait amateur, vous voulez tout reprendre</td><td data-l="Délai">environ 4 semaines</td></tr>
+          <tr><td>Options et sur mesure</td><td data-l="Prix">Sur devis</td><td data-l="Pour qui">Stories animées, vidéos, site plus complet, outils</td><td data-l="Délai">selon le projet</td></tr>
+        </tbody>
+      </table>
+      <p class="mentions-tva">Prix nets. TVA non applicable, art. 293 B du CGI.</p>
     </div>
   </section>
 
@@ -662,10 +781,11 @@ body.menu-ouvert{overflow:hidden}
     <div class="wrap">
       <h2 class="big">Vos questions</h2>
       <details><summary>Je n'y connais rien. C'est grave ?</summary><p>Pas du tout. C'est notre métier, pas le vôtre. On explique tout simplement.</p></details>
-      <details><summary>Je dois m'engager ?</summary><p>Non. Le diagnostic est gratuit, le Pack Google se paie une fois. Le suivi&nbsp;: 3 mois minimum, puis il s'arrête quand vous voulez.</p></details>
+      <details><summary>Je dois m'engager ?</summary><p>Non. Le diagnostic est gratuit, le Pack Google se paie une fois. Le Plan FAbuleux&nbsp;: 3 mois minimum, puis il s'arrête quand vous voulez.</p></details>
       <details><summary>Ça me prend combien de temps ?</summary><p>5 minutes pour le formulaire. Ensuite, une photo par email quand vous voulez&nbsp;: on s'occupe du reste.</p></details>
       <details><summary>Et votre image, votre logo ?</summary><p>Oui, c'est dans le Premium. Je suis graphiste : je lis votre commerce comme une histoire, puis je lui donne une image claire et la même partout, de la vitrine à Google.</p></details>
-      <details><summary>Et après le Pack Google ?</summary><p>Rien d'obligatoire. Si vous manquez de temps, passez à l'Intermédiaire&nbsp;: le suivi à 79&nbsp;€ par mois. Si votre image fait amateur, le Premium remet tout à zéro.</p></details>
+      <details><summary>Et après le Pack Google ?</summary><p>Rien d'obligatoire. Si vous manquez de temps, passez à l'Intermédiaire&nbsp;: la mise à neuf, puis le Plan FAbuleux à 129&nbsp;€ par mois. Si votre image fait amateur, le Premium remet tout à zéro.</p></details>
+      <details><summary>Vous faites aussi des vidéos ou des animations&nbsp;?</summary><p>Oui, en option&nbsp;: de petites animations pour vos stories, et le montage de vidéos simples à partir de ce que vous filmez. Sur devis.</p></details>
       <details><summary>Vous faites aussi des outils sur mesure&nbsp;?</summary><p>Oui, à part des 3 offres&nbsp;: des outils no-code et IA pour vos devis, relances ou prises de rendez-vous. Sur devis, après un diagnostic temps gratuit.</p></details>
     </div>
   </section>
@@ -687,7 +807,7 @@ body.menu-ouvert{overflow:hidden}
         <fieldset class="choix">
           <legend>Je veux…</legend>
           <label class="c1"><input type="radio" name="demande" value="Diagnostic gratuit" checked><span><b>Mon diagnostic gratuit</b><small>Votre score et 3 priorités</small></span></label>
-          <label class="c2"><input type="radio" name="demande" value="Pack Google Express 99 €" id="r-pack"><span><b>Le Pack Google à 99&nbsp;€</b><small>Prêt en 48&nbsp;h</small></span></label>
+          <label class="c2"><input type="radio" name="demande" value="Pack Google Express 99 €" id="r-pack"><span><b>Le Pack Google à 79&nbsp;€</b><small>Prêt en 48&nbsp;h</small></span></label>
           <label class="c3"><input type="radio" name="demande" value="Accompagnement : marque, suivi ou forfait complet" id="r-accomp"><span><b>Aller plus loin</b><small>Une offre ou du sur mesure : on en parle</small></span></label>
         </fieldset>
         <div class="duo-ch">
