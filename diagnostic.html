@@ -92,6 +92,10 @@ textarea{min-height:80px}
 .prix{font-weight:700;background:var(--blanc);border:2px solid var(--encre);border-radius:16px;padding:8px 12px}
 .actions{display:grid;gap:12px}
 .btn2{background:var(--blanc);color:var(--encre)}
+.resa{display:grid;gap:10px;text-align:left;scroll-margin-top:90px}
+.resa h3{margin:0;font-size:1.15rem}
+.resa iframe{width:100%;height:620px;border:2px solid var(--encre);border-radius:18px;background:#fff}
+.resa .lien-tel{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;font-size:.9rem;justify-self:center}
 .merci-action{background:var(--vert);color:#fff;font-weight:700;padding:14px;border:2px solid var(--encre);border-radius:18px}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
 .confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:tombe 1.8s ease-in forwards}
@@ -350,9 +354,15 @@ input[type=text],input[type=email],input[type=tel],input[type=url],textarea{bord
       </div>
       <div class="actions" id="actions">
         <button type="button" class="btn" data-action="commande">Je commande →</button>
-        <button type="button" class="btn btn2" data-action="appel">Je préfère un appel</button>
+        <button type="button" class="btn btn2" data-action="appel">Je réserve un appel de 15 min</button>
       </div>
       <div id="tel-appel" hidden><label class="champ">Votre téléphone, pour l'appel<input type="tel" id="tel2" autocomplete="tel" placeholder="06 12 34 56 78"></label><button type="button" class="btn" id="tel-ok">Me rappeler →</button></div>
+      <div class="resa" id="resa" hidden>
+        <h3>Choisissez votre créneau</h3>
+        <p class="petit">15 minutes au téléphone, gratuit, pour parler de votre cas. Vous recevez la confirmation par email.</p>
+        <iframe id="resa-agenda" title="Réserver un appel avec Fanny" loading="lazy"></iframe>
+        <button type="button" class="lien-tel" id="resa-tel">Aucun créneau ne vous va&nbsp;? Laissez votre numéro, je vous rappelle.</button>
+      </div>
       <p class="merci-action" id="merci-action" hidden></p>
       <p class="note">Vous recevez aussi ce résultat par email.<br><a href="/#offres">Voir toutes les offres</a></p>
     </div>
@@ -370,6 +380,8 @@ input[type=text],input[type=email],input[type=tel],input[type=url],textarea{bord
 <script>
 (function(){
   const HOOK = 'https://hook.eu1.make.com/9sqhhgwaepq5cvn9payau85tssedgkbf';
+  // Lien de la page de réservation Google Agenda de Fanny (vide = ancien fonctionnement : on laisse son numéro)
+  const RESA = '';
   const POP = /[?&]popup=1/.test(location.search) && window.parent !== window;
   if (POP) document.documentElement.classList.add('pop');
   const COULEURS = ['#FFC21A','#C6A4F4','#F5A6BC','#DCFF2E','#FF6A2B','#7FD8BE','#FFC21A','#C6A4F4','#F5A6BC','#DCFF2E','#FF6A2B','#FFC21A'];
@@ -500,7 +512,22 @@ input[type=text],input[type=email],input[type=tel],input[type=url],textarea{bord
           : 'C’est noté ! Je vous appelle sous 24 h. — Fanny';
       });
   }
+  const resaBox = document.getElementById('resa');
+  if (!RESA) document.querySelector('[data-action="appel"]').textContent = 'Je préfère un appel';
+  function reserver(){
+    document.getElementById('actions').hidden = true;
+    const f = document.getElementById('resa-agenda');
+    f.src = RESA + (RESA.includes('?') ? '&' : '?') + 'gv=true';
+    resaBox.hidden = false; resaBox.scrollIntoView({behavior:'smooth', block:'start'});
+    poste({score: res.score, offre: res.offre, action: 'Ouvre la réservation d’un appel', telephone: form.telephone.value});
+  }
+  document.getElementById('resa-tel').addEventListener('click', () => {
+    resaBox.hidden = true;
+    if (form.telephone.value.trim()) return action('appel');
+    telBox.hidden = false; document.getElementById('tel2').focus();
+  });
   document.querySelectorAll('[data-action]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.action === 'appel' && RESA) return reserver();
     if (b.dataset.action === 'appel' && !form.telephone.value.trim()){ document.getElementById('actions').hidden = true; telBox.hidden = false; document.getElementById('tel2').focus(); return; }
     action(b.dataset.action);
   }));
