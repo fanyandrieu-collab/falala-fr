@@ -18,7 +18,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#12201A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@700;900&display=swap">
 <style>body{margin:0}img{max-width:100%}
 /* Rail fin : petite gouttière foncée */
 #rail-shadow{stroke:rgba(30,18,0,.12)!important;filter:blur(2px)}
@@ -35,8 +35,8 @@
 .nav-offres{font:700 15px var(--f-body);color:var(--fg);text-decoration:none;padding:0 6px;white-space:nowrap}
 .nav-offres:hover,.nav-offres[aria-current]{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:600px){.nav-offres{display:none}}
-.plus{font-weight:700;font-size:15px;color:inherit;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
-.plus::after{content:" →"}
+.voir{font-weight:700;font-size:15px;color:inherit;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+.voir::after{content:" →"}
 .detail{padding-block:clamp(48px,6vw,80px)}
 .detail h2.big{margin-bottom:clamp(20px,3vw,36px)}
 .dt{background:var(--blanc);color:var(--encre);border:2px solid var(--encre);border-radius:24px;box-shadow:4px 4px 0 var(--encre);padding:clamp(20px,3vw,34px);margin-top:28px;scroll-margin-top:90px}
@@ -151,6 +151,76 @@
 .diag-cta ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:17px}
 .diag-cta .btn{justify-self:start}
 .diag-cta .dc-m{margin:0;font-size:15px}
+.card .nom{font-family:var(--f-display)!important;font-weight:900!important;font-size:clamp(22px,2vw,27px)!important;line-height:1.1!important;letter-spacing:-.01em!important;text-transform:none!important;margin:0}
+.card .cap.promesse{font-family:var(--f-body)!important;font-weight:700!important;font-size:16px!important;line-height:1.3;opacity:.9}
+.cmp-cta{display:flex;justify-content:center;margin-top:28px}
+.cmp-cta .btn{background:var(--encre);color:var(--blanc);font-size:17px;padding:16px 26px}
+.sur-mesure{padding:18px 22px!important;margin-top:28px}
+.sur-mesure .sits{gap:10px;margin-top:14px;align-items:start}
+.sur-mesure details.sit{padding:0;gap:0;display:block}
+.sit summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:28px 1fr;gap:4px 10px;align-items:center;padding:12px 14px}
+.sit summary::-webkit-details-marker{display:none}
+.sit summary svg{width:26px;height:26px;grid-row:span 2}
+.sit summary b{font-size:16px!important}
+.sit summary b::after{content:" +";font-family:var(--f-body)}
+.sit[open] summary b::after{content:" −"}
+.sit summary .sit-t{grid-column:2;margin:0!important;font-size:12.5px!important;padding:2px 8px!important;justify-self:start}
+.sit .sit-c{padding:0 14px 14px;display:grid;gap:6px}
+.sit:hover{transform:translate(-1px,-1px)}
+.sur-mesure .sm-deux{margin-top:14px}
+.sur-mesure .deux>div{padding:10px 14px}
+.sm-deux p{font-size:15px;margin-bottom:8px}
+.sm-pied{margin-top:14px}
+.cmp-wrap{border:2px solid var(--encre);border-radius:20px;overflow:hidden;background:var(--blanc);box-shadow:4px 4px 0 var(--encre)}
+.cmp{width:100%;border-collapse:collapse;color:var(--encre);font-size:14.5px;line-height:1.4}
+.cmp th,.cmp td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid color-mix(in srgb,var(--encre) 14%,transparent)}
+.cmp thead th{font-family:var(--f-display);font-weight:900;font-size:17px;line-height:1.1;background:var(--blanc);border-bottom:2px solid var(--encre)}
+.cmp thead th small{display:block;font-family:var(--f-body);font-weight:600;font-size:13px;margin-top:4px}
+.cmp thead th:nth-child(2){background:var(--soleil)}.cmp thead th:nth-child(3){background:var(--rouge);color:var(--blanc)}.cmp thead th:nth-child(4){background:var(--encre);color:var(--blanc)}
+.cmp tbody th{font-weight:600;width:30%}
+.cmp tr.grp th{font-family:var(--f-cond);font-weight:400;letter-spacing:.12em;text-transform:uppercase;font-size:14px;background:color-mix(in srgb,var(--lilas) 45%,var(--blanc));border-bottom:2px solid var(--encre)}
+.cmp td.y::before{content:"✓ ";font-weight:900;color:#1d7a46}
+.cmp td.n{color:color-mix(in srgb,var(--encre) 55%,transparent)}
+.cmp td.n::before{content:"– "}
+@media (max-width:760px){.cmp thead{display:none}.cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:100%}
+ .cmp tbody th{width:auto;border-bottom:0;padding-bottom:4px}.cmp td{border-bottom:0;padding:2px 14px}
+ .cmp tr{border-bottom:1px solid color-mix(in srgb,var(--encre) 14%,transparent);padding-bottom:8px}
+ .cmp td::after{content:""}.cmp td[data-l]{display:grid;grid-template-columns:120px 1fr;gap:8px}
+ .cmp td[data-l]::before{content:attr(data-l)!important;font-family:var(--f-cond);letter-spacing:.06em;text-transform:uppercase;font-size:12.5px;color:var(--encre)!important;font-weight:400}
+ .cmp tr.grp th{padding:10px 14px}}
+.cmp thead th:first-child,.cmp tr.grp th{background:transparent!important;border:0!important}
+.cmp td.no{opacity:1}.cmp td.c0.no{color:color-mix(in srgb,var(--encre) 50%,var(--soleil))}.cmp td.c1.no{color:color-mix(in srgb,var(--blanc) 60%,var(--rouge))}.cmp td.c2.no{color:color-mix(in srgb,var(--blanc) 50%,var(--encre))}
+.cmp thead th span{display:table}
+.cmp thead th{border-bottom:0!important}
+/* ---- one page : blocs à déplier ---- */
+.sur-mesure .sit summary .sit-t{background:none!important;border:0!important;padding:0!important;font-weight:600!important;font-size:13px!important;line-height:1.3;opacity:.8}
+.depli{margin-top:22px;scroll-margin-top:84px}
+.depli>summary{list-style:none;cursor:pointer}
+.depli>summary::-webkit-details-marker{display:none}
+.depli.offre>summary{display:none}
+.depli-bar>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 22px;border:2px solid var(--fg);border-radius:18px;background:var(--bg);color:var(--fg);font:900 clamp(17px,1.8vw,22px)/1.15 var(--f-display)}
+.depli-bar>summary small{display:block;font:600 14px/1.3 var(--f-body);margin-top:4px;opacity:.85}
+.depli-bar>summary .ouvrir{flex:none;font:700 15px var(--f-body);padding:9px 16px;border-radius:999px;background:var(--fluo-citron);color:var(--encre);border:2px solid var(--encre);white-space:nowrap}
+.depli-bar>summary:hover{background:color-mix(in srgb,var(--fg) 8%,var(--bg))}
+.depli-bar[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.depli-bar[open]>summary .ouvrir{display:none}
+.depli-c{position:relative;padding:18px 0 4px}
+.depli-bar>.depli-c{border:2px solid var(--fg);border-top:0;border-radius:0 0 18px 18px;padding:18px clamp(14px,2vw,22px) 18px}
+.replier{display:inline-flex;align-items:center;gap:8px;font:800 16px var(--f-body);padding:12px 22px;border-radius:999px;border:2px solid var(--fluo-citron);background:var(--encre);color:var(--fluo-citron);cursor:pointer;box-shadow:3px 3px 0 var(--fluo-citron)}
+.replier:hover{background:var(--fluo-citron);color:var(--encre)}
+.replier-haut{position:sticky;top:76px;z-index:5;display:flex;justify-content:flex-end;margin-bottom:12px;pointer-events:none}
+.replier-haut .replier{pointer-events:auto}
+.replier-bas{display:flex;justify-content:center;margin-top:20px}
+.depli .dt{margin-top:0}
+.voir{background:none;border:0;padding:0;font:700 15px var(--f-body);color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.voir::after{content:" ↓"}
+.liens-offres{display:grid;gap:12px;margin-top:30px}
+#menu .m-liste{list-style:none;margin:0 auto;padding:28px 0 20px;display:grid;gap:4px;max-width:720px}
+#menu .m-liste a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--papier) 18%,transparent);text-decoration:none;color:inherit}
+#menu .m-liste b{font-family:var(--f-display);font-weight:900;font-size:clamp(22px,3vw,32px);line-height:1.1}
+#menu .m-liste .q{font-size:15px;opacity:.8;text-align:right}
+@media (max-width:560px){.depli-bar>summary{padding:14px 16px}.replier-haut{top:66px}.replier{font-size:15px;padding:10px 18px}#menu .m-liste .q{display:none}}
+
 </style>
 <style>
 /* Affiche typographique : les mots font la mise en page, des formes remplacent des lettres,
@@ -160,7 +230,7 @@
   --nuit:#12201A; --nuit-2:#1B2D24; --papier:#EEE8E2; --encre:#101010; --blanc:#FFFFFF;
   --rouge:#D7362C; --lilas:#C6A4F4; --indigo:#4A37E3; --orange:#FF6A2B; --soleil:#FFC21A; --vert:#1EA672; --rose:#F5A6BC; --fluo-rose:#FF3D9A; --fluo-citron:#DCFF2E;
   --f-display:'Unbounded','Arial Black',system-ui,sans-serif;
-  --f-cond:'Anton',Impact,'Arial Narrow',sans-serif;
+  --f-cond:'Unbounded','Arial Black',sans-serif;
   --f-body:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
   --bg:var(--nuit); --fg:var(--papier); --surface:var(--nuit-2); --clair:var(--papier); --stairs:var(--papier); --accent-txt:var(--lilas); --accent-2:var(--soleil); --fg-doux:#cfc9c2;
   --gut:max(30px, env(safe-area-inset-left, 0px));
@@ -678,7 +748,7 @@ body.menu-ouvert{overflow:hidden}
       <span class="fa">FA</span><span class="bu">LALA</span><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star5"/></svg>
     </a>
     <nav aria-label="Navigation principale">
-      <a class="nav-offres" href="solutions.html">Les offres</a>
+      <a class="nav-offres" href="#offres">Les offres</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Menu</span></button>
       <button class="mode" id="son" type="button" aria-pressed="true" aria-label="Couper le son de la bille"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><g class="ondes" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></g><path class="barre" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"/></svg></button>
       <button class="mode" id="mode" type="button" aria-label="Passer en mode clair"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg></button>
@@ -692,35 +762,15 @@ body.menu-ouvert{overflow:hidden}
     <a class="logo" href="#top" aria-label="FALALA, accueil" style="--ls:23px;color:var(--papier)"><span class="fa">FA</span><span class="bu">LALA</span><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star5"/></svg></a>
     <button class="m-close" id="menu-close" type="button" aria-label="Fermer le menu">✕</button>
   </div>
-  <div class="wrap m-grid">
-    <div>
-      <h2>Les offres</h2>
-      <ul>
-        <li><a href="solutions.html"><span><span class="m-dot" style="background:var(--fluo-citron)"></span><b>Toutes les offres</b><span class=q>Prix, contenu, délais</span></span><small>→</small></a></li>
-        <li><a href="solutions.html#choisir"><span><span class="m-dot" style="background:var(--lilas)"></span><b>Comparer les offres</b><span class=q>Le tableau, ligne par ligne</span></span><small>→</small></a></li>
-        <li><a href="solutions.html#options"><span><span class="m-dot" style="background:var(--rose)"></span><b>Les options</b><span class=q>Stories animées, vidéos, site plus complet</span></span><small>sur devis</small></a></li>
-        <li><a href="solutions.html#offre-diagnostic"><span><span class="m-dot" style="background:var(--blanc)"></span><b>Diagnostic gratuit</b><span class=q>« Par où commencer ? »</span></span><small>0 €</small></a></li>
-        <li><a href="solutions.html#offre-google"><span><span class="m-dot" style="background:var(--soleil)"></span><b>Standard</b><span class=q>Coup de propre · « On me voit »</span></span><small>79 €</small></a></li>
-        <li><a href="solutions.html#offre-suivi"><span><span class="m-dot" style="background:var(--rouge)"></span><b>Intermédiaire</b><span class=q>La Saison FAbuleuse · « On me reconnaît »</span></span><small>990 € puis 129 €/mois</small></a></li>
-        <li><a href="solutions.html#forfait"><span><span class="m-dot" style="background:var(--encre)"></span><b>Premium</b><span class=q>Le Nouveau Départ · « On me choisit »</span></span><small>1 990 €</small></a></li>
-        <li><a href="solutions.html#sur-mesure"><span><span class="m-dot" style="background:var(--lilas)"></span><b>Outils sur mesure</b><span class=q>À part : devis, relances, rendez-vous</span></span><small>sur devis</small></a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Comment ça marche</h2>
-      <ul>
-        <li><a href="solutions.html#methode"><span><b>Comment ça marche</b><span class=q>Du diagnostic à votre « avant / après »</span></span></a></li>
-        <li><a href="solutions.html#questions"><span><b>Vos questions</b><span class=q>Engagement, délais, temps passé</span></span></a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Qui suis-je</h2>
-      <ul>
-        <li><a href="#visages"><span><b>Moi, c’est Fanny</b><span class=q>Une vraie personne, zéro jargon</span></span></a></li>
-        <li><a href="#parcours"><span><b>Mon parcours</b><span class=q>De Paris à la Bretagne</span></span></a></li>
-        <li><a href="mailto:contact@falala.fr"><span><b>Me contacter</b><span class=q>contact@falala.fr</span></span></a></li>
-      </ul>
-    </div>
+  <div class="wrap">
+    <ul class="m-liste">
+      <li><a href="#offres"><b>Les offres</b><span class="q">79 € · 990 € · 1 990 €</span></a></li>
+      <li><a href="#choisir"><b>Comparer les offres</b><span class="q">Le tableau, ligne par ligne</span></a></li>
+      <li><a href="#sur-mesure"><b>Outils sur mesure</b><span class="q">Cliquez sur un métier</span></a></li>
+      <li><a href="#visages"><b>Qui suis-je</b><span class="q">Moi, c’est Fanny</span></a></li>
+      <li><a href="#questions"><b>Vos questions</b><span class="q">Engagement, délais, temps</span></a></li>
+      <li><a href="mailto:contact@falala.fr"><b>Me contacter</b><span class="q">contact@falala.fr</span></a></li>
+    </ul>
   </div>
   <div class="wrap m-cta">
     <p>Vous ne savez pas par où commencer&nbsp;? Le diagnostic est gratuit.</p>
@@ -766,12 +816,49 @@ body.menu-ouvert{overflow:hidden}
     <div class="wrap">
       <h2 class="big">Un problème&nbsp;?<br><span class="w">Une solution.</span></h2>
       <div class="cards tiers">
-        <article id="offre-google" class="card tilt" style="--bg:var(--soleil);--pat:conic-gradient(var(--encre) 25%,var(--blanc) 0 50%,var(--encre) 0 75%,var(--blanc) 0) 0 0/16px 16px"><span class="lvl">Standard</span><span class="cap">«&nbsp;On me voit&nbsp;»</span><h3>Le Coup de propre</h3><div class="px2"><span class="px">79&nbsp;€ <small>une fois</small></span><span class="puis-mois vide">sans abonnement</span></div><p class="resume">Vos pages Google, Instagram et Facebook remises au propre, avec les mêmes infos partout, pour qu'on vous trouve.</p><div class="card-pied"><a class="plus" href="solutions.html#detail-google">En savoir plus</a><a class="btn small" href="diagnostic.html" data-offre="pack">Je le veux</a></div></article>
-        <article id="offre-suivi" class="card tilt dk" style="--bg:var(--rouge);--pat:repeating-linear-gradient(-45deg,var(--encre) 0 8px,var(--blanc) 8px 16px)"><span class="lvl">Intermédiaire</span><span class="cap">«&nbsp;On me reconnaît&nbsp;»</span><h3>La Saison FAbuleuse</h3><div class="px2"><span class="px">990&nbsp;€ <small>une fois</small></span><span class="puis-mois">puis <b>129&nbsp;€</b> / mois</span></div><p class="resume">Une mini-charte et un plan de com, appliqués pendant 3 mois&nbsp;: vos posts et vos réponses aux avis sont prêts.</p><p class="note">Lancement&nbsp;: 99&nbsp;€/mois à vie pour les 10 premiers clients. Déjà un Coup de propre&nbsp;? Il est déduit.</p><div class="card-pied"><a class="plus" href="solutions.html#detail-suivi">En savoir plus</a><a class="btn small" href="diagnostic.html" data-offre="accomp">En parler</a></div></article>
-        <article id="forfait" class="card tilt dk prem" style="--bg:var(--encre);--pat:radial-gradient(circle,var(--encre) 0 4px,transparent 4.5px) 0 0/16px 16px,var(--fluo-citron)"><span class="lvl">Premium</span><span class="cap">«&nbsp;On me choisit&nbsp;»</span><h3>Le Nouveau Départ</h3><div class="px2"><span class="px">1&nbsp;990&nbsp;€ <small>une fois</small></span><span class="puis-mois">3 mois inclus</span></div><p class="resume">On remet tout à zéro&nbsp;: charte complète, site d'une page, 12 posts, puis une Saison FAbuleuse.</p><div class="card-pied"><a class="plus" href="solutions.html#detail-forfait">En savoir plus</a><a class="btn small" href="diagnostic.html" data-offre="accomp">En parler</a></div></article>
+        <article id="offre-google" class="card tilt" style="--bg:var(--soleil);--pat:conic-gradient(var(--encre) 25%,var(--blanc) 0 50%,var(--encre) 0 75%,var(--blanc) 0) 0 0/16px 16px"><span class="lvl">Standard</span><h3 class="nom">Le Coup de propre</h3><span class="cap promesse">«&nbsp;On me voit&nbsp;»</span><div class="px2"><span class="px">79&nbsp;€ <small>une fois</small></span><span class="puis-mois vide">sans abonnement</span></div><p class="resume">Vos pages Google, Instagram et Facebook remises au propre, avec les mêmes infos partout, pour qu'on vous trouve.</p><div class="card-pied"><button class="voir" type="button" data-ouvre="detail-google" aria-controls="detail-google">Voir le détail</button><a class="btn small" href="diagnostic.html" data-offre="pack">Je le veux</a></div></article>
+        <article id="offre-suivi" class="card tilt dk" style="--bg:var(--rouge);--pat:repeating-linear-gradient(-45deg,var(--encre) 0 8px,var(--blanc) 8px 16px)"><span class="lvl">Intermédiaire</span><h3 class="nom">La Saison FAbuleuse</h3><span class="cap promesse">«&nbsp;On me reconnaît&nbsp;»</span><div class="px2"><span class="px">990&nbsp;€ <small>une fois</small></span><span class="puis-mois">puis <b>129&nbsp;€</b> / mois</span></div><p class="resume">Une mini-charte et un plan de com, appliqués pendant 3 mois&nbsp;: vos posts et vos réponses aux avis sont prêts.</p><p class="note">Lancement&nbsp;: 99&nbsp;€/mois à vie pour les 10 premiers clients. Déjà un Coup de propre&nbsp;? Il est déduit.</p><div class="card-pied"><button class="voir" type="button" data-ouvre="detail-suivi" aria-controls="detail-suivi">Voir le détail</button><a class="btn small" href="diagnostic.html" data-offre="accomp">En parler</a></div></article>
+        <article id="forfait" class="card tilt dk prem" style="--bg:var(--encre);--pat:radial-gradient(circle,var(--encre) 0 4px,transparent 4.5px) 0 0/16px 16px,var(--fluo-citron)"><span class="lvl">Premium</span><h3 class="nom">Le Nouveau Départ</h3><span class="cap promesse">«&nbsp;On me choisit&nbsp;»</span><div class="px2"><span class="px">1&nbsp;990&nbsp;€ <small>une fois</small></span><span class="puis-mois">3 mois inclus</span></div><p class="resume">On remet tout à zéro&nbsp;: charte complète, site d'une page, 12 posts, puis une Saison FAbuleuse.</p><div class="card-pied"><button class="voir" type="button" data-ouvre="detail-forfait" aria-controls="detail-forfait">Voir le détail</button><a class="btn small" href="diagnostic.html" data-offre="accomp">En parler</a></div></article>
       </div>
-      <div class="sur-mesure" id="sur-mesure"><div class="sm-tete"><span class="lvl">À part</span><b>Des outils sur mesure</b><span>Ces petites tâches qui vous mangent la semaine, sans que vous le voyiez. Quelques exemples&nbsp;:</span></div><div class="sits"><article class="sit"><svg viewBox="0 0 100 100" style="color:var(--soleil)" aria-hidden="true"><use href="#s-burst"/></svg><b>Le plombier</b><p class="sit-pb">Il retape ses devis le soir, après le travail.</p><p class="sit-ok">Le devis se remplit depuis son téléphone et part tout seul, à ses couleurs.</p><span class="sit-t">≈ 3 h gagnées par semaine</span></article><article class="sit"><svg viewBox="0 0 100 100" style="color:var(--lilas)" aria-hidden="true"><use href="#s-moon"/></svg><b>Le masseur</b><p class="sit-pb">Il répond dix fois aux mêmes SMS&nbsp;: « Vous avez de la place jeudi&nbsp;? »</p><p class="sit-ok">Un lien de réservation répond pour lui, et un rappel part la veille.</p><span class="sit-t">≈ 2 h gagnées par semaine</span></article><article class="sit"><svg viewBox="0 0 100 100" style="color:var(--rose)" aria-hidden="true"><use href="#s-sun"/></svg><b>La couvreuse</b><p class="sit-pb">Elle oublie de relancer les factures pas payées.</p><p class="sit-ok">La relance part toute seule, polie, une semaine après.</p><span class="sit-t">≈ 1 h gagnée par semaine, et l'argent rentre</span></article><article class="sit"><svg viewBox="0 0 100 100" style="color:var(--fluo-citron)" aria-hidden="true"><use href="#s-flower"/></svg><b>La formatrice</b><p class="sit-pb">Elle recopie les mêmes infos dans trois fichiers après chaque inscription.</p><p class="sit-ok">Un seul formulaire, et tout se remplit d'un coup.</p><span class="sit-t">≈ 2 h gagnées par semaine</span></article><article class="sit"><svg viewBox="0 0 100 100" style="color:var(--rouge)" aria-hidden="true"><use href="#s-star5"/></svg><b>L'agente immobilière</b><p class="sit-pb">Elle refait le même contrat pour chaque client, en changeant le nom, l'adresse, les dates.</p><p class="sit-ok">Elle remplit 5 cases, le document se crée tout seul, prêt à signer.</p><span class="sit-t">≈ 2 h gagnées par semaine</span></article></div><div class="sm-deux"><p>Et bien d'autres tâches mangent votre temps sans que vous le voyiez. Pour chacune, deux façons d'agir&nbsp;:</p><div class="deux"><div><b>On vous forme</b><span>Vous apprenez à faire la tâche plus vite, avec les bons outils. Vous restez autonome.</span></div><div><b>On crée l'outil</b><span>Un outil sur mesure fait la tâche pour vous. Vous n'y pensez plus.</span></div></div></div><div class="sm-pied"><span>Vous vous reconnaissez&nbsp;? Sur devis, après un diagnostic temps gratuit.</span><a class="btn small" href="diagnostic.html" data-offre="accomp">En parler</a></div></div>
-      <p class="tiers-note">Pas sûr de votre choix&nbsp;? <a href="diagnostic.html">Commencez par le diagnostic gratuit</a>. <a href="solutions.html#choisir">Comparer les 3 offres</a>.</p>
+      <details class="depli offre" id="detail-google"><summary>Détail</summary><div class="depli-c"><div class="replier-haut"><button class="replier" type="button" data-replier>▲ Replier</button></div><article class="dt" style="--c:var(--soleil)">
+        <div class="dt-tete"><div><span class="lvl">Standard</span><h3>Le Coup de propre</h3></div><p class="dt-px">79&nbsp;€ une fois<small>sans abonnement</small></p></div>
+        <p class="dt-intro">Pour qu'on vous trouve&nbsp;: vos pages Google, Instagram et Facebook remises au propre, avec les mêmes infos partout.</p>
+        <div class="dt-cols">
+          <div><h4>Ce qui est inclus</h4><ul><li><b>Google</b>&nbsp;: fiche complète (description, horaires, photos), 3 posts, 5 réponses types aux avis</li><li><b>Instagram</b>&nbsp;: photo de profil, bio claire, le bon lien, 3 «&nbsp;À la une&nbsp;»</li><li><b>Facebook</b>&nbsp;: photo et couverture, «&nbsp;À propos&nbsp;» complet, bouton Appeler ou Itinéraire</li><li>Page créée si elle n'existe pas</li><li>Un QR code pour récolter des avis</li></ul></div>
+          <div><h4>Comment ça se passe</h4><ul><li>Prêt en 48&nbsp;h ouvrées</li><li>Prix fixe, payé à la commande</li><li>Vous remplissez un formulaire de 10&nbsp;minutes et donnez les accès</li><li>Option&nbsp;: visuel des fêtes +49&nbsp;€</li></ul></div>
+          <div><h4>Et après&nbsp;?</h4><ul><li>Rien d'obligatoire</li><li>Si vous passez à la Saison FAbuleuse dans le mois, les 79&nbsp;€ sont déduits</li></ul></div>
+        </div>
+        <div class="dt-pied"><span>Prix nets, TVA non applicable, art. 293 B du CGI.</span><a class="btn small" href="diagnostic.html" data-offre="pack">Je le veux</a></div>
+      </article><div class="replier-bas"><button class="replier" type="button" data-replier>▲ Replier</button></div></div></details><details class="depli offre" id="detail-suivi"><summary>Détail</summary><div class="depli-c"><div class="replier-haut"><button class="replier" type="button" data-replier>▲ Replier</button></div><article class="dt" style="--c:var(--rouge)">
+        <div class="dt-tete"><div><span class="lvl">Intermédiaire</span><h3>La Saison FAbuleuse</h3></div><p class="dt-px">990&nbsp;€ une fois<small>puis 129&nbsp;€ / mois, 3 mois minimum</small></p></div>
+        <p class="dt-intro">Pour qu'on vous reconnaisse&nbsp;: une mini-charte et un plan de com, appliqués pendant 3 mois. Vos posts et vos réponses aux avis sont prêts.</p>
+        <div class="dt-cols">
+          <div><h4>La mise en place (990&nbsp;€)</h4><ul><li>Le Coup de propre (Google, Instagram, Facebook)</li><li>Une mini-charte à partir de votre logo</li><li>10 modèles de posts à vos couleurs</li><li>Votre plan de com&nbsp;: un objectif et le calendrier de votre commerce</li></ul></div>
+          <div><h4>Puis chaque mois (129&nbsp;€)</h4><ul><li>Un thème par mois, lié à votre saison</li><li>8 posts prêts (2 par semaine)</li><li>1 actu sur votre fiche Google</li><li>Une réponse à chaque nouvel avis</li><li>Votre bilan «&nbsp;Votre mois FAbuleux&nbsp;»&nbsp;: appels, itinéraires, clics et avis</li></ul></div>
+          <div><h4>Comment ça se paie</h4><ul><li>990&nbsp;€ possible en 3 fois</li><li>129&nbsp;€/mois, 3 mois minimum, puis sans engagement</li><li><b>Lancement&nbsp;: 99&nbsp;€/mois à vie</b> pour les 10 premiers clients</li><li>Déjà un Coup de propre dans le mois&nbsp;? Il est déduit</li></ul></div>
+        </div>
+        <div class="dt-pied"><span>Prix nets, TVA non applicable, art. 293 B du CGI.</span><a class="btn small" href="diagnostic.html" data-offre="accomp">En parler</a></div>
+      </article><div class="replier-bas"><button class="replier" type="button" data-replier>▲ Replier</button></div></div></details><details class="depli offre" id="detail-forfait"><summary>Détail</summary><div class="depli-c"><div class="replier-haut"><button class="replier" type="button" data-replier>▲ Replier</button></div><article class="dt" style="--c:var(--fluo-citron)">
+        <div class="dt-tete"><div><span class="lvl">Premium</span><h3>Le Nouveau Départ</h3></div><p class="dt-px">1&nbsp;990&nbsp;€ une fois<small>3 mois inclus, puis 129&nbsp;€ / mois</small></p></div>
+        <p class="dt-intro">Pour tout remettre à zéro&nbsp;: une image claire, reconnue partout, de la vitrine à Google.</p>
+        <div class="dt-cols">
+          <div><h4>Ce qui est inclus</h4><ul><li>Le Coup de propre (Google, Instagram, Facebook)</li><li>Votre pack de marque&nbsp;: votre histoire en une phrase, charte complète (logo, couleurs, typos, ton)</li><li>Un site d'une page, clair, pensé pour le téléphone</li><li>12 posts prêts à publier</li><li>Une Saison FAbuleuse incluse (3 mois)</li></ul></div>
+          <div><h4>Comment ça se passe</h4><ul><li>Environ 4 semaines</li><li>50&nbsp;% d'acompte à la commande</li><li>Le solde à la livraison</li><li>129&nbsp;€/mois à partir du 4<sup>e</sup> mois, sans engagement</li></ul></div>
+          <div><h4>Ce que vous recevez</h4><ul><li>Une image reconnue partout</li><li>Tous vos fichiers, à vous</li><li>La Saison FAbuleuse qui prend le relais</li></ul></div>
+        </div>
+        <div class="dt-pied"><span><b>Besoin d'un site plus complet</b> (plusieurs pages, réservation, boutique)&nbsp;? Sur devis.</span><a class="btn small" href="diagnostic.html" data-offre="accomp">En parler</a></div>
+      </article><div class="replier-bas"><button class="replier" type="button" data-replier>▲ Replier</button></div></div></details><div class="liens-offres"><details class="depli depli-bar" id="choisir"><summary><span>Comparer les 3 offres<small>Ce qu'il y a dans chacune, ligne par ligne</small></span><span class="ouvrir">Déplier ↓</span></summary><div class="depli-c"><div class="replier-haut"><button class="replier" type="button" data-replier>▲ Replier</button></div><p class="cmp-intro">Trois marches&nbsp;: on vous voit, on vous reconnaît, on vous choisit. Chaque offre reprend tout ce qu'il y a dans la précédente, et en ajoute.</p>
+      <div class="cmp-wrap"><table class="cmp"><thead><tr><th></th><th class="c0"><small>« On me voit »</small>Le Coup de propre<span>79 € une fois</span></th><th class="c1"><small>« On me reconnaît »</small>La Saison FAbuleuse<span>990 € puis 129 €/mois</span></th><th class="c2"><small>« On me choisit »</small>Le Nouveau Départ<span>1 990 €, 3 mois inclus</span></th></tr></thead><tbody><tr class="grp"><th scope="rowgroup"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-eye"/></svg>Être vu</th><td class="c0"></td><td class="c1"></td><td class="c2"></td></tr><tr><th scope="row">Fiche Google remise au propre (description, catégories, horaires, fêtes, photos)</th><td class="c0 ok"><span class="tick" aria-label="Oui">✓</span></td><td class="c1 ok"><span class="tick" aria-label="Oui">✓</span></td><td class="c2 ok"><span class="tick" aria-label="Oui">✓</span></td></tr><tr><th scope="row">Instagram au propre (photo de profil, bio, lien, 3 « À la une »)</th><td class="c0 ok"><span class="tick" aria-label="Oui">✓</span></td><td class="c1 ok"><span class="tick" aria-label="Oui">✓</span></td><td class="c2 ok"><span class="tick" aria-label="Oui">✓</span></td></tr><tr><th scope="row">Facebook au propre (photo, couverture, « À propos », bouton Appeler)</th><td class="c0 ok"><span class="tick" aria-label="Oui">✓</span></td><td class="c1 ok"><span class="tick" aria-label="Oui">✓</span></td><td class="c2 ok"><span class="tick" aria-label="Oui">✓</span></td></tr><tr><th scope="row">Mêmes nom, adresse, horaires, téléphone partout</th><td class="c0 ok"><span class="tick" aria-label="Oui">✓</span></td><td class="c1 ok"><span class="tick" aria-label="Oui">✓</span></td><td class="c2 ok"><span class="tick" aria-label="Oui">✓</span></td></tr><tr><th scope="row">Page créée si elle n&#x27;existe pas</th><td class="c0 ok"><span class="tick" aria-label="Oui">✓</span></td><td class="c1 ok"><span class="tick" aria-label="Oui">✓</span></td><td class="c2 ok"><span class="tick" aria-label="Oui">✓</span></td></tr><tr class="grp"><th scope="rowgroup"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star5"/></svg>Être reconnu</th><td class="c0"></td><td class="c1"></td><td class="c2"></td></tr><tr><th scope="row">Charte</th><td class="c0 no">—</td><td class="c1"><span class="tick" aria-hidden="true">✓</span> Mini-charte à partir du logo</td><td class="c2"><span class="tick" aria-hidden="true">✓</span> Charte complète (logo, couleurs, polices, ton)</td></tr><tr><th scope="row">Modèles de posts à vos couleurs</th><td class="c0 no">—</td><td class="c1"><span class="tick" aria-hidden="true">✓</span> 10 modèles</td><td class="c2"><span class="tick" aria-hidden="true">✓</span> 12 posts prêts</td></tr><tr><th scope="row">Site internet</th><td class="c0 no">—</td><td class="c1 no">Non (sur devis)</td><td class="c2"><span class="tick" aria-hidden="true">✓</span> Un site d&#x27;une page, sur mobile</td></tr><tr class="grp"><th scope="rowgroup"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-flower"/></svg>Être suivi pendant 3 mois</th><td class="c0"></td><td class="c1"></td><td class="c2"></td></tr><tr><th scope="row">Plan de com : un objectif + le calendrier de votre commerce</th><td class="c0 no">—</td><td class="c1 ok"><span class="tick" aria-label="Oui">✓</span></td><td class="c2 ok"><span class="tick" aria-label="Oui">✓</span></td></tr><tr><th scope="row">Un thème par mois, lié à la saison</th><td class="c0 no">—</td><td class="c1 ok"><span class="tick" aria-label="Oui">✓</span></td><td class="c2 ok"><span class="tick" aria-label="Oui">✓</span></td></tr><tr><th scope="row">Posts prêts chaque mois</th><td class="c0 no">3 posts Google, une fois</td><td class="c1"><span class="tick" aria-hidden="true">✓</span> 8 par mois</td><td class="c2"><span class="tick" aria-hidden="true">✓</span> 8 par mois</td></tr><tr><th scope="row">Actu sur la fiche Google</th><td class="c0 no">—</td><td class="c1"><span class="tick" aria-hidden="true">✓</span> 1 par mois</td><td class="c2"><span class="tick" aria-hidden="true">✓</span> 1 par mois</td></tr><tr><th scope="row">Avis Google</th><td class="c0">5 réponses types + un lien pour demander des avis</td><td class="c1"><span class="tick" aria-hidden="true">✓</span> Une réponse à chaque nouvel avis</td><td class="c2"><span class="tick" aria-hidden="true">✓</span> Une réponse à chaque nouvel avis</td></tr><tr><th scope="row">Bilan chiffré (appels, itinéraires, clics, avis)</th><td class="c0 no">—</td><td class="c1"><span class="tick" aria-hidden="true">✓</span> Chaque mois</td><td class="c2"><span class="tick" aria-hidden="true">✓</span> Chaque mois</td></tr><tr class="grp"><th scope="rowgroup"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-sun"/></svg>L&#x27;argent</th><td class="c0"></td><td class="c1"></td><td class="c2"></td></tr><tr><th scope="row">Prix</th><td class="c0">79 € une fois</td><td class="c1">990 € puis 129 €/mois, 3 mois minimum</td><td class="c2">1 990 €, 3 mois inclus</td></tr><tr><th scope="row">Prix de lancement (10 premiers clients)</th><td class="c0 no">—</td><td class="c1"><span class="tick" aria-hidden="true">✓</span> 99 €/mois à vie</td><td class="c2"><span class="tick" aria-hidden="true">✓</span> 99 €/mois à vie après les 3 mois</td></tr><tr><th scope="row">Total des 3 premiers mois</th><td class="c0">79 €</td><td class="c1">1 377 € (1 287 € au prix de lancement)</td><td class="c2">1 990 €</td></tr><tr><th scope="row">Comment ça se paie</th><td class="c0">À la commande</td><td class="c1">Possible en 3 fois. Coup de propre déduit s&#x27;il date du mois</td><td class="c2">50 % à la commande, 50 % à la livraison</td></tr><tr><th scope="row">Ensuite</th><td class="c0">Rien à payer</td><td class="c1">129 €/mois si vous continuez</td><td class="c2">129 €/mois à partir du 4e mois</td></tr><tr class="grp"><th scope="rowgroup"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-moon"/></svg>Le temps</th><td class="c0"></td><td class="c1"></td><td class="c2"></td></tr><tr><th scope="row">Délai</th><td class="c0">48 h ouvrées</td><td class="c1">Environ 2 semaines, puis 3 mois</td><td class="c2">Environ 4 semaines, puis 3 mois</td></tr><tr><th scope="row">Ce que vous faites</th><td class="c0">Un formulaire de 10 min, les accès, quelques photos</td><td class="c1">Pareil + un appel de 30 min, puis vous publiez (ou envoyez une photo)</td><td class="c2">Pareil que la Saison</td></tr></tbody></table></div>
+      <div class="cmp-m"><article class="cm c0"><small>« On me voit »</small><h3>Le Coup de propre</h3><p class="cm-px">79 € une fois</p><h4>Être vu</h4><ul><li class="">Fiche Google remise au propre</li><li class="">Instagram au propre</li><li class="">Facebook au propre</li><li class="">Mêmes nom, adresse, horaires, téléphone partout</li><li class="">Page créée si elle n'existe pas</li></ul><h4>Être suivi pendant 3 mois</h4><ul><li class="no">Posts prêts chaque mois&nbsp;: 3 posts Google, une fois</li><li class="">Avis Google&nbsp;: 5 réponses types + un lien pour demander des avis</li></ul><h4>L&#x27;argent</h4><ul><li class="">Prix&nbsp;: 79 € une fois</li><li class="">Total des 3 premiers mois&nbsp;: 79 €</li><li class="">Comment ça se paie&nbsp;: À la commande</li><li class="">Ensuite&nbsp;: Rien à payer</li></ul><h4>Le temps</h4><ul><li class="">Délai&nbsp;: 48 h ouvrées</li><li class="">Ce que vous faites&nbsp;: Un formulaire de 10 min, les accès, quelques photos</li></ul></article><article class="cm c1"><small>« On me reconnaît »</small><h3>La Saison FAbuleuse</h3><p class="cm-px">990 € puis 129 €/mois</p><h4>Être vu</h4><ul><li class="">Fiche Google remise au propre</li><li class="">Instagram au propre</li><li class="">Facebook au propre</li><li class="">Mêmes nom, adresse, horaires, téléphone partout</li><li class="">Page créée si elle n'existe pas</li></ul><h4>Être reconnu</h4><ul><li class="">Charte&nbsp;: Mini-charte à partir du logo</li><li class="">Modèles de posts à vos couleurs&nbsp;: 10 modèles</li><li class="no">Site internet&nbsp;: Non (sur devis)</li></ul><h4>Être suivi pendant 3 mois</h4><ul><li class="">Plan de com : un objectif + le calendrier de votre commerce</li><li class="">Un thème par mois, lié à la saison</li><li class="">Posts prêts chaque mois&nbsp;: 8 par mois</li><li class="">Actu sur la fiche Google&nbsp;: 1 par mois</li><li class="">Avis Google&nbsp;: Une réponse à chaque nouvel avis</li><li class="">Bilan chiffré&nbsp;: Chaque mois</li></ul><h4>L&#x27;argent</h4><ul><li class="">Prix&nbsp;: 990 € puis 129 €/mois, 3 mois minimum</li><li class="">Prix de lancement&nbsp;: 99 €/mois à vie</li><li class="">Total des 3 premiers mois&nbsp;: 1 377 € (1 287 € au prix de lancement)</li><li class="">Comment ça se paie&nbsp;: Possible en 3 fois. Coup de propre déduit s&#x27;il date du mois</li><li class="">Ensuite&nbsp;: 129 €/mois si vous continuez</li></ul><h4>Le temps</h4><ul><li class="">Délai&nbsp;: Environ 2 semaines, puis 3 mois</li><li class="">Ce que vous faites&nbsp;: Pareil + un appel de 30 min, puis vous publiez (ou envoyez une photo)</li></ul></article><article class="cm c2"><small>« On me choisit »</small><h3>Le Nouveau Départ</h3><p class="cm-px">1 990 €, 3 mois inclus</p><h4>Être vu</h4><ul><li class="">Fiche Google remise au propre</li><li class="">Instagram au propre</li><li class="">Facebook au propre</li><li class="">Mêmes nom, adresse, horaires, téléphone partout</li><li class="">Page créée si elle n'existe pas</li></ul><h4>Être reconnu</h4><ul><li class="">Charte&nbsp;: Charte complète (logo, couleurs, polices, ton)</li><li class="">Modèles de posts à vos couleurs&nbsp;: 12 posts prêts</li><li class="">Site internet&nbsp;: Un site d&#x27;une page, sur mobile</li></ul><h4>Être suivi pendant 3 mois</h4><ul><li class="">Plan de com : un objectif + le calendrier de votre commerce</li><li class="">Un thème par mois, lié à la saison</li><li class="">Posts prêts chaque mois&nbsp;: 8 par mois</li><li class="">Actu sur la fiche Google&nbsp;: 1 par mois</li><li class="">Avis Google&nbsp;: Une réponse à chaque nouvel avis</li><li class="">Bilan chiffré&nbsp;: Chaque mois</li></ul><h4>L&#x27;argent</h4><ul><li class="">Prix&nbsp;: 1 990 €, 3 mois inclus</li><li class="">Prix de lancement&nbsp;: 99 €/mois à vie après les 3 mois</li><li class="">Total des 3 premiers mois&nbsp;: 1 990 €</li><li class="">Comment ça se paie&nbsp;: 50 % à la commande, 50 % à la livraison</li><li class="">Ensuite&nbsp;: 129 €/mois à partir du 4e mois</li></ul><h4>Le temps</h4><ul><li class="">Délai&nbsp;: Environ 4 semaines, puis 3 mois</li><li class="">Ce que vous faites&nbsp;: Pareil que la Saison</li></ul></article></div>
+      <p class="mentions-tva">Options sur devis&nbsp;: animations pour vos stories, vidéos simples, site plus complet, outils sur mesure. Prix nets, TVA non applicable, art. 293 B du CGI.</p>
+    <div class="replier-bas"><button class="replier" type="button" data-replier>▲ Replier</button></div></div></details><details class="depli depli-bar" id="options"><summary><span>Les options<small>Stories animées, vidéos, site plus complet. Sur devis</small></span><span class="ouvrir">Déplier ↓</span></summary><div class="depli-c"><div class="replier-haut"><button class="replier" type="button" data-replier>▲ Replier</button></div><div class="opts">
+        <div class="opt"><svg viewBox="0 0 100 100" style="color:var(--rose)" aria-hidden="true"><use href="#s-spark"/></svg><b>Petites animations pour vos stories</b><p>Vos photos et votre logo qui bougent, aux couleurs de votre commerce. Prêtes à poster.</p><span class="sd">Sur devis</span></div>
+        <div class="opt"><svg viewBox="0 0 100 100" style="color:var(--soleil)" aria-hidden="true"><use href="#s-star5"/></svg><b>Vidéos simples avec vos contenus</b><p>Vous filmez avec votre téléphone, je monte une vidéo courte et propre.</p><span class="sd">Sur devis</span></div>
+        <div class="opt"><svg viewBox="0 0 100 100" style="color:var(--rouge)" aria-hidden="true"><use href="#s-burst"/></svg><b>Un site plus complet</b><p>Plusieurs pages, prise de rendez-vous, boutique&nbsp;: un site à votre mesure.</p><span class="sd">Sur devis</span></div>
+        <div class="opt"><svg viewBox="0 0 100 100" style="color:var(--lilas)" aria-hidden="true"><use href="#s-flower"/></svg><b>Des outils sur mesure</b><p>Devis, relances, rendez-vous qui se font tout seuls. Après un diagnostic temps gratuit.</p><span class="sd">Sur devis</span></div>
+      </div><div class="replier-bas"><button class="replier" type="button" data-replier>▲ Replier</button></div></div></details></div>
+      <div class="sur-mesure" id="sur-mesure"><div class="sm-tete"><span class="lvl">À part</span><b>Des outils sur mesure</b><span>Ces petites tâches qui vous mangent la semaine, sans que vous le voyiez. Cliquez sur un métier&nbsp;:</span></div><div class="sits"><details class="sit"><summary><svg viewBox="0 0 100 100" style="color:var(--soleil)" aria-hidden="true"><use href="#s-burst"/></svg><b>Le plombier</b><span class="sit-t">≈ 3 h gagnées par semaine</span></summary><div class="sit-c"><p class="sit-pb">Il retape ses devis le soir, après le travail.</p><p class="sit-ok">Le devis se remplit depuis son téléphone et part tout seul, à ses couleurs.</p></div></details><details class="sit"><summary><svg viewBox="0 0 100 100" style="color:var(--lilas)" aria-hidden="true"><use href="#s-moon"/></svg><b>Le masseur</b><span class="sit-t">≈ 2 h gagnées par semaine</span></summary><div class="sit-c"><p class="sit-pb">Il répond dix fois aux mêmes SMS&nbsp;: « Vous avez de la place jeudi&nbsp;? »</p><p class="sit-ok">Un lien de réservation répond pour lui, et un rappel part la veille.</p></div></details><details class="sit"><summary><svg viewBox="0 0 100 100" style="color:var(--rose)" aria-hidden="true"><use href="#s-sun"/></svg><b>La couvreuse</b><span class="sit-t">≈ 1 h gagnée par semaine, et l'argent rentre</span></summary><div class="sit-c"><p class="sit-pb">Elle oublie de relancer les factures pas payées.</p><p class="sit-ok">La relance part toute seule, polie, une semaine après.</p></div></details><details class="sit"><summary><svg viewBox="0 0 100 100" style="color:var(--fluo-citron)" aria-hidden="true"><use href="#s-flower"/></svg><b>La formatrice</b><span class="sit-t">≈ 2 h gagnées par semaine</span></summary><div class="sit-c"><p class="sit-pb">Elle recopie les mêmes infos dans trois fichiers après chaque inscription.</p><p class="sit-ok">Un seul formulaire, et tout se remplit d'un coup.</p></div></details><details class="sit"><summary><svg viewBox="0 0 100 100" style="color:var(--rouge)" aria-hidden="true"><use href="#s-star5"/></svg><b>L'agente immobilière</b><span class="sit-t">≈ 2 h gagnées par semaine</span></summary><div class="sit-c"><p class="sit-pb">Elle refait le même contrat pour chaque client, en changeant le nom, l'adresse, les dates.</p><p class="sit-ok">Elle remplit 5 cases, le document se crée tout seul, prêt à signer.</p></div></details></div><div class="sm-deux"><p>Et bien d'autres tâches mangent votre temps sans que vous le voyiez. Pour chacune, deux façons d'agir&nbsp;:</p><div class="deux"><div><b>On vous forme</b><span>Vous apprenez à faire la tâche plus vite, avec les bons outils. Vous restez autonome.</span></div><div><b>On crée l'outil</b><span>Un outil sur mesure fait la tâche pour vous. Vous n'y pensez plus.</span></div></div></div><div class="sm-pied"><span>Vous vous reconnaissez&nbsp;? Sur devis, après un diagnostic temps gratuit.</span><a class="btn small" href="diagnostic.html" data-offre="accomp">En parler</a></div></div>
+      
     </div>
   </section>
 
@@ -806,6 +893,7 @@ body.menu-ouvert{overflow:hidden}
           <li style="--c:var(--vert)"><span class="lieu">Bretagne</span><p>Depuis le Covid, je gère la communication du Malvern et du Marcellin : des milliers d'abonnés, une très bonne visibilité, et beaucoup de tâches automatisées pour gagner du temps et de l'argent.</p></li>
         </ol>
         <div class="pourquoi"><b>Pourquoi FALALA</b><p>En tenant nos propres lieux, j'ai vu des commerçants voisins, des amis, galérer. Pas pour gagner le concours de la meilleure note Google : juste pour être vus, pour exister. Nous, on avait les outils. Eux non. FALALA, c'est pour leur donner les mêmes.</p></div>
+        <div class="replier-bas"><button class="replier" type="button" data-replier>▲ Replier</button></div>
       </details>
     </div>
   </section>
@@ -813,6 +901,19 @@ body.menu-ouvert{overflow:hidden}
   
 
   
+
+<section class="bloc faq" id="questions" data-way="0.97,0.1 0.97,0.9">
+    <div class="wrap">
+      <h2 class="big">Vos questions</h2>
+      <details><summary>Je n'y connais rien. C'est grave ?</summary><p>Pas du tout. C'est notre métier, pas le vôtre. On explique tout simplement.</p></details>
+      <details><summary>Je dois m'engager ?</summary><p>Non. Le diagnostic est gratuit, le Coup de propre se paie une fois. La Saison FAbuleuse&nbsp;: 3 mois minimum, puis il s'arrête quand vous voulez.</p></details>
+      <details><summary>Ça me prend combien de temps ?</summary><p>5 minutes pour le formulaire. Ensuite, une photo par email quand vous voulez&nbsp;: on s'occupe du reste.</p></details>
+      <details><summary>Et votre image, votre logo ?</summary><p>Oui, c'est dans le Premium. Je suis graphiste : je lis votre commerce comme une histoire, puis je lui donne une image claire et la même partout, de la vitrine à Google.</p></details>
+      <details><summary>Et après le Coup de propre ?</summary><p>Rien d'obligatoire. Si vous manquez de temps, passez à la Saison FAbuleuse&nbsp;: une mini-charte et un plan de com, appliqués pendant 3 mois. Si votre image fait amateur, le Premium remet tout à zéro.</p></details>
+      <details><summary>Vous faites aussi des vidéos ou des animations&nbsp;?</summary><p>Oui, en option&nbsp;: de petites animations pour vos stories, et le montage de vidéos simples à partir de ce que vous filmez. Sur devis.</p></details>
+      <details><summary>Vous faites aussi des outils sur mesure&nbsp;?</summary><p>Oui, à part des 3 offres&nbsp;: des outils no-code et IA pour vos devis, relances ou prises de rendez-vous. Sur devis, après un diagnostic temps gratuit.</p></details>
+    </div>
+  </section>
 
 <section class="diag" id="diagnostic" data-way="0.975,0.06 0.975,0.9">
     <svg class="fl" style="--d:1.4;--r:120;left:-4%;top:80%;width:min(20vw,210px);height:min(22vw,230px);color:var(--rouge)"><use href="#s-burst"/></svg>
@@ -1062,6 +1163,22 @@ body.menu-ouvert{overflow:hidden}
     }));
     // ouvrir « Mon parcours » si on arrive par le lien
     const t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.tagName === 'DETAILS') t.open = true;
+  })();
+  /* --- déplier / replier --- */
+  (() => {
+    const ouvrir = (id, scroll) => { const d = document.getElementById(id); if (!d) return; d.open = true; if (scroll) setTimeout(() => d.scrollIntoView({behavior:'smooth', block:'start'}), 30); };
+    document.querySelectorAll('[data-ouvre]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.depli.offre[open]').forEach(o => { if (o.id !== b.dataset.ouvre) o.open = false; });
+      ouvrir(b.dataset.ouvre, true);
+    }));
+    document.querySelectorAll('[data-replier]').forEach(b => b.addEventListener('click', () => {
+      const d = b.closest('details'); if (!d) return; d.open = false;
+      const cible = d.classList.contains('offre') ? document.querySelector('[data-ouvre="' + d.id + '"]').closest('.card') : d;
+      (cible || d).scrollIntoView({behavior:'smooth', block: d.classList.contains('offre') ? 'center' : 'start'});
+    }));
+    const alias = {'offre-diagnostic':'diagnostic', methode:'offres'};
+    const h = location.hash.slice(1); if (alias[h]) location.hash = '#' + alias[h];
+    const t = h && document.getElementById(h); if (t && t.tagName === 'DETAILS') { t.open = true; setTimeout(() => t.scrollIntoView({block:'start'}), 60); }
   })();
 </script>
 
