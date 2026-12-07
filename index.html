@@ -74,6 +74,83 @@
 .card .resume{margin:2px 0 0;font-size:15.5px;line-height:1.45}
 .deduit{margin:0;font-size:14px;line-height:1.4;font-weight:700;border:2px dashed currentColor;border-radius:14px;padding:8px 12px}
 .lancement{margin:0;font-size:14px;line-height:1.35;background:var(--soleil);color:var(--encre);border:2px solid var(--encre);border-radius:999px;padding:5px 14px;align-self:flex-start}
+.tiers .card .px2{min-height:104px;align-content:start}
+.card .puis-mois.vide{background:transparent;color:inherit;border-style:dashed}
+.tiers .card .resume{font-size:16px;line-height:1.45;margin:0}
+.tiers .card .note{margin:0;font-size:13px;line-height:1.4;opacity:.9}
+.card .card-pied{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:14px}
+.card .card-pied .btn{margin-top:0}
+/* comparatif gai */
+.cmp-intro{max-width:720px;margin:0 0 24px;font-size:17px}
+.cmp-wrap{overflow:visible;border:0;box-shadow:none;background:transparent}
+.cmp{width:100%;border-collapse:separate;border-spacing:12px 0;margin:0 -12px;font-family:var(--f-body);font-size:15px;line-height:1.4;color:var(--fg)}
+.cmp th,.cmp td{padding:10px 16px;text-align:left;vertical-align:middle;border:0}
+.cmp tbody th{font-weight:600;width:28%;padding-left:0}
+.cmp .c0{background:var(--soleil);color:var(--encre)}
+.cmp .c1{background:var(--rouge);color:var(--blanc)}
+.cmp .c2{background:var(--encre);color:var(--blanc)}
+.cmp tbody tr:not(.grp) td{border-top:2px dotted color-mix(in srgb,currentColor 35%,transparent)}
+.cmp tbody tr.grp+tr td{border-top:0}
+.cmp thead th{padding:22px 16px 18px;border-radius:22px 22px 0 0;font-family:var(--f-display);font-weight:900;font-size:20px;line-height:1.1;vertical-align:bottom}
+.cmp thead th small{display:block;font-family:var(--f-body);font-size:15px;font-weight:700;margin-bottom:6px}
+.cmp thead th span{display:inline-block;margin-top:10px;font-family:var(--f-body);font-size:14px;font-weight:700;background:var(--blanc);color:var(--encre);border:2px solid var(--encre);border-radius:999px;padding:3px 12px}
+.cmp tbody tr:last-child td{border-radius:0 0 22px 22px;padding-bottom:22px}
+.cmp tr.grp th{padding:26px 0 8px;font-family:var(--f-display);font-weight:900;font-size:19px;color:var(--fg)}
+.cmp tr.grp th svg{width:26px;height:26px;vertical-align:-6px;margin-right:10px;color:var(--rouge)}
+.cmp tr.grp td{padding:0}
+.cmp .tick{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blanc);color:var(--encre);font-weight:900;font-size:14px;border:2px solid var(--encre);margin-right:4px;vertical-align:middle}
+.cmp td.ok{text-align:left}
+.cmp td.no{opacity:.6}
+.cmp-m{display:none}
+@media (max-width:860px){
+ .cmp-wrap{display:none}.cmp-m{display:grid;gap:18px}
+ .cm{border:2px solid var(--encre);border-radius:22px;padding:20px;box-shadow:4px 4px 0 var(--encre)}
+ .cm.c0{background:var(--soleil);color:var(--encre)}.cm.c1{background:var(--rouge);color:var(--blanc)}.cm.c2{background:var(--encre);color:var(--blanc);box-shadow:4px 4px 0 var(--soleil)}
+ .cm small{font-weight:700;font-size:15px}
+ .cm h3{font-family:var(--f-display);font-weight:900;font-size:24px;line-height:1.1;margin:4px 0 8px}
+ .cm .cm-px{display:inline-block;margin:0 0 6px;font-weight:700;background:var(--blanc);color:var(--encre);border:2px solid var(--encre);border-radius:999px;padding:3px 12px;font-size:14.5px}
+ .cm h4{font-family:var(--f-display);font-weight:900;font-size:16px;margin:16px 0 6px}
+ .cm ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px;line-height:1.4}
+ .cm li{padding-left:28px;position:relative}
+ .cm li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--blanc);color:var(--encre);font-weight:900;font-size:12px;display:grid;place-items:center;border:2px solid var(--encre)}
+ .cm li.no{opacity:.75}.cm li.no::before{content:"–"}
+}
+/* typo lisible : la police haute seulement pour les gros titres */
+.card h3,.card .lvl,.card .cond b,.entree .cond b,.sur-mesure .lvl,#menu h2,.dt-tete .lvl,.dt-cols h4,.dt-temps b,.opt .sd,.marche .k,.step h3,.choix th{font-family:var(--f-body)!important;font-weight:700!important;letter-spacing:.04em!important}
+.card h3{font-size:16px!important}
+.sur-mesure{display:block!important}
+.sur-mesure .sm-tete{display:grid;gap:6px;justify-items:start;max-width:760px}
+.sits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.sit{border:2px solid var(--encre);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--blanc)}
+.sit svg{width:30px;height:30px}
+.sit b{font-family:var(--f-display);font-weight:900;font-size:17px}
+.sit p{margin:0;font-size:14.5px;line-height:1.4}
+.sit .sit-pb{font-weight:600}
+.sit .sit-ok::before{content:"→ ";font-weight:700}
+.sit .sit-t{margin-top:auto;align-self:flex-start;font-weight:700;font-size:13.5px;background:var(--soleil);border:2px solid var(--encre);border-radius:999px;padding:3px 10px}
+.sm-pied{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:18px;font-size:15px}
+@media (max-width:900px){.sits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.sits{grid-template-columns:1fr}}
+.sur-mesure .sits{display:grid;max-width:none;justify-items:stretch}
+.sur-mesure .sm-pied{display:flex;max-width:none}
+.sur-mesure .sit b{font-size:17px;line-height:1.15}
+.sur-mesure .sm-tete b{font-size:clamp(20px,2vw,26px)}
+.sur-mesure .sits{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1100px){.sur-mesure .sits{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.sur-mesure .sits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.sur-mesure .sits{grid-template-columns:1fr}}
+.sur-mesure .sm-deux{display:block;max-width:none;margin-top:20px}
+.sm-deux p{margin:0 0 12px;font-size:16px;font-weight:600}
+.sur-mesure .deux{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:none}
+.sur-mesure .deux>div{display:grid;gap:4px;max-width:none;border:2px dashed var(--encre);border-radius:18px;padding:14px 16px;background:color-mix(in srgb,var(--lilas) 30%,var(--blanc))}
+.sur-mesure .deux b{font-size:18px}
+.deux span{font-size:15px;line-height:1.4}
+@media (max-width:600px){.sur-mesure .deux{grid-template-columns:1fr}}
+.diag-cta{background:var(--blanc);color:var(--encre);border:2px solid var(--encre);border-radius:24px;box-shadow:4px 4px 0 var(--encre);padding:clamp(22px,3vw,36px);display:grid;gap:14px;align-content:start}
+.diag-cta .dc-t{margin:0;font-family:var(--f-display);font-weight:900;font-size:clamp(20px,2vw,26px);line-height:1.15}
+.diag-cta ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:17px}
+.diag-cta .btn{justify-self:start}
+.diag-cta .dc-m{margin:0;font-size:15px}
 </style>
 <style>
 /* Affiche typographique : les mots font la mise en page, des formes remplacent des lettres,
@@ -605,7 +682,7 @@ body.menu-ouvert{overflow:hidden}
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Menu</span></button>
       <button class="mode" id="son" type="button" aria-pressed="true" aria-label="Couper le son de la bille"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><g class="ondes" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></g><path class="barre" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"/></svg></button>
       <button class="mode" id="mode" type="button" aria-label="Passer en mode clair"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg></button>
-      <a class="btn small" href="#diagnostic"><span class="m-hide">Mon diagnostic gratuit</span><span class="m-show">Diagnostic gratuit</span></a>
+      <a class="btn small" href="diagnostic.html"><span class="m-hide">Mon diagnostic gratuit</span><span class="m-show">Diagnostic gratuit</span></a>
     </nav>
   </div>
 </header>
@@ -620,11 +697,12 @@ body.menu-ouvert{overflow:hidden}
       <h2>Les offres</h2>
       <ul>
         <li><a href="solutions.html"><span><span class="m-dot" style="background:var(--fluo-citron)"></span><b>Toutes les offres</b><span class=q>Prix, contenu, délais</span></span><small>→</small></a></li>
+        <li><a href="solutions.html#choisir"><span><span class="m-dot" style="background:var(--lilas)"></span><b>Comparer les offres</b><span class=q>Le tableau, ligne par ligne</span></span><small>→</small></a></li>
         <li><a href="solutions.html#options"><span><span class="m-dot" style="background:var(--rose)"></span><b>Les options</b><span class=q>Stories animées, vidéos, site plus complet</span></span><small>sur devis</small></a></li>
         <li><a href="solutions.html#offre-diagnostic"><span><span class="m-dot" style="background:var(--blanc)"></span><b>Diagnostic gratuit</b><span class=q>« Par où commencer ? »</span></span><small>0 €</small></a></li>
-        <li><a href="solutions.html#offre-google"><span><span class="m-dot" style="background:var(--soleil)"></span><b>Standard</b><span class=q>Pack Google · « On ne me trouve pas »</span></span><small>79 €</small></a></li>
-        <li><a href="solutions.html#offre-suivi"><span><span class="m-dot" style="background:var(--rouge)"></span><b>Intermédiaire</b><span class=q>Mise à neuf + Plan FAbuleux · « Je n’ai pas le temps »</span></span><small>990 € puis 129 €/mois</small></a></li>
-        <li><a href="solutions.html#forfait"><span><span class="m-dot" style="background:var(--encre)"></span><b>Premium</b><span class=q>Forfait complet · « Je veux tout remettre à zéro »</span></span><small>1 990 €</small></a></li>
+        <li><a href="solutions.html#offre-google"><span><span class="m-dot" style="background:var(--soleil)"></span><b>Standard</b><span class=q>Coup de propre · « On me voit »</span></span><small>79 €</small></a></li>
+        <li><a href="solutions.html#offre-suivi"><span><span class="m-dot" style="background:var(--rouge)"></span><b>Intermédiaire</b><span class=q>La Saison FAbuleuse · « On me reconnaît »</span></span><small>990 € puis 129 €/mois</small></a></li>
+        <li><a href="solutions.html#forfait"><span><span class="m-dot" style="background:var(--encre)"></span><b>Premium</b><span class=q>Le Nouveau Départ · « On me choisit »</span></span><small>1 990 €</small></a></li>
         <li><a href="solutions.html#sur-mesure"><span><span class="m-dot" style="background:var(--lilas)"></span><b>Outils sur mesure</b><span class=q>À part : devis, relances, rendez-vous</span></span><small>sur devis</small></a></li>
       </ul>
     </div>
@@ -640,13 +718,13 @@ body.menu-ouvert{overflow:hidden}
       <ul>
         <li><a href="#visages"><span><b>Moi, c’est Fanny</b><span class=q>Une vraie personne, zéro jargon</span></span></a></li>
         <li><a href="#parcours"><span><b>Mon parcours</b><span class=q>De Paris à la Bretagne</span></span></a></li>
-        <li><a href="#diagnostic"><span><b>Me contacter</b><span class=q>Réponse sous 48 h</span></span></a></li>
+        <li><a href="mailto:contact@falala.fr"><span><b>Me contacter</b><span class=q>contact@falala.fr</span></span></a></li>
       </ul>
     </div>
   </div>
   <div class="wrap m-cta">
     <p>Vous ne savez pas par où commencer&nbsp;? Le diagnostic est gratuit.</p>
-    <a class="btn" href="#diagnostic">Mon diagnostic gratuit</a>
+    <a class="btn" href="diagnostic.html">Mon diagnostic gratuit</a>
   </div>
 </div>
 
@@ -669,7 +747,7 @@ body.menu-ouvert{overflow:hidden}
       <div class="hero-foot">
         <p><b>On vous enlève le stress de la visibilité.</b><br>Commerçants et artisans, avec ou sans vitrine.</p>
         <div class="act">
-          <a class="btn" href="#diagnostic">Mon diagnostic gratuit</a>
+          <a class="btn" href="diagnostic.html">Mon diagnostic gratuit</a>
         </div>
         <div class="badge" aria-hidden="true"><svg><use href="#s-burst"/></svg><b>100 %<br>GRATUIT</b></div>
       </div>
@@ -688,12 +766,12 @@ body.menu-ouvert{overflow:hidden}
     <div class="wrap">
       <h2 class="big">Un problème&nbsp;?<br><span class="w">Une solution.</span></h2>
       <div class="cards tiers">
-        <article id="offre-google" class="card tilt" style="--bg:var(--soleil);--pat:conic-gradient(var(--encre) 25%,var(--blanc) 0 50%,var(--encre) 0 75%,var(--blanc) 0) 0 0/16px 16px"><span class="lvl">Standard</span><span class="cap">«&nbsp;On ne me trouve pas&nbsp;»</span><h3>Le Pack Google</h3><div class="px2"><span class="px">79&nbsp;€ <small>une fois</small></span></div><p class="resume">Votre fiche Google remise au propre (horaires, photos, description) pour qu'on vous trouve, plus des posts et des réponses toutes prêtes à vos avis.</p><a class="plus" href="solutions.html#detail-google">En savoir plus</a><a class="btn small" href="#diagnostic" data-offre="pack">Je le veux</a></article>
-        <article id="offre-suivi" class="card tilt dk" style="--bg:var(--rouge);--pat:repeating-linear-gradient(-45deg,var(--encre) 0 8px,var(--blanc) 8px 16px)"><span class="lvl">Intermédiaire</span><span class="cap">«&nbsp;Je n'ai pas le temps&nbsp;»</span><h3>Mise à neuf + Plan FAbuleux</h3><div class="px2"><span class="px">990&nbsp;€ <small>une fois</small></span><span class="puis-mois">puis <b>129&nbsp;€</b> / mois</span></div><p class="lancement">Prix de lancement&nbsp;: <b>99&nbsp;€/mois à vie</b> pour les 10 premiers clients.</p><p class="resume">On remet votre image au propre une fois (fiche Google, couleurs, modèles de posts). Puis chaque mois, vos posts sont prêts, vos avis ont leur réponse, et vous voyez vos chiffres monter.</p><p class="deduit">Déjà un Pack Google&nbsp;? Il est déduit si vous passez à la mise à neuf dans le mois. Le reste se paie en 3 fois.</p><a class="plus" href="solutions.html#detail-suivi">En savoir plus</a><a class="btn small" href="#diagnostic" data-offre="accomp">En parler</a></article>
-        <article id="forfait" class="card tilt dk prem" style="--bg:var(--encre);--pat:radial-gradient(circle,var(--encre) 0 4px,transparent 4.5px) 0 0/16px 16px,var(--fluo-citron)"><span class="lvl">Premium</span><span class="cap">«&nbsp;Je veux tout remettre à zéro&nbsp;»</span><h3>Le forfait complet</h3><div class="px2"><span class="px">1&nbsp;990&nbsp;€ <small>une fois</small></span><span class="puis-mois">puis <b>129&nbsp;€</b> / mois</span></div><p class="resume">On refait tout : votre logo et vos couleurs, un site, votre fiche Google et 12 posts. Puis 3 mois de Plan FAbuleux inclus pour que ça vive.</p><a class="plus" href="solutions.html#detail-forfait">En savoir plus</a><a class="btn small" href="#diagnostic" data-offre="accomp">En parler</a></article>
+        <article id="offre-google" class="card tilt" style="--bg:var(--soleil);--pat:conic-gradient(var(--encre) 25%,var(--blanc) 0 50%,var(--encre) 0 75%,var(--blanc) 0) 0 0/16px 16px"><span class="lvl">Standard</span><span class="cap">«&nbsp;On me voit&nbsp;»</span><h3>Le Coup de propre</h3><div class="px2"><span class="px">79&nbsp;€ <small>une fois</small></span><span class="puis-mois vide">sans abonnement</span></div><p class="resume">Vos pages Google, Instagram et Facebook remises au propre, avec les mêmes infos partout, pour qu'on vous trouve.</p><div class="card-pied"><a class="plus" href="solutions.html#detail-google">En savoir plus</a><a class="btn small" href="diagnostic.html" data-offre="pack">Je le veux</a></div></article>
+        <article id="offre-suivi" class="card tilt dk" style="--bg:var(--rouge);--pat:repeating-linear-gradient(-45deg,var(--encre) 0 8px,var(--blanc) 8px 16px)"><span class="lvl">Intermédiaire</span><span class="cap">«&nbsp;On me reconnaît&nbsp;»</span><h3>La Saison FAbuleuse</h3><div class="px2"><span class="px">990&nbsp;€ <small>une fois</small></span><span class="puis-mois">puis <b>129&nbsp;€</b> / mois</span></div><p class="resume">Une mini-charte et un plan de com, appliqués pendant 3 mois&nbsp;: vos posts et vos réponses aux avis sont prêts.</p><p class="note">Lancement&nbsp;: 99&nbsp;€/mois à vie pour les 10 premiers clients. Déjà un Coup de propre&nbsp;? Il est déduit.</p><div class="card-pied"><a class="plus" href="solutions.html#detail-suivi">En savoir plus</a><a class="btn small" href="diagnostic.html" data-offre="accomp">En parler</a></div></article>
+        <article id="forfait" class="card tilt dk prem" style="--bg:var(--encre);--pat:radial-gradient(circle,var(--encre) 0 4px,transparent 4.5px) 0 0/16px 16px,var(--fluo-citron)"><span class="lvl">Premium</span><span class="cap">«&nbsp;On me choisit&nbsp;»</span><h3>Le Nouveau Départ</h3><div class="px2"><span class="px">1&nbsp;990&nbsp;€ <small>une fois</small></span><span class="puis-mois">3 mois inclus</span></div><p class="resume">On remet tout à zéro&nbsp;: charte complète, site d'une page, 12 posts, puis une Saison FAbuleuse.</p><div class="card-pied"><a class="plus" href="solutions.html#detail-forfait">En savoir plus</a><a class="btn small" href="diagnostic.html" data-offre="accomp">En parler</a></div></article>
       </div>
-      <div class="sur-mesure" id="sur-mesure"><div><span class="lvl">À part</span><b>Des outils sur mesure</b><span>No-code et IA, pour gagner du temps : devis, relances, prises de rendez-vous. Sur devis, après un diagnostic temps gratuit.</span></div><a class="btn small" href="#diagnostic" data-offre="accomp">En parler</a></div>
-      <p class="tiers-note">Pas sûr de votre choix&nbsp;? <a href="#diagnostic">Commencez par le diagnostic gratuit</a>. Tout le détail&nbsp;: <a href="solutions.html">les offres</a>.</p>
+      <div class="sur-mesure" id="sur-mesure"><div class="sm-tete"><span class="lvl">À part</span><b>Des outils sur mesure</b><span>Ces petites tâches qui vous mangent la semaine, sans que vous le voyiez. Quelques exemples&nbsp;:</span></div><div class="sits"><article class="sit"><svg viewBox="0 0 100 100" style="color:var(--soleil)" aria-hidden="true"><use href="#s-burst"/></svg><b>Le plombier</b><p class="sit-pb">Il retape ses devis le soir, après le travail.</p><p class="sit-ok">Le devis se remplit depuis son téléphone et part tout seul, à ses couleurs.</p><span class="sit-t">≈ 3 h gagnées par semaine</span></article><article class="sit"><svg viewBox="0 0 100 100" style="color:var(--lilas)" aria-hidden="true"><use href="#s-moon"/></svg><b>Le masseur</b><p class="sit-pb">Il répond dix fois aux mêmes SMS&nbsp;: « Vous avez de la place jeudi&nbsp;? »</p><p class="sit-ok">Un lien de réservation répond pour lui, et un rappel part la veille.</p><span class="sit-t">≈ 2 h gagnées par semaine</span></article><article class="sit"><svg viewBox="0 0 100 100" style="color:var(--rose)" aria-hidden="true"><use href="#s-sun"/></svg><b>La couvreuse</b><p class="sit-pb">Elle oublie de relancer les factures pas payées.</p><p class="sit-ok">La relance part toute seule, polie, une semaine après.</p><span class="sit-t">≈ 1 h gagnée par semaine, et l'argent rentre</span></article><article class="sit"><svg viewBox="0 0 100 100" style="color:var(--fluo-citron)" aria-hidden="true"><use href="#s-flower"/></svg><b>La formatrice</b><p class="sit-pb">Elle recopie les mêmes infos dans trois fichiers après chaque inscription.</p><p class="sit-ok">Un seul formulaire, et tout se remplit d'un coup.</p><span class="sit-t">≈ 2 h gagnées par semaine</span></article><article class="sit"><svg viewBox="0 0 100 100" style="color:var(--rouge)" aria-hidden="true"><use href="#s-star5"/></svg><b>L'agente immobilière</b><p class="sit-pb">Elle refait le même contrat pour chaque client, en changeant le nom, l'adresse, les dates.</p><p class="sit-ok">Elle remplit 5 cases, le document se crée tout seul, prêt à signer.</p><span class="sit-t">≈ 2 h gagnées par semaine</span></article></div><div class="sm-deux"><p>Et bien d'autres tâches mangent votre temps sans que vous le voyiez. Pour chacune, deux façons d'agir&nbsp;:</p><div class="deux"><div><b>On vous forme</b><span>Vous apprenez à faire la tâche plus vite, avec les bons outils. Vous restez autonome.</span></div><div><b>On crée l'outil</b><span>Un outil sur mesure fait la tâche pour vous. Vous n'y pensez plus.</span></div></div></div><div class="sm-pied"><span>Vous vous reconnaissez&nbsp;? Sur devis, après un diagnostic temps gratuit.</span><a class="btn small" href="diagnostic.html" data-offre="accomp">En parler</a></div></div>
+      <p class="tiers-note">Pas sûr de votre choix&nbsp;? <a href="diagnostic.html">Commencez par le diagnostic gratuit</a>. <a href="solutions.html#choisir">Comparer les 3 offres</a>.</p>
     </div>
   </section>
 
@@ -742,31 +820,17 @@ body.menu-ouvert{overflow:hidden}
     <div class="wrap">
       <div class="l">
         <h2 class="big">On en <span class="w">parle&nbsp;?</span></h2>
-        <p>Laissez vos coordonnées. Réponse sous 48 h, gratuitement et sans engagement.</p>
+        <p>Le plus simple&nbsp;: commencez par le diagnostic. C'est gratuit et sans engagement.</p>
         <ul class="rassure">
-          <li>Gratuit</li><li>Sans engagement</li><li>Réponse sous 48 h</li>
+          <li>Gratuit</li><li>Sans engagement</li><li>3 minutes</li>
         </ul>
       </div>
-      <form id="diag-form" name="diagnostic" method="POST" novalidate>
-        <input type="hidden" name="form-name" value="diagnostic">
-        <p hidden><label>Ne pas remplir<input name="site-web"></label></p>
-        <fieldset class="choix">
-          <legend>Je veux…</legend>
-          <label class="c1"><input type="radio" name="demande" value="Diagnostic gratuit" checked><span><b>Mon diagnostic gratuit</b><small>Votre score et 3 priorités</small></span></label>
-          <label class="c2"><input type="radio" name="demande" value="Pack Google Express 99 €" id="r-pack"><span><b>Le Pack Google à 79&nbsp;€</b><small>Prêt en 48&nbsp;h</small></span></label>
-          <label class="c3"><input type="radio" name="demande" value="Accompagnement : marque, suivi ou forfait complet" id="r-accomp"><span><b>Aller plus loin</b><small>Une offre ou du sur mesure : on en parle</small></span></label>
-        </fieldset>
-        <div class="duo-ch">
-          <label for="f-nom">Nom du commerce<input type="text" id="f-nom" name="nom" required placeholder="Boulangerie du Port"></label>
-          <label for="f-ville">Ville<input type="text" id="f-ville" name="ville" required placeholder="Vannes"></label>
-        </div>
-        <label for="f-email">Email<input type="email" id="f-email" name="email" required placeholder="vous@exemple.fr"></label>
-        <label for="f-tel">Téléphone (facultatif)<input type="tel" id="f-tel" name="telephone" placeholder="06 12 34 56 78"></label>
-        <label for="f-lien">Lien de votre fiche Google (facultatif)<input type="text" id="f-lien" name="lien" inputmode="url" placeholder="https://maps.app.goo.gl/…"><small class="aide">Sur Google Maps : votre commerce › Partager › Copier le lien. Avec le lien, le diagnostic est plus juste.</small></label>
-        <label for="f-projet">Votre projet en quelques mots (facultatif)<textarea id="f-projet" name="projet" placeholder="Ce que vous voulez améliorer en premier"></textarea></label>
-        <button class="btn envoi" type="submit">Envoyer ma demande <span aria-hidden="true">→</span></button>
-        <p class="ok" id="diag-ok" hidden>Merci ! Votre demande est bien partie. Réponse sous 48 h.</p>
-      </form>
+      <div class="diag-cta">
+        <p class="dc-t">3 minutes de questions, et vous voyez tout de suite&nbsp;:</p>
+        <ul><li>Votre score de visibilité</li><li>L'offre qui vous correspond</li><li>Puis vous choisissez&nbsp;: vous commandez, ou on s'appelle</li></ul>
+        <a class="btn envoi" href="diagnostic.html">Je commence mon diagnostic <span aria-hidden="true">→</span></a>
+        <p class="dc-m">Une question avant&nbsp;? <a href="mailto:contact@falala.fr">contact@falala.fr</a></p>
+      </div>
     </div>
   </section>
 </main>
@@ -941,21 +1005,6 @@ body.menu-ouvert{overflow:hidden}
       c.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * 14).toFixed(2));
     });
     c.addEventListener('pointerleave', () => { c.style.setProperty('--ry', 0); c.style.setProperty('--rx', 0); });
-  });
-
-  document.querySelectorAll('[data-offre="accomp"]').forEach(a => a.addEventListener('click', () => { document.getElementById('r-accomp').checked = true; }));
-  document.querySelectorAll('[data-offre="pack"]').forEach(a => a.addEventListener('click', () => { document.getElementById('r-pack').checked = true; }));
-  const form = document.getElementById('diag-form');
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    if (!form.checkValidity()){ form.reportValidity(); return; }
-    const btn = form.querySelector('button'); btn.disabled = true;
-    if (form.elements['site-web'].value) { document.getElementById('diag-ok').hidden = false; form.reset(); btn.disabled = false; return; }
-    // envoi direct à la machine Make (FAB 02)
-    fetch('https://hook.eu1.make.com/u5iqbypkvnnet4gtsemytk463dbzro4t', {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:(() => { const fd = new FormData(form), p = new URLSearchParams(); p.append('form_name','diagnostic'); for (const [k,v] of fd) if (k !== 'form-name' && k !== 'site-web') p.append('data['+k+']', v); return p.toString(); })()})
-      .then(() => { document.getElementById('diag-ok').hidden = false; form.reset(); })
-      .catch(() => { alert("Oups, l'envoi n'a pas marché. Réessayez dans un instant."); })
-      .finally(() => { btn.disabled = false; });
   });
 
   /* --- le petit son de la bille (s'active au premier clic ou toucher, comme le veulent les navigateurs) --- */
