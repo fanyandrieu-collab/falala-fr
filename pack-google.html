@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Pack Google · vos informations · FALALA</title>
+<title>Coup de propre · vos informations · FALALA</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@700;900&display=swap">
 <style>
 :root{--papier:#EEE8E2;--encre:#101010;--rouge:#D7362C;--jaune:#FFD23F;--vert:#1EA672;--indigo:#4A37E3;--blanc:#fff;
---f-body:'Space Grotesk',system-ui,sans-serif;--f-cond:'Anton',Impact,sans-serif;--f-display:'Unbounded','Arial Black',sans-serif}
+--f-body:'Space Grotesk',system-ui,sans-serif;--f-cond:'Unbounded','Arial Black',sans-serif;--f-display:'Unbounded','Arial Black',sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--papier);color:var(--encre);font-family:var(--f-body);font-size:17px;line-height:1.5}
 header{padding:28px 20px 8px;max-width:760px;margin:auto}
@@ -37,7 +37,7 @@ button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--encre)}
 <body>
 <header><a class="logo" href="/"><b>FA</b>LALA</a></header>
 <main>
-<h1>Votre Pack Google</h1>
+<h1>Votre Coup de propre</h1>
 <p class="intro">Merci pour votre commande&nbsp;! Remplissez ce formulaire (10 minutes). Avec vos réponses, je prépare votre fiche Google, prête en 48&nbsp;h ouvrées.</p>
 
 <form name="pack-google" id="pack-form" method="POST" action="merci-pack.html">
@@ -94,8 +94,15 @@ button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--encre)}
     if (!form.checkValidity()) { form.reportValidity(); return; }
     if (form.elements['adresse-web'].value) { location.href = 'merci-pack.html'; return; }
     const btn = form.querySelector('button, [type=submit]'); if (btn) btn.disabled = true;
-    // envoi direct à la machine Make (FAB 08)
-    fetch('https://hook.eu1.make.com/865rfeu97dig4s9m7j0vw98ulpsvdv4h', {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:(() => { const fd = new FormData(form), p = new URLSearchParams(); p.append('form_name','pack-google'); for (const [k,v] of fd) if (k !== 'form-name' && k !== 'adresse-web') p.append('data['+k+']', v); return p.toString(); })()})
+    const fd = new FormData(form), g = k => (fd.get(k) || '').toString();
+    // 1) tout le formulaire, gardé pour la machine de préparation (FAB 08)
+    const full = new URLSearchParams(); full.append('form_name','pack-google');
+    for (const [k,v] of fd) if (k !== 'form-name' && k !== 'adresse-web') full.append('data['+k+']', v);
+    // 2) alerte immédiate à Fanny (FAB 24, même alerte que « Je commande » du questionnaire)
+    const al = new URLSearchParams(); al.append('form_name','diagnostic-action');
+    [['action','Commande Coup de propre (page de commande)'],['nom',g('commerce')],['prenom',g('contact')],['email',g('email')],['telephone',g('telephone')],['ville',g('ville')],['offre','Le Coup de propre'],['score','—']].forEach(([k,v]) => al.append('data['+k+']', v));
+    const opt = b => ({method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:b.toString()});
+    Promise.all([fetch('https://hook.eu1.make.com/865rfeu97dig4s9m7j0vw98ulpsvdv4h', opt(full)), fetch('https://hook.eu1.make.com/9sqhhgwaepq5cvn9payau85tssedgkbf', opt(al))])
       .then(() => { location.href = 'merci-pack.html'; })
       .catch(() => { alert("Oups, l'envoi n'a pas marché. Réessayez dans un instant."); if (btn) btn.disabled = false; });
   });
