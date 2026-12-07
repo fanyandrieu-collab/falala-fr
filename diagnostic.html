@@ -419,11 +419,6 @@ input[type=text],input[type=email],input[type=tel],input[type=url],textarea{bord
       if (t.value !== 'Aucun' && t.checked) form.querySelector('[name=reseaux][value=Aucun]').checked = false;
     }
     majLiens();
-    // question à un seul choix sans champ en plus : on avance tout seul
-    if (t.type === 'radio'){
-      const sec = t.closest('.etape'), lien = sec.querySelector('.lien.on');
-      if (!lien) setTimeout(() => { if (etapes[i] === sec) avance(); }, 280);
-    }
   });
 
   function valide(){
