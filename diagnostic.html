@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mon diagnostic gratuit · FALALA</title>
 <meta name="description" content="10 questions, 3 minutes : FALALA regarde votre fiche Google et vos réseaux et vous dit ce qui vous fera le plus de bien. Gratuit, sans engagement.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -52,6 +52,7 @@ h2{font-family:var(--f-display);font-weight:900;font-size:clamp(21px,4.4vw,27px)
 .choix label{position:relative;display:flex;align-items:center;gap:12px;background:var(--blanc);border:2px solid var(--encre);border-radius:20px;box-shadow:3px 3px 0 var(--encre);padding:11px 46px 11px 12px;cursor:pointer;font-weight:500;transition:transform .15s,box-shadow .15s,background .2s}
 .choix label:hover{transform:translate(-2px,-2px) rotate(-.4deg);box-shadow:5px 5px 0 var(--encre)}
 .choix input{position:absolute;opacity:0;pointer-events:none}
+.sous{display:block;font-size:14px;color:#4d4a45;font-weight:400}
 .choix .em{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--c) 35%,var(--blanc));border:2px solid var(--encre)}
 .choix label::after{content:"";position:absolute;right:14px;top:50%;width:22px;height:22px;margin-top:-11px;border:2px solid var(--encre);border-radius:50%;background:var(--blanc)}
 .choix label:has(input[type=checkbox])::after{border-radius:7px}
@@ -96,8 +97,37 @@ textarea{min-height:80px}
 .confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:tombe 1.8s ease-in forwards}
 @keyframes tombe{to{transform:translateY(110vh) rotate(720deg)}}
 :focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+
+/* aéré + mobile au pouce */
+main{padding:24px 34px 30px}
+h2{margin:8px 0 12px}
+.aide{margin:-4px 0 20px}
+.choix{gap:14px;margin:0 0 22px}
+.choix label{min-height:66px;padding:12px 50px 12px 14px;font-size:17px;line-height:1.3}
+.champ{margin:18px 0 6px}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea{min-height:52px}
+.nav{margin-top:26px}
+.retour{min-height:48px;padding:10px 12px}
+@media (max-width:600px){
+ body{font-size:17px}
+ header{position:sticky;top:0;z-index:4;padding:12px 16px}
+ .logo{font-size:18px}
+ .barre{margin:16px 30px 0 18px;height:14px}
+ main{padding:20px 18px 120px}
+ h1{font-size:clamp(30px,9vw,38px)}
+ h2{font-size:22px}
+ .num{display:none}
+ .choix{gap:12px}
+ .choix label{min-height:64px;box-shadow:3px 3px 0 var(--encre)}
+ .choix label:hover{transform:none;box-shadow:3px 3px 0 var(--encre)}
+ #nav,.etape[data-etape=accueil] .nav{position:fixed;left:0;right:0;bottom:0;z-index:4;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--blanc) 92%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top:3px solid var(--encre)}
+ .btn{min-height:56px;font-size:16px}
+ .fin .actions .btn{min-height:58px}
+ .offre{transform:none}
+ .medaille{width:min(220px,62vw)}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (max-width:520px){.boite{margin:0;border-radius:0;border-width:0 0 3px;box-shadow:none}main{padding:14px 16px 22px}.barre{margin:14px 30px 0 16px}}
+@media (max-width:520px){.boite{margin:0;border-radius:0;border-width:0 0 3px;box-shadow:none;overflow:visible}}
 </style>
 </head>
 <body>
@@ -136,9 +166,9 @@ textarea{min-height:80px}
     <span class="num" aria-hidden="true">1</span>
     <h2>Quel est votre métier&nbsp;?</h2>
     <div class="choix" role="radiogroup">
-      <label><input type="radio" name="metier" value="Commerce de bouche"><span class="em">🥖</span>Commerce de bouche (boulangerie, primeur, fromager…)</label>
-      <label><input type="radio" name="metier" value="Artisan du bâtiment"><span class="em">🔧</span>Artisan (plombier, électricien, menuisier…)</label>
-      <label><input type="radio" name="metier" value="Beauté et bien-être"><span class="em">💆</span>Beauté et bien-être (coiffure, massage, esthétique…)</label>
+      <label><input type="radio" name="metier" value="Commerce de bouche"><span class="em">🥖</span><span>Commerce de bouche<small class="sous">boulangerie, primeur, fromager…</small></span></label>
+      <label><input type="radio" name="metier" value="Artisan du bâtiment"><span class="em">🔧</span><span>Artisan<small class="sous">plombier, électricien, menuisier…</small></span></label>
+      <label><input type="radio" name="metier" value="Beauté et bien-être"><span class="em">💆</span><span>Beauté et bien-être<small class="sous">coiffure, massage, esthétique…</small></span></label>
       <label><input type="radio" name="metier" value="Restaurant ou bar"><span class="em">🍽️</span>Restaurant ou bar</label>
       <label><input type="radio" name="metier" value="Autre"><span class="em">✨</span>Autre</label>
     </div>
@@ -322,7 +352,7 @@ textarea{min-height:80px}
     etapes[i].classList.remove('on'); i = n; etapes[i].classList.add('on');
     const q = +etapes[i].dataset.q || 0, fin = etapes[i].dataset.etape === 'fin';
     nav.hidden = !q; erreur.textContent = '';
-    suiv.textContent = q === nbQ ? 'Voir mon résultat →' : 'Suivant →';
+    suiv.textContent = q === nbQ ? 'Mon résultat →' : 'Suivant →';
     const pc = fin ? 100 : (q ? (q - 1) / nbQ * 100 : 0);
     barre.style.width = pc + '%'; etoile.style.left = pc + '%';
     document.documentElement.style.setProperty('--c', fin ? '#FFC21A' : COULEURS[q] || '#FFC21A');
@@ -407,7 +437,7 @@ textarea{min-height:80px}
     res = calcule();
     poste({score: res.score, offre: res.offre})
       .then(() => affiche())
-      .catch(() => { suiv.disabled = false; suiv.textContent = 'Voir mon résultat →'; erreur.textContent = 'Oups, l’envoi n’a pas marché. Vérifiez votre connexion et réessayez.'; });
+      .catch(() => { suiv.disabled = false; suiv.textContent = 'Mon résultat →'; erreur.textContent = 'Oups, l’envoi n’a pas marché. Vérifiez votre connexion et réessayez.'; });
   }
   function affiche(){
     const o = OFFRES[res.offre];
