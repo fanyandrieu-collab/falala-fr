@@ -4,7 +4,7 @@
 (function(){
   const css = `
   .fdiag{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:12px;background:rgba(16,16,16,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:fdiag-in .25s ease}
-  .fdiag-box{position:relative;width:min(640px,100%);height:min(860px,100%);background:#fff;border:3px solid #101010;border-radius:30px;box-shadow:8px 8px 0 #101010;overflow:hidden;animation:fdiag-up .45s cubic-bezier(.3,1.4,.5,1)}
+  .fdiag-box{position:relative;width:min(640px,100%);height:min(860px,100%);background:#fff;border:2px solid #101010;border-radius:26px;box-shadow:5px 5px 0 #101010;overflow:hidden;animation:fdiag-up .45s cubic-bezier(.3,1.4,.5,1)}
   .fdiag-box iframe{display:block;width:100%;height:100%;border:0}
   .fdiag-forme{position:absolute;pointer-events:none;filter:drop-shadow(3px 3px 0 #101010);animation:fdiag-flotte 8s ease-in-out infinite}
   @keyframes fdiag-in{from{opacity:0}}
@@ -14,8 +14,8 @@
   @media (prefers-reduced-motion:reduce){.fdiag,.fdiag-box,.fdiag-forme{animation:none}}
   html.fdiag-ouvert,html.fdiag-ouvert body{overflow:hidden}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  const etoile = c => `<svg class="fdiag-forme" viewBox="0 0 100 100" style="${c}"><polygon fill="currentColor" stroke="#101010" stroke-width="4" stroke-linejoin="round" points="50,4 61.8,36 96,37.6 69.1,58.6 78.5,91.4 50,72.4 21.5,91.4 30.9,58.6 4,37.6 38.2,36"/></svg>`;
-  const fleur = c => `<svg class="fdiag-forme" viewBox="0 0 100 100" style="${c}"><g fill="currentColor" stroke="#101010" stroke-width="4"><circle cx="50" cy="27" r="22"/><circle cx="50" cy="73" r="22"/><circle cx="27" cy="50" r="22"/><circle cx="73" cy="50" r="22"/></g><circle cx="50" cy="50" r="12" fill="#FFC21A" stroke="#101010" stroke-width="4"/></svg>`;
+  const etoile = c => `<svg class="fdiag-forme" viewBox="0 0 100 100" style="${c}"><polygon fill="currentColor" stroke="#101010" stroke-width="3" stroke-linejoin="round" points="50,4 61.8,36 96,37.6 69.1,58.6 78.5,91.4 50,72.4 21.5,91.4 30.9,58.6 4,37.6 38.2,36"/></svg>`;
+  const fleur = c => `<svg class="fdiag-forme" viewBox="0 0 100 100" style="${c}"><g fill="currentColor" stroke="#101010" stroke-width="3"><circle cx="50" cy="27" r="22"/><circle cx="50" cy="73" r="22"/><circle cx="27" cy="50" r="22"/><circle cx="73" cy="50" r="22"/></g><circle cx="50" cy="50" r="12" fill="#FFC21A" stroke="#101010" stroke-width="3"/></svg>`;
   let ouvert = null, avant = null;
   function ferme(){
     if (!ouvert) return;

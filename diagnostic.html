@@ -126,6 +126,48 @@ input[type=text],input[type=email],input[type=tel],input[type=url],textarea{min-
  .offre{transform:none}
  .medaille{width:min(220px,62vw)}
 }
+
+/* version légère */
+.boite{border-width:2px;box-shadow:5px 5px 0 var(--encre)}
+header{border-bottom-width:2px;padding:12px 18px}
+.logo{font-size:17px}
+.compteur{font:600 12px var(--f-body);border-width:1.5px;padding:3px 10px}
+.fermer{width:34px;height:34px;border-width:1.5px;box-shadow:none;font:600 16px/1 var(--f-body)}
+.barre{height:8px;border-width:1.5px;margin-top:16px}
+.barre svg{width:24px;height:24px;margin:-12px 0 0 -12px;filter:drop-shadow(1px 1px 0 var(--encre))}
+h1{font-size:clamp(28px,6vw,40px);font-weight:800}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(19px,3.8vw,23px);letter-spacing:-.01em}
+.num{width:32px;height:32px;font:700 14px var(--f-display);border-width:1.5px;box-shadow:none}
+.choix{gap:10px}
+.choix label{min-height:58px;border-width:1.5px;border-radius:16px;box-shadow:2px 2px 0 var(--encre);padding:10px 46px 10px 12px;font-size:16px;font-weight:500}
+.choix label:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--encre)}
+.choix .em{width:36px;height:36px;font-size:18px;border:0}
+.choix label::after{width:20px;height:20px;margin-top:-10px;border-width:1.5px}
+.choix label:has(input:checked) .em{background:rgba(255,255,255,.7)}
+.sous{font-size:13px}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea{border-width:1.5px;border-radius:12px;min-height:48px}
+.champ{font-weight:600}
+.rassure li{border-width:1.5px;font-weight:600;font-size:14px;padding:4px 12px}
+.btn{font-weight:700;font-size:15px;border-width:1.5px;box-shadow:3px 3px 0 var(--encre);min-height:50px;padding:13px 22px}
+.btn:hover{box-shadow:4px 4px 0 var(--encre)}
+.retour{font-weight:600}
+.medaille{width:min(200px,56vw)}
+.medaille svg{filter:drop-shadow(2px 2px 0 var(--encre))}
+.score{font-size:clamp(40px,10vw,52px);font-weight:800}
+.mot{font-size:16px;font-weight:600}
+.offre{border-width:1.5px;box-shadow:3px 3px 0 var(--encre);transform:none;border-radius:20px}
+.prix{border-width:1.5px;font-weight:600;font-size:15px}
+.deco svg{filter:drop-shadow(2px 2px 0 var(--encre));transform:scale(.8)}
+@media (max-width:600px){
+ header{padding:10px 14px}
+ h1{font-size:clamp(26px,8vw,32px)}
+ h2{font-size:20px}
+ .choix label{min-height:58px;box-shadow:2px 2px 0 var(--encre)}
+ .choix label:hover{box-shadow:2px 2px 0 var(--encre)}
+ #nav,.etape[data-etape=accueil] .nav{border-top-width:1.5px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+ .btn{min-height:52px}
+ .boite{border-width:0}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:520px){.boite{margin:0;border-radius:0;border-width:0 0 3px;box-shadow:none;overflow:visible}}
 </style>
