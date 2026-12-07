@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon diagnostic gratuit · FALALA</title>
+<meta name="description" content="10 questions, 3 minutes : FALALA regarde votre fiche Google et vos réseaux et vous dit ce qui vous fera le plus de bien. Gratuit, sans engagement.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@700;900&display=swap">
+<style>
+:root{--papier:#EEE8E2;--encre:#101010;--rouge:#D7362C;--jaune:#FFD23F;--vert:#1EA672;--indigo:#4A37E3;--lilas:#C9B6FF;--blanc:#fff;
+--f-body:'Space Grotesk',system-ui,sans-serif;--f-cond:'Anton',Impact,sans-serif;--f-display:'Unbounded','Arial Black',sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--papier);color:var(--encre);font-family:var(--f-body);font-size:17px;line-height:1.5;display:flex;flex-direction:column}
+header{padding:22px 20px 6px;max-width:720px;width:100%;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:900;font-size:22px;text-decoration:none;color:var(--encre)}
+.logo b{background:var(--rouge);color:#fff;padding:2px 8px;transform:rotate(-6deg);display:inline-block}
+.compteur{font-family:var(--f-display);font-size:13px;font-weight:700}
+.barre{max-width:720px;width:calc(100% - 40px);margin:8px auto 0;height:12px;border:2px solid var(--encre);background:#fff}
+.barre i{display:block;height:100%;width:0;background:var(--jaune);transition:width .35s ease}
+main{flex:1;max-width:720px;width:100%;margin:0 auto;padding:18px 20px 50px}
+.etape{display:none;animation:entre .35s ease}
+.etape.on{display:block}
+@keyframes entre{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.etape{animation:none}.barre i{transition:none}}
+h1{font-family:var(--f-cond);font-size:clamp(40px,9vw,72px);line-height:1;margin:14px 0 12px;text-transform:uppercase}
+h1 mark{background:var(--jaune);padding:0 .12em}
+h2{font-family:var(--f-display);font-weight:900;font-size:clamp(22px,4.6vw,30px);line-height:1.2;margin:10px 0 8px}
+.aide{color:#4d4a45;margin:0 0 18px}
+.intro{font-size:19px;margin:0 0 20px}
+.rassure{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 26px;list-style:none}
+.rassure li{border:2px solid var(--encre);background:#fff;padding:4px 12px;font-weight:700;font-size:15px}
+.choix{display:grid;gap:12px;margin:0 0 20px}
+.choix label{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--encre);box-shadow:4px 4px 0 var(--encre);padding:14px 16px;cursor:pointer;font-weight:500;transition:transform .1s}
+.choix label:hover{transform:translate(-1px,-1px)}
+.choix input{width:22px;height:22px;accent-color:var(--rouge);flex:none;margin:0}
+.choix label:has(input:checked){background:var(--jaune)}
+.choix .em{font-size:22px;flex:none}
+.champ{display:block;font-weight:700;margin:14px 0 6px}
+.champ small{font-weight:400;color:#4d4a45;display:block}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea{width:100%;font:inherit;padding:12px;border:2px solid var(--encre);background:#fff;border-radius:0;margin-top:6px}
+textarea{min-height:80px}
+.lien{display:none;margin:-6px 0 14px}
+.lien.on{display:block}
+.nav{display:flex;gap:12px;align-items:center;margin-top:24px}
+.btn{font-family:var(--f-display);font-weight:900;font-size:17px;background:var(--rouge);color:#fff;border:2px solid var(--encre);box-shadow:5px 5px 0 var(--encre);padding:15px 24px;cursor:pointer;flex:1;text-align:center;text-decoration:none}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--encre)}
+.btn[disabled]{opacity:.55;cursor:wait}
+.retour{background:none;border:none;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:10px 4px;color:var(--encre)}
+.erreur{color:var(--rouge);font-weight:700;margin:10px 0 0;min-height:1.5em}
+.cache{position:absolute;left:-5000px}
+.fin{background:#fff;border:2px solid var(--encre);box-shadow:6px 6px 0 var(--encre);padding:26px}
+.fin .gros{font-size:56px;line-height:1}
+.note{font-size:14px;color:#4d4a45;margin-top:18px}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/" aria-label="FALALA, accueil"><b>FA</b>LALA</a>
+  <span class="compteur" id="compteur" aria-live="polite"></span>
+</header>
+<div class="barre" aria-hidden="true"><i id="barre"></i></div>
+
+<main>
+<form id="q" name="diagnostic-questionnaire" novalidate>
+  <p class="cache"><label>Ne pas remplir <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+
+  <!-- 0. Accueil -->
+  <section class="etape on" data-etape="accueil">
+    <h1>Votre diagnostic <mark>gratuit</mark></h1>
+    <p class="intro">10 questions, 3 minutes. Ensuite, c'est moi, Fanny, une vraie personne, qui regarde votre fiche Google et vos réseaux, et qui vous dit ce qui vous fera le plus de bien.</p>
+    <ul class="rassure"><li>Gratuit</li><li>Fait par un humain, pas un robot</li><li>Sans engagement</li><li>Réponse sous 48 h</li></ul>
+    <div class="nav"><button type="button" class="btn suivant">C'est parti →</button></div>
+  </section>
+
+  <!-- 1 -->
+  <section class="etape" data-q="1">
+    <h2>Quel est votre métier&nbsp;?</h2>
+    <div class="choix" role="radiogroup">
+      <label><input type="radio" name="metier" value="Commerce de bouche"><span class="em">🥖</span>Commerce de bouche (boulangerie, primeur, fromager…)</label>
+      <label><input type="radio" name="metier" value="Artisan du bâtiment"><span class="em">🔧</span>Artisan (plombier, électricien, menuisier…)</label>
+      <label><input type="radio" name="metier" value="Beauté et bien-être"><span class="em">💆</span>Beauté et bien-être (coiffure, massage, esthétique…)</label>
+      <label><input type="radio" name="metier" value="Restaurant ou bar"><span class="em">🍽️</span>Restaurant ou bar</label>
+      <label><input type="radio" name="metier" value="Autre"><span class="em">✨</span>Autre</label>
+    </div>
+    <div class="lien" data-si="metier=Autre"><label class="champ">Lequel&nbsp;?<input type="text" name="metier_autre" placeholder="Ex. : fleuriste"></label></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="etape" data-q="2">
+    <h2>Votre commerce s'appelle…</h2>
+    <label class="champ">Nom du commerce<input type="text" name="nom" required autocomplete="organization" placeholder="Boulangerie du Port"></label>
+    <label class="champ">Ville<input type="text" name="ville" required autocomplete="address-level2" placeholder="Vannes"></label>
+  </section>
+
+  <!-- 3 -->
+  <section class="etape" data-q="3">
+    <h2>Vos clients, vous les recevez où&nbsp;?</h2>
+    <div class="choix">
+      <label><input type="radio" name="lieu" value="Boutique"><span class="em">🏪</span>Dans ma boutique ou mon local</label>
+      <label><input type="radio" name="lieu" value="Chez le client"><span class="em">🚐</span>Je vais chez eux</label>
+      <label><input type="radio" name="lieu" value="Les deux"><span class="em">🔁</span>Les deux</label>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="etape" data-q="4">
+    <h2>Votre fiche Google (sur Google Maps)…</h2>
+    <p class="aide">C'est ce qui s'affiche quand on tape le nom de votre commerce.</p>
+    <div class="choix">
+      <label><input type="radio" name="fiche_google" value="À jour"><span class="em">✅</span>Elle est à jour</label>
+      <label><input type="radio" name="fiche_google" value="Jamais touchée"><span class="em">🕸️</span>Elle existe, mais je n'y touche jamais</label>
+      <label><input type="radio" name="fiche_google" value="Je ne sais pas"><span class="em">🤷</span>Je ne sais pas</label>
+      <label><input type="radio" name="fiche_google" value="Pas de fiche"><span class="em">❌</span>Je n'en ai pas</label>
+    </div>
+    <div class="lien" data-si="fiche_google=À jour|Jamais touchée"><label class="champ">Le lien de votre fiche <small>Facultatif. Sur Google Maps : votre commerce › Partager › Copier le lien.</small><input type="text" name="lien_google" inputmode="url" placeholder="https://maps.app.goo.gl/…"></label></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="etape" data-q="5">
+    <h2>Vous êtes sur quels réseaux&nbsp;?</h2>
+    <p class="aide">Plusieurs réponses possibles.</p>
+    <div class="choix">
+      <label><input type="checkbox" name="reseaux" value="Instagram"><span class="em">📸</span>Instagram</label>
+      <label><input type="checkbox" name="reseaux" value="Facebook"><span class="em">👍</span>Facebook</label>
+      <label><input type="checkbox" name="reseaux" value="Aucun"><span class="em">🙈</span>Aucun</label>
+    </div>
+    <div class="lien" data-si="reseaux=Instagram"><label class="champ">Votre Instagram <small>Facultatif : @nom ou lien</small><input type="text" name="lien_instagram" placeholder="@boulangerieduport"></label></div>
+    <div class="lien" data-si="reseaux=Facebook"><label class="champ">Votre page Facebook <small>Facultatif : lien ou nom de la page</small><input type="text" name="lien_facebook" placeholder="facebook.com/…"></label></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="etape" data-q="6">
+    <h2>Vous publiez des posts…</h2>
+    <div class="choix">
+      <label><input type="radio" name="publication" value="Jamais"><span class="em">😶</span>Jamais</label>
+      <label><input type="radio" name="publication" value="Quand j'y pense"><span class="em">🌀</span>Quand j'y pense</label>
+      <label><input type="radio" name="publication" value="Chaque semaine"><span class="em">📅</span>Chaque semaine</label>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="etape" data-q="7">
+    <h2>Votre image (logo, couleurs)…</h2>
+    <div class="choix">
+      <label><input type="radio" name="image" value="Rien"><span class="em">⬜</span>Je n'ai rien</label>
+      <label><input type="radio" name="image" value="Juste un logo"><span class="em">🔵</span>Juste un logo</label>
+      <label><input type="radio" name="image" value="Logo et couleurs partout"><span class="em">🎨</span>Un logo et les mêmes couleurs partout</label>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="etape" data-q="8">
+    <h2>Un site internet&nbsp;?</h2>
+    <div class="choix">
+      <label><input type="radio" name="site" value="Oui"><span class="em">🌐</span>Oui, j'en ai un</label>
+      <label><input type="radio" name="site" value="Non, j'en voudrais un"><span class="em">🙋</span>Non, et j'en voudrais un</label>
+      <label><input type="radio" name="site" value="Non, pas besoin"><span class="em">👌</span>Non, pas besoin</label>
+    </div>
+    <div class="lien" data-si="site=Oui"><label class="champ">L'adresse de votre site <small>Facultatif</small><input type="text" name="lien_site" inputmode="url" placeholder="www.moncommerce.fr"></label></div>
+  </section>
+
+  <!-- 9 -->
+  <section class="etape" data-q="9">
+    <h2>Ce qui vous pèse le plus&nbsp;?</h2>
+    <p class="aide">Une seule réponse : la plus importante pour vous.</p>
+    <div class="choix">
+      <label><input type="radio" name="souci" value="On ne me trouve pas"><span class="em">🔍</span>On ne me trouve pas sur internet</label>
+      <label><input type="radio" name="souci" value="Pas le temps de poster"><span class="em">⏳</span>Je n'ai pas le temps de poster</label>
+      <label><input type="radio" name="souci" value="Mon image ne fait pas pro"><span class="em">🎭</span>Mon image ne fait pas pro</label>
+      <label><input type="radio" name="souci" value="Pas assez d'avis"><span class="em">⭐</span>Je n'ai pas assez d'avis</label>
+      <label><input type="radio" name="souci" value="Il me faut un site"><span class="em">🌐</span>Il me faut un site</label>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="etape" data-q="10">
+    <h2>Le temps que vous voulez y passer&nbsp;?</h2>
+    <div class="choix">
+      <label><input type="radio" name="temps" value="Zéro"><span class="em">🛋️</span>Zéro : je veux que ça tourne tout seul</label>
+      <label><input type="radio" name="temps" value="1 h par mois"><span class="em">☕</span>1 h par mois, pas plus</label>
+      <label><input type="radio" name="temps" value="Un peu chaque semaine"><span class="em">💪</span>Un peu chaque semaine, ça me va</label>
+    </div>
+  </section>
+
+  <!-- 11 Coordonnées -->
+  <section class="etape" data-q="11">
+    <h2>Dernière étape&nbsp;: où vous envoyer le résultat&nbsp;?</h2>
+    <label class="champ">Prénom<input type="text" name="prenom" required autocomplete="given-name" placeholder="Marie"></label>
+    <label class="champ">Email<input type="email" name="email" required autocomplete="email" placeholder="vous@exemple.fr"></label>
+    <label class="champ">Téléphone <small>Facultatif</small><input type="tel" name="telephone" autocomplete="tel" placeholder="06 12 34 56 78"></label>
+    <label class="champ">Un mot de plus&nbsp;? <small>Facultatif</small><textarea name="message" placeholder="Ce que vous voulez améliorer en premier"></textarea></label>
+    <p class="note">Je lis chaque réponse moi-même. Vos réponses servent seulement à préparer votre diagnostic. Elles ne sont ni revendues ni partagées.</p>
+  </section>
+
+  <!-- Fin -->
+  <section class="etape" data-etape="fin">
+    <div class="fin">
+      <p class="gros" aria-hidden="true">🎉</p>
+      <h2>Merci <span id="fin-prenom"></span>&nbsp;!</h2>
+      <p>C'est bien reçu. Je regarde moi-même, à la main, votre fiche Google et vos réseaux. Pas de robot : c'est moi, Fanny, qui vous écris votre diagnostic, <b>sous 48 h</b>, par email.</p>
+      <p>À très vite,<br>Fanny · FALALA</p>
+      <div class="nav"><a class="btn" href="/">Retour au site</a></div>
+    </div>
+  </section>
+
+  <p class="erreur" id="erreur" role="alert"></p>
+  <div class="nav" id="nav" hidden>
+    <button type="button" class="retour" id="prec">← Retour</button>
+    <button type="button" class="btn" id="suiv">Suivant →</button>
+  </div>
+</form>
+</main>
+
+<script>
+(function(){
+  const HOOK = 'https://hook.eu1.make.com/9sqhhgwaepq5cvn9payau85tssedgkbf';
+  const form = document.getElementById('q');
+  const etapes = [...form.querySelectorAll('.etape')];
+  const nav = document.getElementById('nav'), prec = document.getElementById('prec'), suiv = document.getElementById('suiv');
+  const erreur = document.getElementById('erreur'), barre = document.getElementById('barre'), compteur = document.getElementById('compteur');
+  const nbQ = form.querySelectorAll('[data-q]').length;
+  let i = 0;
+
+  function montre(n){
+    etapes[i].classList.remove('on'); i = n; etapes[i].classList.add('on');
+    const q = +etapes[i].dataset.q || 0, fin = etapes[i].dataset.etape === 'fin';
+    nav.hidden = !q; erreur.textContent = '';
+    suiv.textContent = q === nbQ ? 'Envoyer mes réponses →' : 'Suivant →';
+    barre.style.width = (fin ? 100 : (q ? (q - 1) / nbQ * 100 : 0)) + '%';
+    compteur.textContent = q ? (q <= 10 ? 'Question ' + q + ' / 10' : 'Presque fini !') : '';
+    const h = etapes[i].querySelector('h1,h2'); if (h){ h.tabIndex = -1; h.focus({preventScroll:true}); }
+    scrollTo({top:0, behavior:'smooth'});
+  }
+
+  // champs qui n'apparaissent que selon la réponse
+  function majLiens(){
+    form.querySelectorAll('[data-si]').forEach(el => {
+      const [nom, vals] = el.dataset.si.split('='), ok = vals.split('|');
+      const coches = [...form.querySelectorAll('[name="'+nom+'"]:checked')].map(x => x.value);
+      el.classList.toggle('on', coches.some(v => ok.includes(v)));
+    });
+  }
+  form.addEventListener('change', e => {
+    const t = e.target;
+    if (t.name === 'reseaux'){ // « Aucun » décoche le reste, et inversement
+      const boxes = form.querySelectorAll('[name=reseaux]');
+      if (t.value === 'Aucun' && t.checked) boxes.forEach(b => { if (b !== t) b.checked = false; });
+      if (t.value !== 'Aucun' && t.checked) form.querySelector('[name=reseaux][value=Aucun]').checked = false;
+    }
+    majLiens();
+    // question à un seul choix sans champ en plus : on avance tout seul
+    if (t.type === 'radio'){
+      const sec = t.closest('.etape'), lien = sec.querySelector('.lien.on');
+      if (!lien) setTimeout(() => { if (etapes[i] === sec) avance(); }, 280);
+    }
+  });
+
+  function valide(){
+    const sec = etapes[i];
+    const groupes = new Set([...sec.querySelectorAll('.choix input')].map(x => x.name));
+    for (const g of groupes) if (!sec.querySelector('[name="'+g+'"]:checked')) return 'Choisissez une réponse pour continuer.';
+    for (const c of sec.querySelectorAll('input[required]')){
+      if (!c.value.trim()) return 'Il manque : ' + c.closest('label').firstChild.textContent.trim().replace(/\s*$/, '') + '.';
+      if (c.type === 'email' && !/^\S+@\S+\.\S+$/.test(c.value.trim())) return 'Cet email ne semble pas complet.';
+    }
+    return '';
+  }
+
+  function avance(){
+    const err = valide(); if (err){ erreur.textContent = err; return; }
+    if (+etapes[i].dataset.q === nbQ) return envoie();
+    montre(i + 1);
+  }
+
+  function envoie(){
+    if (form.querySelector('[name="site-web"]').value) return montre(etapes.length - 1);
+    suiv.disabled = true; suiv.textContent = 'Envoi…';
+    const fd = new FormData(form), p = new URLSearchParams(), multi = {};
+    p.append('form_name', 'diagnostic-questionnaire');
+    for (const [k, v] of fd){ if (k === 'site-web') continue; (multi[k] = multi[k] || []).push(v); }
+    for (const k in multi) p.append('data[' + k + ']', multi[k].join(', '));
+    p.append('data[page]', location.href);
+    fetch(HOOK, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:p.toString()})
+      .then(() => { document.getElementById('fin-prenom').textContent = fd.get('prenom') || ''; montre(etapes.length - 1); })
+      .catch(() => { suiv.disabled = false; suiv.textContent = 'Envoyer mes réponses →'; erreur.textContent = 'Oups, l’envoi n’a pas marché. Vérifiez votre connexion et réessayez.'; });
+  }
+
+  form.querySelectorAll('.suivant').forEach(b => b.addEventListener('click', () => montre(i + 1)));
+  suiv.addEventListener('click', avance);
+  prec.addEventListener('click', () => montre(i - 1));
+  form.addEventListener('submit', e => { e.preventDefault(); avance(); });
+  form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'radio' && e.target.type !== 'checkbox'){ e.preventDefault(); avance(); } });
+  majLiens();
+})();
+</script>
+</body>
+</html>
