@@ -12,6 +12,7 @@
 :root{--papier:#EEE8E2;--encre:#101010;--rouge:#D7362C;--jaune:#FFD23F;--vert:#1EA672;--indigo:#4A37E3;--lilas:#C9B6FF;--blanc:#fff;
 --f-body:'Space Grotesk',system-ui,sans-serif;--f-cond:'Anton',Impact,sans-serif;--f-display:'Unbounded','Arial Black',sans-serif}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--papier);color:var(--encre);font-family:var(--f-body);font-size:17px;line-height:1.5;display:flex;flex-direction:column}
 header{padding:22px 20px 6px;max-width:720px;width:100%;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -54,6 +55,17 @@ textarea{min-height:80px}
 .fin{background:#fff;border:2px solid var(--encre);box-shadow:6px 6px 0 var(--encre);padding:26px}
 .fin .gros{font-size:56px;line-height:1}
 .note{font-size:14px;color:#4d4a45;margin-top:18px}
+.petit{font-size:14px;font-weight:700;margin:0;color:#4d4a45}
+.score{font-family:var(--f-cond);font-size:clamp(90px,24vw,150px);line-height:1;margin:6px 0 2px}
+.score small{font-size:.35em}
+.mot{font-weight:700;font-size:19px;margin:10px 0 18px}
+.offre{background:var(--jaune);border:2px solid var(--encre);padding:18px 18px 8px;margin:0 0 20px}
+.offre h2{margin:4px 0 2px}
+.promesse{font-weight:700;margin:0 0 8px}
+.prix{font-weight:700}
+.actions{display:grid;gap:12px}
+.btn2{background:#fff;color:var(--encre)}
+.merci-action{background:var(--vert);color:#fff;font-weight:700;padding:14px;border:2px solid var(--encre)}
 :focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
 </style>
 </head>
@@ -71,8 +83,8 @@ textarea{min-height:80px}
   <!-- 0. Accueil -->
   <section class="etape on" data-etape="accueil">
     <h1>Votre diagnostic <mark>gratuit</mark></h1>
-    <p class="intro">10 questions, 3 minutes. Ensuite, c'est moi, Fanny, une vraie personne, qui regarde votre fiche Google et vos réseaux, et qui vous dit ce qui vous fera le plus de bien.</p>
-    <ul class="rassure"><li>Gratuit</li><li>Fait par un humain, pas un robot</li><li>Sans engagement</li><li>Réponse sous 48 h</li></ul>
+    <p class="intro">10 questions, 3 minutes. À la fin, vous voyez tout de suite votre score de visibilité et l'offre qui vous correspond. Ensuite, vous choisissez&nbsp;: un appel, ou vous commandez.</p>
+    <ul class="rassure"><li>Gratuit</li><li>Sans engagement</li><li>Résultat tout de suite</li></ul>
     <div class="nav"><button type="button" class="btn suivant">C'est parti →</button></div>
   </section>
 
@@ -188,22 +200,35 @@ textarea{min-height:80px}
 
   <!-- 11 Coordonnées -->
   <section class="etape" data-q="11">
-    <h2>Dernière étape&nbsp;: où vous envoyer le résultat&nbsp;?</h2>
+    <h2>Dernière étape&nbsp;: où vous envoyer votre résultat&nbsp;?</h2>
     <label class="champ">Prénom<input type="text" name="prenom" required autocomplete="given-name" placeholder="Marie"></label>
     <label class="champ">Email<input type="email" name="email" required autocomplete="email" placeholder="vous@exemple.fr"></label>
     <label class="champ">Téléphone <small>Facultatif</small><input type="tel" name="telephone" autocomplete="tel" placeholder="06 12 34 56 78"></label>
     <label class="champ">Un mot de plus&nbsp;? <small>Facultatif</small><textarea name="message" placeholder="Ce que vous voulez améliorer en premier"></textarea></label>
-    <p class="note">Je lis chaque réponse moi-même. Vos réponses servent seulement à préparer votre diagnostic. Elles ne sont ni revendues ni partagées.</p>
+    <p class="note">Vos réponses servent seulement à votre diagnostic. Elles ne sont ni revendues ni partagées.</p>
   </section>
 
   <!-- Fin -->
   <section class="etape" data-etape="fin">
     <div class="fin">
-      <p class="gros" aria-hidden="true">🎉</p>
-      <h2>Merci <span id="fin-prenom"></span>&nbsp;!</h2>
-      <p>C'est bien reçu. Je regarde moi-même, à la main, votre fiche Google et vos réseaux. Pas de robot : c'est moi, Fanny, qui vous écris votre diagnostic, <b>sous 48 h</b>, par email.</p>
-      <p>À très vite,<br>Fanny · FALALA</p>
-      <div class="nav"><a class="btn" href="/">Retour au site</a></div>
+      <p class="petit">Merci <span id="fin-prenom"></span>, voici votre résultat</p>
+      <div class="score"><span id="score">0</span><small>/100</small></div>
+      <p class="petit">Score indicatif, calculé avec vos réponses.</p>
+      <p id="score-mot" class="mot"></p>
+      <div class="offre">
+        <p class="petit">L'offre qui vous va le mieux</p>
+        <h2 id="offre-nom"></h2>
+        <p id="offre-promesse" class="promesse"></p>
+        <p id="offre-texte"></p>
+        <p id="offre-prix" class="prix"></p>
+      </div>
+      <div class="actions" id="actions">
+        <button type="button" class="btn" data-action="commande">Je commande →</button>
+        <button type="button" class="btn btn2" data-action="appel">Je préfère un appel</button>
+      </div>
+      <div id="tel-appel" hidden><label class="champ">Votre téléphone, pour l'appel<input type="tel" id="tel2" autocomplete="tel" placeholder="06 12 34 56 78"></label><button type="button" class="btn" id="tel-ok">Me rappeler →</button></div>
+      <p class="merci-action" id="merci-action" hidden></p>
+      <p class="note">Vous recevez aussi ce résultat par email.<br><a href="/solutions.html">Voir toutes les offres</a></p>
     </div>
   </section>
 
@@ -229,7 +254,7 @@ textarea{min-height:80px}
     etapes[i].classList.remove('on'); i = n; etapes[i].classList.add('on');
     const q = +etapes[i].dataset.q || 0, fin = etapes[i].dataset.etape === 'fin';
     nav.hidden = !q; erreur.textContent = '';
-    suiv.textContent = q === nbQ ? 'Envoyer mes réponses →' : 'Suivant →';
+    suiv.textContent = q === nbQ ? 'Voir mon résultat →' : 'Suivant →';
     barre.style.width = (fin ? 100 : (q ? (q - 1) / nbQ * 100 : 0)) + '%';
     compteur.textContent = q ? (q <= 10 ? 'Question ' + q + ' / 10' : 'Presque fini !') : '';
     const h = etapes[i].querySelector('h1,h2'); if (h){ h.tabIndex = -1; h.focus({preventScroll:true}); }
@@ -276,18 +301,77 @@ textarea{min-height:80px}
     montre(i + 1);
   }
 
-  function envoie(){
-    if (form.querySelector('[name="site-web"]').value) return montre(etapes.length - 1);
-    suiv.disabled = true; suiv.textContent = 'Envoi…';
+  const OFFRES = {
+    'Le Coup de propre': {p:'« On me voit. »', t:'Votre fiche Google, votre Instagram et votre Facebook mis au propre en 48 h : les mêmes infos partout, de belles photos de profil, des horaires à jour.', prix:'79\u00a0€'},
+    'La Saison FAbuleuse': {p:'« On me reconnaît. »', t:'Une mini-charte à partir de votre logo, puis 3 mois de com préparés pour vous : 8 posts par mois, 1 actu Google, les réponses aux avis et un bilan chiffré chaque mois.', prix:'990\u00a0€ de mise en place (payable en 3 fois, Coup de propre déduit), puis 129\u00a0€/mois. Prix de lancement : 99\u00a0€/mois à vie pour les 10 premiers clients.'},
+    'Le Nouveau Départ': {p:'« On me choisit. »', t:'Votre image, votre com et votre site internet : tout neuf, tout pareil partout.', prix:'1\u00a0990\u00a0€'}
+  };
+  const val = n => [...form.querySelectorAll('[name="'+n+'"]:checked')].map(x => x.value).join(', ');
+  function calcule(){
+    const g = {'À jour':30,'Jamais touchée':15,'Je ne sais pas':5,'Pas de fiche':0}[val('fiche_google')] || 0;
+    const r = val('reseaux'), res = (r.includes('Instagram') ? 10 : 0) + (r.includes('Facebook') ? 10 : 0);
+    const pub = {'Chaque semaine':20,"Quand j'y pense":10,'Jamais':0}[val('publication')] || 0;
+    const img = {'Logo et couleurs partout':20,'Juste un logo':10,'Rien':0}[val('image')] || 0;
+    const site = {'Oui':10,'Non, pas besoin':5}[val('site')] || 0;
+    const score = g + res + pub + img + site, souci = val('souci');
+    const offre = (val('site').includes('voudrais') || souci.includes('site')) ? 'Le Nouveau Départ'
+      : (souci.includes('poster') || souci.includes('image')) ? 'La Saison FAbuleuse' : 'Le Coup de propre';
+    const mot = score < 40 ? 'On part presque de zéro : bonne nouvelle, tout est à gagner.'
+      : score < 70 ? 'Vous avez des bases : il reste une belle marge pour vous faire remarquer.'
+      : 'Belle présence ! On peut la rendre encore plus forte.';
+    return {score, offre, mot};
+  }
+  function poste(extra){
     const fd = new FormData(form), p = new URLSearchParams(), multi = {};
-    p.append('form_name', 'diagnostic-questionnaire');
     for (const [k, v] of fd){ if (k === 'site-web') continue; (multi[k] = multi[k] || []).push(v); }
+    for (const k in extra) multi[k] = [extra[k]];
+    p.append('form_name', extra.action ? 'diagnostic-action' : 'diagnostic-questionnaire');
     for (const k in multi) p.append('data[' + k + ']', multi[k].join(', '));
     p.append('data[page]', location.href);
-    fetch(HOOK, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:p.toString()})
-      .then(() => { document.getElementById('fin-prenom').textContent = fd.get('prenom') || ''; montre(etapes.length - 1); })
-      .catch(() => { suiv.disabled = false; suiv.textContent = 'Envoyer mes réponses →'; erreur.textContent = 'Oups, l’envoi n’a pas marché. Vérifiez votre connexion et réessayez.'; });
+    return fetch(HOOK, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:p.toString()});
   }
+  let res = null;
+  function envoie(){
+    if (form.querySelector('[name="site-web"]').value) return montre(etapes.length - 1);
+    suiv.disabled = true; suiv.textContent = 'Calcul…';
+    res = calcule();
+    poste({score: res.score, offre: res.offre})
+      .then(() => affiche())
+      .catch(() => { suiv.disabled = false; suiv.textContent = 'Voir mon résultat →'; erreur.textContent = 'Oups, l’envoi n’a pas marché. Vérifiez votre connexion et réessayez.'; });
+  }
+  function affiche(){
+    const o = OFFRES[res.offre];
+    document.getElementById('fin-prenom').textContent = form.prenom.value.trim();
+    document.getElementById('score-mot').textContent = res.mot;
+    document.getElementById('offre-nom').textContent = res.offre;
+    document.getElementById('offre-promesse').textContent = o.p;
+    document.getElementById('offre-texte').textContent = o.t;
+    document.getElementById('offre-prix').textContent = o.prix;
+    montre(etapes.length - 1);
+    const el = document.getElementById('score'), fin = res.score;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent = fin; return; }
+    let t0 = null; const pas = t => { t0 = t0 || t; const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(fin * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(pas); }; requestAnimationFrame(pas);
+  }
+  const merci = document.getElementById('merci-action'), telBox = document.getElementById('tel-appel');
+  function action(type, tel){
+    document.getElementById('actions').hidden = true; telBox.hidden = true;
+    poste({score: res.score, offre: res.offre, action: type === 'commande' ? 'Je commande' : 'Je veux un appel', telephone: tel || form.telephone.value})
+      .finally(() => {
+        merci.hidden = false;
+        merci.textContent = type === 'commande'
+          ? 'Super ! Je vous envoie le devis et le lien de paiement par email sous 24 h. — Fanny'
+          : 'C’est noté ! Je vous appelle sous 24 h. — Fanny';
+      });
+  }
+  document.querySelectorAll('[data-action]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.action === 'appel' && !form.telephone.value.trim()){ document.getElementById('actions').hidden = true; telBox.hidden = false; document.getElementById('tel2').focus(); return; }
+    action(b.dataset.action);
+  }));
+  document.getElementById('tel-ok').addEventListener('click', () => {
+    const t = document.getElementById('tel2').value.trim();
+    if (t.replace(/\D/g, '').length < 9){ document.getElementById('tel2').focus(); return; }
+    action('appel', t);
+  });
 
   form.querySelectorAll('.suivant').forEach(b => b.addEventListener('click', () => montre(i + 1)));
   suiv.addEventListener('click', avance);
