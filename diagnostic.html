@@ -2,79 +2,194 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mon diagnostic gratuit · FALALA</title>
 <meta name="description" content="10 questions, 3 minutes : FALALA regarde votre fiche Google et vos réseaux et vous dit ce qui vous fera le plus de bien. Gratuit, sans engagement.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@700;900&display=swap">
 <style>
-:root{--papier:#EEE8E2;--encre:#101010;--rouge:#D7362C;--jaune:#FFD23F;--vert:#1EA672;--indigo:#4A37E3;--lilas:#C9B6FF;--blanc:#fff;
---f-body:'Space Grotesk',system-ui,sans-serif;--f-cond:'Unbounded','Arial Black',sans-serif;--f-display:'Unbounded','Arial Black',sans-serif}
-*{box-sizing:border-box}
+:root{--papier:#EEE8E2;--encre:#101010;--rouge:#D7362C;--jaune:#FFC21A;--soleil:#FFC21A;--vert:#1EA672;--indigo:#4A37E3;--lilas:#C6A4F4;--rose:#F5A6BC;--fluo-rose:#FF3D9A;--citron:#DCFF2E;--orange:#FF6A2B;--blanc:#fff;
+--c:var(--soleil);--f-body:'Space Grotesk',system-ui,sans-serif;--f-cond:'Unbounded','Arial Black',sans-serif;--f-display:'Unbounded','Arial Black',sans-serif}
+*{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{height:100%}
-body{margin:0;background:var(--papier);color:var(--encre);font-family:var(--f-body);font-size:17px;line-height:1.5;display:flex;flex-direction:column}
-header{padding:22px 20px 6px;max-width:720px;width:100%;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.logo{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:900;font-size:22px;text-decoration:none;color:var(--encre)}
-.logo b{background:var(--rouge);color:#fff;padding:2px 8px;transform:rotate(-6deg);display:inline-block}
-.compteur{font-family:var(--f-display);font-size:13px;font-weight:700}
-.barre{max-width:720px;width:calc(100% - 40px);margin:8px auto 0;height:12px;border:2px solid var(--encre);background:#fff}
-.barre i{display:block;height:100%;width:0;background:var(--jaune);transition:width .35s ease}
-main{flex:1;max-width:720px;width:100%;margin:0 auto;padding:18px 20px 50px}
-.etape{display:none;animation:entre .35s ease}
+html,body{min-height:100%}
+body{margin:0;background:var(--papier);color:var(--encre);font-family:var(--f-body);font-size:17px;line-height:1.5;overflow-x:clip;
+ background-image:radial-gradient(circle,rgba(16,16,16,.13) 1.6px,transparent 2px);background-size:22px 22px}
+html.pop,html.pop body{background:transparent;background-image:none}
+/* formes qui flottent autour */
+.deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.deco svg{position:absolute;animation:flotte 9s ease-in-out infinite;filter:drop-shadow(3px 3px 0 var(--encre))}
+@keyframes flotte{50%{transform:translateY(-14px) rotate(14deg)}}
+html.pop .deco{display:none}
+.boite{position:relative;z-index:1;max-width:680px;margin:28px auto 40px;background:var(--blanc);border:3px solid var(--encre);border-radius:30px;box-shadow:8px 8px 0 var(--encre);overflow:hidden}
+html.pop .boite{margin:0;max-width:none;min-height:100vh;border:0;border-radius:0;box-shadow:none}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;background:var(--c);border-bottom:3px solid var(--encre);transition:background .4s}
+.logo{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-display);font-weight:900;font-size:20px;text-decoration:none;color:var(--encre)}
+.logo b{background:var(--rouge);color:#fff;padding:1px 8px;border-radius:8px;transform:rotate(-6deg);display:inline-block}
+.droite{display:flex;align-items:center;gap:10px}
+.compteur{font-family:var(--f-display);font-size:12px;font-weight:700;background:var(--blanc);border:2px solid var(--encre);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.compteur:empty{display:none}
+.fermer{display:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--encre);background:var(--blanc);font:900 20px/1 var(--f-display);cursor:pointer;box-shadow:2px 2px 0 var(--encre)}
+html.pop .fermer{display:inline-grid;place-items:center}
+.barre{position:relative;margin:18px 36px 0 22px;height:16px;border:2px solid var(--encre);border-radius:999px;background:var(--papier)}
+.barre i{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background:repeating-linear-gradient(-45deg,var(--rouge) 0 8px,var(--orange) 8px 16px);transition:width .45s cubic-bezier(.3,1.4,.5,1)}
+.barre svg{position:absolute;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;left:0;color:var(--soleil);transition:left .45s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(2px 2px 0 var(--encre))}
+main{padding:18px 22px 26px}
+.etape{display:none;animation:entre .4s cubic-bezier(.3,1.3,.5,1)}
 .etape.on{display:block}
-@keyframes entre{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.etape{animation:none}.barre i{transition:none}}
-h1{font-family:var(--f-cond);font-size:clamp(40px,9vw,72px);line-height:1;margin:14px 0 12px;text-transform:uppercase}
-h1 mark{background:var(--jaune);padding:0 .12em}
-h2{font-family:var(--f-display);font-weight:900;font-size:clamp(22px,4.6vw,30px);line-height:1.2;margin:10px 0 8px}
-.aide{color:#4d4a45;margin:0 0 18px}
-.intro{font-size:19px;margin:0 0 20px}
-.rassure{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 26px;list-style:none}
-.rassure li{border:2px solid var(--encre);background:#fff;padding:4px 12px;font-weight:700;font-size:15px}
-.choix{display:grid;gap:12px;margin:0 0 20px}
-.choix label{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--encre);box-shadow:4px 4px 0 var(--encre);padding:14px 16px;cursor:pointer;font-weight:500;transition:transform .1s}
-.choix label:hover{transform:translate(-1px,-1px)}
-.choix input{width:22px;height:22px;accent-color:var(--rouge);flex:none;margin:0}
-.choix label:has(input:checked){background:var(--jaune)}
-.choix .em{font-size:22px;flex:none}
+@keyframes entre{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+h1{font-family:var(--f-cond);font-weight:900;font-size:clamp(32px,7vw,50px);line-height:1.05;margin:6px 0 14px;text-wrap:balance}
+h1 mark{background:var(--soleil);border-radius:12px;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+h2{font-family:var(--f-display);font-weight:900;font-size:clamp(21px,4.4vw,27px);line-height:1.2;margin:6px 0 8px;text-wrap:balance}
+.num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--c);border:2px solid var(--encre);font:900 17px var(--f-display);box-shadow:2px 2px 0 var(--encre);margin-bottom:6px;transition:background .4s}
+.aide{color:#4d4a45;margin:0 0 16px}
+.intro{font-size:18px;margin:0 0 18px}
+.rassure{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 22px;list-style:none}
+.rassure li{border:2px solid var(--encre);border-radius:999px;padding:5px 14px;font-weight:700;font-size:15px}
+.rassure li:nth-child(1){background:var(--citron)}.rassure li:nth-child(2){background:var(--rose)}.rassure li:nth-child(3){background:var(--lilas)}
+.choix{display:grid;gap:10px;margin:0 0 18px}
+.choix label{position:relative;display:flex;align-items:center;gap:12px;background:var(--blanc);border:2px solid var(--encre);border-radius:20px;box-shadow:3px 3px 0 var(--encre);padding:11px 46px 11px 12px;cursor:pointer;font-weight:500;transition:transform .15s,box-shadow .15s,background .2s}
+.choix label:hover{transform:translate(-2px,-2px) rotate(-.4deg);box-shadow:5px 5px 0 var(--encre)}
+.choix input{position:absolute;opacity:0;pointer-events:none}
+.sous{display:block;font-size:14px;color:#4d4a45;font-weight:400}
+.choix .em{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--c) 35%,var(--blanc));border:2px solid var(--encre)}
+.choix label::after{content:"";position:absolute;right:14px;top:50%;width:22px;height:22px;margin-top:-11px;border:2px solid var(--encre);border-radius:50%;background:var(--blanc)}
+.choix label:has(input[type=checkbox])::after{border-radius:7px}
+.choix label:has(input:checked){background:var(--c);animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.choix label:has(input:checked)::after{content:"✓";display:grid;place-items:center;font:900 14px/1 var(--f-body);background:var(--encre);color:var(--blanc)}
+.choix label:has(input:checked) .em{background:var(--blanc)}
+.choix label:has(input:focus-visible){outline:3px solid var(--indigo);outline-offset:3px}
+@keyframes pop{40%{transform:scale(1.035) rotate(-1deg)}}
 .champ{display:block;font-weight:700;margin:14px 0 6px}
 .champ small{font-weight:400;color:#4d4a45;display:block}
-input[type=text],input[type=email],input[type=tel],input[type=url],textarea{width:100%;font:inherit;padding:12px;border:2px solid var(--encre);background:#fff;border-radius:0;margin-top:6px}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--encre);background:var(--blanc);border-radius:16px;margin-top:6px}
+input:focus,textarea:focus{outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 70%,transparent)}
 textarea{min-height:80px}
-.lien{display:none;margin:-6px 0 14px}
-.lien.on{display:block}
-.nav{display:flex;gap:12px;align-items:center;margin-top:24px}
-.btn{font-family:var(--f-display);font-weight:900;font-size:17px;background:var(--rouge);color:#fff;border:2px solid var(--encre);box-shadow:5px 5px 0 var(--encre);padding:15px 24px;cursor:pointer;flex:1;text-align:center;text-decoration:none}
-.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--encre)}
-.btn[disabled]{opacity:.55;cursor:wait}
-.retour{background:none;border:none;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:10px 4px;color:var(--encre)}
-.erreur{color:var(--rouge);font-weight:700;margin:10px 0 0;min-height:1.5em}
+.lien{display:none;margin:-4px 0 14px}
+.lien.on{display:block;animation:entre .3s ease}
+.nav{display:flex;gap:12px;align-items:center;margin-top:18px}
+.btn{font-family:var(--f-display);font-weight:900;font-size:16px;background:var(--rouge);color:#fff;border:2px solid var(--encre);border-radius:999px;box-shadow:4px 4px 0 var(--encre);padding:15px 24px;min-height:52px;cursor:pointer;flex:1;text-align:center;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--encre)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--encre)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.retour{background:none;border:none;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 4px;color:var(--encre)}
+.erreur{color:var(--rouge);font-weight:700;margin:8px 0 0;min-height:1.5em}
+.erreur:empty{min-height:0}
 .cache{position:absolute;left:-5000px}
-.fin{background:#fff;border:2px solid var(--encre);box-shadow:6px 6px 0 var(--encre);padding:26px}
-.fin .gros{font-size:56px;line-height:1}
+.fin{text-align:center}
 .note{font-size:14px;color:#4d4a45;margin-top:18px}
 .petit{font-size:14px;font-weight:700;margin:0;color:#4d4a45}
-.score{font-family:var(--f-cond);font-size:clamp(90px,24vw,150px);line-height:1;margin:6px 0 2px}
-.score small{font-size:.35em}
-.mot{font-weight:700;font-size:19px;margin:10px 0 18px}
-.offre{background:var(--jaune);border:2px solid var(--encre);padding:18px 18px 8px;margin:0 0 20px}
+.medaille{position:relative;width:min(260px,68vw);aspect-ratio:1;margin:8px auto 4px;display:grid;place-items:center}
+.medaille svg{position:absolute;inset:0;width:100%;height:100%;color:var(--soleil);animation:tourne 22s linear infinite;filter:drop-shadow(4px 4px 0 var(--encre))}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.score{position:relative;font-family:var(--f-cond);font-weight:900;font-size:clamp(46px,12vw,60px);line-height:1;letter-spacing:-.02em}
+.score small{font-size:.32em}
+.mot{font-weight:700;font-size:18px;margin:10px auto 18px;max-width:30em;text-wrap:balance}
+.offre{text-align:left;background:var(--lilas);border:2px solid var(--encre);border-radius:24px;box-shadow:4px 4px 0 var(--encre);padding:18px 20px 8px;margin:0 0 20px;transform:rotate(-.6deg)}
 .offre h2{margin:4px 0 2px}
 .promesse{font-weight:700;margin:0 0 8px}
-.prix{font-weight:700}
+.prix{font-weight:700;background:var(--blanc);border:2px solid var(--encre);border-radius:16px;padding:8px 12px}
 .actions{display:grid;gap:12px}
-.btn2{background:#fff;color:var(--encre)}
-.merci-action{background:var(--vert);color:#fff;font-weight:700;padding:14px;border:2px solid var(--encre)}
+.btn2{background:var(--blanc);color:var(--encre)}
+.merci-action{background:var(--vert);color:#fff;font-weight:700;padding:14px;border:2px solid var(--encre);border-radius:18px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:tombe 1.8s ease-in forwards}
+@keyframes tombe{to{transform:translateY(110vh) rotate(720deg)}}
 :focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+
+/* aéré + mobile au pouce */
+main{padding:24px 34px 30px}
+h2{margin:8px 0 12px}
+.aide{margin:-4px 0 20px}
+.choix{gap:14px;margin:0 0 22px}
+.choix label{min-height:66px;padding:12px 50px 12px 14px;font-size:17px;line-height:1.3}
+.champ{margin:18px 0 6px}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea{min-height:52px}
+.nav{margin-top:26px}
+.retour{min-height:48px;padding:10px 12px}
+@media (max-width:600px){
+ body{font-size:17px}
+ header{position:sticky;top:0;z-index:4;padding:12px 16px}
+ .logo{font-size:18px}
+ .barre{margin:16px 30px 0 18px;height:14px}
+ main{padding:20px 18px 120px}
+ h1{font-size:clamp(30px,9vw,38px)}
+ h2{font-size:22px}
+ .num{display:none}
+ .choix{gap:12px}
+ .choix label{min-height:64px;box-shadow:3px 3px 0 var(--encre)}
+ .choix label:hover{transform:none;box-shadow:3px 3px 0 var(--encre)}
+ #nav,.etape[data-etape=accueil] .nav{position:fixed;left:0;right:0;bottom:0;z-index:4;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--blanc) 92%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top:3px solid var(--encre)}
+ .btn{min-height:56px;font-size:16px}
+ .fin .actions .btn{min-height:58px}
+ .offre{transform:none}
+ .medaille{width:min(220px,62vw)}
+}
+
+/* version légère */
+.boite{border-width:2px;box-shadow:5px 5px 0 var(--encre)}
+header{border-bottom-width:2px;padding:12px 18px}
+.logo{font-size:17px}
+.compteur{font:600 12px var(--f-body);border-width:1.5px;padding:3px 10px}
+.fermer{width:34px;height:34px;border-width:1.5px;box-shadow:none;font:600 16px/1 var(--f-body)}
+.barre{height:8px;border-width:1.5px;margin-top:16px}
+.barre svg{width:24px;height:24px;margin:-12px 0 0 -12px;filter:drop-shadow(1px 1px 0 var(--encre))}
+h1{font-size:clamp(28px,6vw,40px);font-weight:800}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(19px,3.8vw,23px);letter-spacing:-.01em}
+.num{width:32px;height:32px;font:700 14px var(--f-display);border-width:1.5px;box-shadow:none}
+.choix{gap:10px}
+.choix label{min-height:58px;border-width:1.5px;border-radius:16px;box-shadow:2px 2px 0 var(--encre);padding:10px 46px 10px 12px;font-size:16px;font-weight:500}
+.choix label:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--encre)}
+.choix .em{width:36px;height:36px;font-size:18px;border:0}
+.choix label::after{width:20px;height:20px;margin-top:-10px;border-width:1.5px}
+.choix label:has(input:checked) .em{background:rgba(255,255,255,.7)}
+.sous{font-size:13px}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea{border-width:1.5px;border-radius:12px;min-height:48px}
+.champ{font-weight:600}
+.rassure li{border-width:1.5px;font-weight:600;font-size:14px;padding:4px 12px}
+.btn{font-weight:700;font-size:15px;border-width:1.5px;box-shadow:3px 3px 0 var(--encre);min-height:50px;padding:13px 22px}
+.btn:hover{box-shadow:4px 4px 0 var(--encre)}
+.retour{font-weight:600}
+.medaille{width:min(200px,56vw)}
+.medaille svg{filter:drop-shadow(2px 2px 0 var(--encre))}
+.score{font-size:clamp(40px,10vw,52px);font-weight:800}
+.mot{font-size:16px;font-weight:600}
+.offre{border-width:1.5px;box-shadow:3px 3px 0 var(--encre);transform:none;border-radius:20px}
+.prix{border-width:1.5px;font-weight:600;font-size:15px}
+.deco svg{filter:drop-shadow(2px 2px 0 var(--encre));transform:scale(.8)}
+@media (max-width:600px){
+ header{padding:10px 14px}
+ h1{font-size:clamp(26px,8vw,32px)}
+ h2{font-size:20px}
+ .choix label{min-height:58px;box-shadow:2px 2px 0 var(--encre)}
+ .choix label:hover{box-shadow:2px 2px 0 var(--encre)}
+ #nav,.etape[data-etape=accueil] .nav{border-top-width:1.5px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+ .btn{min-height:52px}
+ .boite{border-width:0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:520px){.boite{margin:0;border-radius:0;border-width:0 0 3px;box-shadow:none;overflow:visible}}
 </style>
 </head>
 <body>
+<div class="deco" aria-hidden="true">
+  <svg viewBox="0 0 100 100" style="left:3%;top:8%;width:90px;color:var(--fluo-rose)"><use href="#s-star"/></svg>
+  <svg viewBox="0 0 100 100" style="right:4%;top:14%;width:110px;color:var(--lilas);animation-delay:-3s"><use href="#s-flower"/></svg>
+  <svg viewBox="0 0 100 100" style="left:6%;bottom:10%;width:120px;color:var(--citron);animation-delay:-5s"><use href="#s-burst"/></svg>
+  <svg viewBox="0 0 100 100" style="right:7%;bottom:8%;width:80px;color:var(--orange);animation-delay:-2s"><use href="#s-star"/></svg>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-star" viewBox="0 0 100 100"><polygon fill="currentColor" stroke="#101010" stroke-width="4" stroke-linejoin="round" points="50,4 61.8,36 96,37.6 69.1,58.6 78.5,91.4 50,72.4 21.5,91.4 30.9,58.6 4,37.6 38.2,36"/></symbol>
+  <symbol id="s-flower" viewBox="0 0 100 100"><g fill="currentColor" stroke="#101010" stroke-width="4"><circle cx="50" cy="27" r="22"/><circle cx="50" cy="73" r="22"/><circle cx="27" cy="50" r="22"/><circle cx="73" cy="50" r="22"/></g><circle cx="50" cy="50" r="12" fill="#FFC21A" stroke="#101010" stroke-width="4"/></symbol>
+  <symbol id="s-burst" viewBox="0 0 100 100"><polygon fill="currentColor" stroke="#101010" stroke-width="3" stroke-linejoin="round" points="50.0,1.0 57.6,16.9 71.3,5.9 71.2,23.4 88.3,19.4 80.6,35.2 97.8,39.1 84.0,50.0 97.8,60.9 80.6,64.8 88.3,80.6 71.2,76.6 71.3,94.1 57.6,83.1 50.0,99.0 42.4,83.1 28.7,94.1 28.8,76.6 11.7,80.6 19.4,64.8 2.2,60.9 16.0,50.0 2.2,39.1 19.4,35.2 11.7,19.4 28.8,23.4 28.7,5.9 42.4,16.9"/></symbol>
+</svg>
+<div class="boite">
 <header>
-  <a class="logo" href="/" aria-label="FALALA, accueil"><b>FA</b>LALA</a>
-  <span class="compteur" id="compteur" aria-live="polite"></span>
+  <a class="logo" href="/" target="_top" aria-label="FALALA, accueil"><b>FA</b>LALA</a>
+  <div class="droite"><span class="compteur" id="compteur" aria-live="polite"></span><button type="button" class="fermer" id="fermer" aria-label="Fermer le diagnostic">✕</button></div>
 </header>
-<div class="barre" aria-hidden="true"><i id="barre"></i></div>
+<div class="barre" aria-hidden="true"><i id="barre"></i><svg viewBox="0 0 100 100" id="barre-etoile"><use href="#s-star"/></svg></div>
 
 <main>
 <form id="q" name="diagnostic-questionnaire" novalidate>
@@ -82,7 +197,7 @@ textarea{min-height:80px}
 
   <!-- 0. Accueil -->
   <section class="etape on" data-etape="accueil">
-    <h1>Votre diagnostic <mark>gratuit</mark></h1>
+    <h1>Votre diagnostic <mark>gratuit</mark>&nbsp;✨</h1>
     <p class="intro">10 questions, 3 minutes. À la fin, vous voyez tout de suite votre score de visibilité et l'offre qui vous correspond. Ensuite, vous choisissez&nbsp;: un appel, ou vous commandez.</p>
     <ul class="rassure"><li>Gratuit</li><li>Sans engagement</li><li>Résultat tout de suite</li></ul>
     <div class="nav"><button type="button" class="btn suivant">C'est parti →</button></div>
@@ -90,11 +205,12 @@ textarea{min-height:80px}
 
   <!-- 1 -->
   <section class="etape" data-q="1">
+    <span class="num" aria-hidden="true">1</span>
     <h2>Quel est votre métier&nbsp;?</h2>
     <div class="choix" role="radiogroup">
-      <label><input type="radio" name="metier" value="Commerce de bouche"><span class="em">🥖</span>Commerce de bouche (boulangerie, primeur, fromager…)</label>
-      <label><input type="radio" name="metier" value="Artisan du bâtiment"><span class="em">🔧</span>Artisan (plombier, électricien, menuisier…)</label>
-      <label><input type="radio" name="metier" value="Beauté et bien-être"><span class="em">💆</span>Beauté et bien-être (coiffure, massage, esthétique…)</label>
+      <label><input type="radio" name="metier" value="Commerce de bouche"><span class="em">🥖</span><span>Commerce de bouche<small class="sous">boulangerie, primeur, fromager…</small></span></label>
+      <label><input type="radio" name="metier" value="Artisan du bâtiment"><span class="em">🔧</span><span>Artisan<small class="sous">plombier, électricien, menuisier…</small></span></label>
+      <label><input type="radio" name="metier" value="Beauté et bien-être"><span class="em">💆</span><span>Beauté et bien-être<small class="sous">coiffure, massage, esthétique…</small></span></label>
       <label><input type="radio" name="metier" value="Restaurant ou bar"><span class="em">🍽️</span>Restaurant ou bar</label>
       <label><input type="radio" name="metier" value="Autre"><span class="em">✨</span>Autre</label>
     </div>
@@ -103,6 +219,7 @@ textarea{min-height:80px}
 
   <!-- 2 -->
   <section class="etape" data-q="2">
+    <span class="num" aria-hidden="true">2</span>
     <h2>Votre commerce s'appelle…</h2>
     <label class="champ">Nom du commerce<input type="text" name="nom" required autocomplete="organization" placeholder="Boulangerie du Port"></label>
     <label class="champ">Ville<input type="text" name="ville" required autocomplete="address-level2" placeholder="Vannes"></label>
@@ -110,6 +227,7 @@ textarea{min-height:80px}
 
   <!-- 3 -->
   <section class="etape" data-q="3">
+    <span class="num" aria-hidden="true">3</span>
     <h2>Vos clients, vous les recevez où&nbsp;?</h2>
     <div class="choix">
       <label><input type="radio" name="lieu" value="Boutique"><span class="em">🏪</span>Dans ma boutique ou mon local</label>
@@ -120,6 +238,7 @@ textarea{min-height:80px}
 
   <!-- 4 -->
   <section class="etape" data-q="4">
+    <span class="num" aria-hidden="true">4</span>
     <h2>Votre fiche Google (sur Google Maps)…</h2>
     <p class="aide">C'est ce qui s'affiche quand on tape le nom de votre commerce.</p>
     <div class="choix">
@@ -133,6 +252,7 @@ textarea{min-height:80px}
 
   <!-- 5 -->
   <section class="etape" data-q="5">
+    <span class="num" aria-hidden="true">5</span>
     <h2>Vous êtes sur quels réseaux&nbsp;?</h2>
     <p class="aide">Plusieurs réponses possibles.</p>
     <div class="choix">
@@ -146,6 +266,7 @@ textarea{min-height:80px}
 
   <!-- 6 -->
   <section class="etape" data-q="6">
+    <span class="num" aria-hidden="true">6</span>
     <h2>Vous publiez des posts…</h2>
     <div class="choix">
       <label><input type="radio" name="publication" value="Jamais"><span class="em">😶</span>Jamais</label>
@@ -156,6 +277,7 @@ textarea{min-height:80px}
 
   <!-- 7 -->
   <section class="etape" data-q="7">
+    <span class="num" aria-hidden="true">7</span>
     <h2>Votre image (logo, couleurs)…</h2>
     <div class="choix">
       <label><input type="radio" name="image" value="Rien"><span class="em">⬜</span>Je n'ai rien</label>
@@ -166,6 +288,7 @@ textarea{min-height:80px}
 
   <!-- 8 -->
   <section class="etape" data-q="8">
+    <span class="num" aria-hidden="true">8</span>
     <h2>Un site internet&nbsp;?</h2>
     <div class="choix">
       <label><input type="radio" name="site" value="Oui"><span class="em">🌐</span>Oui, j'en ai un</label>
@@ -177,6 +300,7 @@ textarea{min-height:80px}
 
   <!-- 9 -->
   <section class="etape" data-q="9">
+    <span class="num" aria-hidden="true">9</span>
     <h2>Ce qui vous pèse&nbsp;?</h2>
     <p class="aide">Plusieurs réponses possibles.</p>
     <div class="choix">
@@ -190,6 +314,7 @@ textarea{min-height:80px}
 
   <!-- 10 -->
   <section class="etape" data-q="10">
+    <span class="num" aria-hidden="true">10</span>
     <h2>Le temps que vous voulez y passer&nbsp;?</h2>
     <div class="choix">
       <label><input type="radio" name="temps" value="Zéro"><span class="em">🛋️</span>Zéro : je veux que ça tourne tout seul</label>
@@ -200,6 +325,7 @@ textarea{min-height:80px}
 
   <!-- 11 Coordonnées -->
   <section class="etape" data-q="11">
+    <span class="num" aria-hidden="true">✉️</span>
     <h2>Dernière étape&nbsp;: où vous envoyer votre résultat&nbsp;?</h2>
     <label class="champ">Prénom<input type="text" name="prenom" required autocomplete="given-name" placeholder="Marie"></label>
     <label class="champ">Email<input type="email" name="email" required autocomplete="email" placeholder="vous@exemple.fr"></label>
@@ -212,7 +338,7 @@ textarea{min-height:80px}
   <section class="etape" data-etape="fin">
     <div class="fin">
       <p class="petit">Merci <span id="fin-prenom"></span>, voici votre résultat</p>
-      <div class="score"><span id="score">0</span><small>/100</small></div>
+      <div class="medaille"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-burst"/></svg><div class="score"><span id="score">0</span><small>/100</small></div></div>
       <p class="petit">Score indicatif, calculé avec vos réponses.</p>
       <p id="score-mot" class="mot"></p>
       <div class="offre">
@@ -239,10 +365,24 @@ textarea{min-height:80px}
   </div>
 </form>
 </main>
+</div>
 
 <script>
 (function(){
   const HOOK = 'https://hook.eu1.make.com/9sqhhgwaepq5cvn9payau85tssedgkbf';
+  const POP = /[?&]popup=1/.test(location.search) && window.parent !== window;
+  if (POP) document.documentElement.classList.add('pop');
+  const COULEURS = ['#FFC21A','#C6A4F4','#F5A6BC','#DCFF2E','#FF6A2B','#7FD8BE','#FFC21A','#C6A4F4','#F5A6BC','#DCFF2E','#FF6A2B','#FFC21A'];
+  const etoile = document.getElementById('barre-etoile');
+  document.getElementById('fermer').addEventListener('click', () => parent.postMessage('falala-diag-fermer', '*'));
+  addEventListener('keydown', e => { if (POP && e.key === 'Escape') parent.postMessage('falala-diag-fermer', '*'); });
+  function confettis(){
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box = document.createElement('div'); box.className = 'confetti';
+    const cols = ['#D7362C','#FFC21A','#C6A4F4','#F5A6BC','#DCFF2E','#FF6A2B','#4A37E3'];
+    for (let k = 0; k < 70; k++){ const c = document.createElement('i'); c.style.left = Math.random()*100 + '%'; c.style.background = cols[k % cols.length]; c.style.animationDelay = Math.random()*.6 + 's'; c.style.animationDuration = 1.4 + Math.random()*1.2 + 's'; box.appendChild(c); }
+    document.body.appendChild(box); setTimeout(() => box.remove(), 3400);
+  }
   const form = document.getElementById('q');
   const etapes = [...form.querySelectorAll('.etape')];
   const nav = document.getElementById('nav'), prec = document.getElementById('prec'), suiv = document.getElementById('suiv');
@@ -254,8 +394,10 @@ textarea{min-height:80px}
     etapes[i].classList.remove('on'); i = n; etapes[i].classList.add('on');
     const q = +etapes[i].dataset.q || 0, fin = etapes[i].dataset.etape === 'fin';
     nav.hidden = !q; erreur.textContent = '';
-    suiv.textContent = q === nbQ ? 'Voir mon résultat →' : 'Suivant →';
-    barre.style.width = (fin ? 100 : (q ? (q - 1) / nbQ * 100 : 0)) + '%';
+    suiv.textContent = q === nbQ ? 'Mon résultat →' : 'Suivant →';
+    const pc = fin ? 100 : (q ? (q - 1) / nbQ * 100 : 0);
+    barre.style.width = pc + '%'; etoile.style.left = pc + '%';
+    document.documentElement.style.setProperty('--c', fin ? '#FFC21A' : COULEURS[q] || '#FFC21A');
     compteur.textContent = q ? (q <= 10 ? 'Question ' + q + ' / 10' : 'Presque fini !') : '';
     const h = etapes[i].querySelector('h1,h2'); if (h){ h.tabIndex = -1; h.focus({preventScroll:true}); }
     scrollTo({top:0, behavior:'smooth'});
@@ -277,11 +419,6 @@ textarea{min-height:80px}
       if (t.value !== 'Aucun' && t.checked) form.querySelector('[name=reseaux][value=Aucun]').checked = false;
     }
     majLiens();
-    // question à un seul choix sans champ en plus : on avance tout seul
-    if (t.type === 'radio'){
-      const sec = t.closest('.etape'), lien = sec.querySelector('.lien.on');
-      if (!lien) setTimeout(() => { if (etapes[i] === sec) avance(); }, 280);
-    }
   });
 
   function valide(){
@@ -337,7 +474,7 @@ textarea{min-height:80px}
     res = calcule();
     poste({score: res.score, offre: res.offre})
       .then(() => affiche())
-      .catch(() => { suiv.disabled = false; suiv.textContent = 'Voir mon résultat →'; erreur.textContent = 'Oups, l’envoi n’a pas marché. Vérifiez votre connexion et réessayez.'; });
+      .catch(() => { suiv.disabled = false; suiv.textContent = 'Mon résultat →'; erreur.textContent = 'Oups, l’envoi n’a pas marché. Vérifiez votre connexion et réessayez.'; });
   }
   function affiche(){
     const o = OFFRES[res.offre];
@@ -347,7 +484,7 @@ textarea{min-height:80px}
     document.getElementById('offre-promesse').textContent = o.p;
     document.getElementById('offre-texte').textContent = o.t;
     document.getElementById('offre-prix').textContent = o.prix;
-    montre(etapes.length - 1);
+    montre(etapes.length - 1); confettis();
     const el = document.getElementById('score'), fin = res.score;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent = fin; return; }
     let t0 = null; const pas = t => { t0 = t0 || t; const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(fin * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(pas); }; requestAnimationFrame(pas);
