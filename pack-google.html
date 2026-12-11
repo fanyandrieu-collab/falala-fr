@@ -38,7 +38,7 @@ button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--encre)}
 <header><a class="logo" href="/"><b>FA</b>LALA</a></header>
 <main>
 <h1>Votre Coup de propre</h1>
-<p class="intro">Merci pour votre commande&nbsp;! Remplissez ce formulaire (10 minutes). Avec vos réponses, je prépare votre fiche Google, prête en 48&nbsp;h ouvrées.</p>
+<p class="intro">Merci pour votre commande&nbsp;! Remplissez ce formulaire (10 minutes). Avec vos réponses, je remets au propre votre fiche Google, votre Instagram et votre Facebook, prêts en 48&nbsp;h ouvrées.</p>
 
 <form name="pack-google" id="pack-form" method="POST" action="merci-pack.html">
 <input type="hidden" name="form-name" value="pack-google">
@@ -68,13 +68,22 @@ button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--encre)}
 <label><input type="radio" name="acces_google" value="Pas encore de fiche"> Je n'ai pas encore de fiche</label></div>
 </div>
 
-<div class="bloc"><h2><span>4</span>Vos horaires</h2>
+<div class="bloc"><h2><span>4</span>Instagram et Facebook</h2>
+<label for="instagram">Votre Instagram<small>@nom ou lien. Vide si vous n'en avez pas : je le crée.</small></label><input id="instagram" name="instagram">
+<label for="facebook">Votre page Facebook<small>Lien ou nom de la page. Vide si vous n'en avez pas : je la crée.</small></label><input id="facebook" name="facebook">
+<div class="radios"><label style="font-weight:700">Pouvez-vous me donner accès&nbsp;?</label>
+<label><input type="radio" name="acces_reseaux" value="Oui, je donne mes accès" required> Oui, je vous donne mes accès (je vous explique comment)</label>
+<label><input type="radio" name="acces_reseaux" value="Je préfère le faire avec vous"> Je préfère le faire avec vous, au téléphone</label>
+<label><input type="radio" name="acces_reseaux" value="Pas de comptes"> Je n'ai ni Instagram ni Facebook</label></div>
+</div>
+
+<div class="bloc"><h2><span>5</span>Vos horaires</h2>
 <label for="horaires">Horaires habituels</label><textarea id="horaires" name="horaires" required></textarea>
 <label for="horaires_fetes">Horaires pendant les fêtes</label><textarea id="horaires_fetes" name="horaires_fetes"></textarea>
 <label for="fermetures">Fermetures prévues (congés…)</label><input id="fermetures" name="fermetures">
 </div>
 
-<div class="bloc"><h2><span>5</span>Photos et avis</h2>
+<div class="bloc"><h2><span>6</span>Photos et avis</h2>
 <label for="photos">Vos photos<small>Où les trouver (lien Google Drive, WeTransfer…) ou « je les envoie par email ».</small></label><input id="photos" name="photos">
 <label for="avis_sensible">Un avis Google vous embête&nbsp;?<small>Facultatif. Racontez-moi le contexte, je vous proposerai une réponse avant de publier.</small></label><textarea id="avis_sensible" name="avis_sensible"></textarea>
 <div class="radios"><label style="font-weight:700">Avec vos clients, vous dites…</label>
@@ -84,7 +93,7 @@ button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--encre)}
 </div>
 
 <button type="submit">Envoyer mes informations</button>
-<p class="note">Vos réponses servent seulement à préparer votre fiche Google. Une question&nbsp;? <a href="mailto:contact@falala.fr">contact@falala.fr</a></p>
+<p class="note">Vos réponses servent seulement à préparer votre Coup de propre. Une question&nbsp;? <a href="mailto:contact@falala.fr">contact@falala.fr</a></p>
 </form>
 <script>
 (() => {
