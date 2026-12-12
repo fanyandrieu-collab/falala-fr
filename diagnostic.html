@@ -497,12 +497,25 @@ input[type=text],input[type=email],input[type=tel],input[type=url],textarea{bord
     document.getElementById('offre-promesse').textContent = o.p;
     document.getElementById('offre-texte').textContent = o.t;
     document.getElementById('offre-prix').textContent = o.prix;
+    const direct = res.offre === 'Le Coup de propre';
+    const bCmd = document.querySelector('[data-action="commande"]'), bApp = document.querySelector('[data-action="appel"]');
+    bCmd.hidden = !direct;
+    bApp.className = direct ? 'btn btn2' : 'btn';
+    if (!direct && RESA) bApp.textContent = 'Je réserve mon appel de 15 min →';
     montre(etapes.length - 1); confettis();
     const el = document.getElementById('score'), fin = res.score;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent = fin; return; }
     let t0 = null; const pas = t => { t0 = t0 || t; const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(fin * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(pas); }; requestAnimationFrame(pas);
   }
   const merci = document.getElementById('merci-action'), telBox = document.getElementById('tel-appel');
+  const PAIEMENT = 'https://buy.stripe.com/7sY6oJ5T55Yf9iGd2vcMM01';
+  function payer(){
+    document.getElementById('actions').hidden = true;
+    merci.hidden = false; merci.textContent = 'Je vous emmène vers le paiement sécurisé…';
+    const go = () => { try { (window.top || window).location.href = PAIEMENT; } catch(e){ location.href = PAIEMENT; } };
+    poste({score: res.score, offre: res.offre, action: 'Je commande (va payer)', telephone: form.telephone.value}).finally(go);
+    setTimeout(go, 2500);
+  }
   function action(type, tel){
     document.getElementById('actions').hidden = true; telBox.hidden = true;
     poste({score: res.score, offre: res.offre, action: type === 'commande' ? 'Je commande' : 'Je veux un appel', telephone: tel || form.telephone.value})
@@ -528,6 +541,7 @@ input[type=text],input[type=email],input[type=tel],input[type=url],textarea{bord
     telBox.hidden = false; document.getElementById('tel2').focus();
   });
   document.querySelectorAll('[data-action]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.action === 'commande' && res.offre === 'Le Coup de propre') return payer();
     if (b.dataset.action === 'appel' && RESA) return reserver();
     if (b.dataset.action === 'appel' && !form.telephone.value.trim()){ document.getElementById('actions').hidden = true; telBox.hidden = false; document.getElementById('tel2').focus(); return; }
     action(b.dataset.action);
