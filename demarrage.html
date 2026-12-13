@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon démarrage · FALALA</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@700;900&display=swap">
+<style>
+:root{--papier:#EEE8E2;--encre:#101010;--rouge:#D7362C;--jaune:#FFC21A;--soleil:#FFC21A;--vert:#1EA672;--indigo:#4A37E3;--lilas:#C6A4F4;--rose:#F5A6BC;--fluo-rose:#FF3D9A;--citron:#DCFF2E;--orange:#FF6A2B;--blanc:#fff;
+--c:var(--soleil);--f-body:'Space Grotesk',system-ui,sans-serif;--f-cond:'Unbounded','Arial Black',sans-serif;--f-display:'Unbounded','Arial Black',sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;background:var(--papier);color:var(--encre);font-family:var(--f-body);font-size:17px;line-height:1.5;overflow-x:clip;
+ background-image:radial-gradient(circle,rgba(16,16,16,.13) 1.6px,transparent 2px);background-size:22px 22px}
+html.pop,html.pop body{background:transparent;background-image:none}
+/* formes qui flottent autour */
+.deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.deco svg{position:absolute;animation:flotte 9s ease-in-out infinite;filter:drop-shadow(3px 3px 0 var(--encre))}
+@keyframes flotte{50%{transform:translateY(-14px) rotate(14deg)}}
+html.pop .deco{display:none}
+.boite{position:relative;z-index:1;max-width:680px;margin:28px auto 40px;background:var(--blanc);border:3px solid var(--encre);border-radius:30px;box-shadow:8px 8px 0 var(--encre);overflow:hidden}
+html.pop .boite{margin:0;max-width:none;min-height:100vh;border:0;border-radius:0;box-shadow:none}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;background:var(--c);border-bottom:3px solid var(--encre);transition:background .4s}
+.logo{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-display);font-weight:900;font-size:20px;text-decoration:none;color:var(--encre)}
+.logo b{background:var(--rouge);color:#fff;padding:1px 8px;border-radius:8px;transform:rotate(-6deg);display:inline-block}
+.droite{display:flex;align-items:center;gap:10px}
+.compteur{font-family:var(--f-display);font-size:12px;font-weight:700;background:var(--blanc);border:2px solid var(--encre);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.compteur:empty{display:none}
+.fermer{display:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--encre);background:var(--blanc);font:900 20px/1 var(--f-display);cursor:pointer;box-shadow:2px 2px 0 var(--encre)}
+html.pop .fermer{display:inline-grid;place-items:center}
+.barre{position:relative;margin:18px 36px 0 22px;height:16px;border:2px solid var(--encre);border-radius:999px;background:var(--papier)}
+.barre i{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background:repeating-linear-gradient(-45deg,var(--rouge) 0 8px,var(--orange) 8px 16px);transition:width .45s cubic-bezier(.3,1.4,.5,1)}
+.barre svg{position:absolute;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;left:0;color:var(--soleil);transition:left .45s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(2px 2px 0 var(--encre))}
+main{padding:18px 22px 26px}
+.etape{display:none;animation:entre .4s cubic-bezier(.3,1.3,.5,1)}
+.etape.on{display:block}
+@keyframes entre{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+h1{font-family:var(--f-cond);font-weight:900;font-size:clamp(32px,7vw,50px);line-height:1.05;margin:6px 0 14px;text-wrap:balance}
+h1 mark{background:var(--soleil);border-radius:12px;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+h2{font-family:var(--f-display);font-weight:900;font-size:clamp(21px,4.4vw,27px);line-height:1.2;margin:6px 0 8px;text-wrap:balance}
+.num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--c);border:2px solid var(--encre);font:900 17px var(--f-display);box-shadow:2px 2px 0 var(--encre);margin-bottom:6px;transition:background .4s}
+.aide{color:#4d4a45;margin:0 0 16px}
+.intro{font-size:18px;margin:0 0 18px}
+.rassure{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 22px;list-style:none}
+.rassure li{border:2px solid var(--encre);border-radius:999px;padding:5px 14px;font-weight:700;font-size:15px}
+.rassure li:nth-child(1){background:var(--citron)}.rassure li:nth-child(2){background:var(--rose)}.rassure li:nth-child(3){background:var(--lilas)}
+.choix{display:grid;gap:10px;margin:0 0 18px}
+.choix label{position:relative;display:flex;align-items:center;gap:12px;background:var(--blanc);border:2px solid var(--encre);border-radius:20px;box-shadow:3px 3px 0 var(--encre);padding:11px 46px 11px 12px;cursor:pointer;font-weight:500;transition:transform .15s,box-shadow .15s,background .2s}
+.choix label:hover{transform:translate(-2px,-2px) rotate(-.4deg);box-shadow:5px 5px 0 var(--encre)}
+.choix input{position:absolute;opacity:0;pointer-events:none}
+.sous{display:block;font-size:14px;color:#4d4a45;font-weight:400}
+.choix .em{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--c) 35%,var(--blanc));border:2px solid var(--encre)}
+.choix label::after{content:"";position:absolute;right:14px;top:50%;width:22px;height:22px;margin-top:-11px;border:2px solid var(--encre);border-radius:50%;background:var(--blanc)}
+.choix label:has(input[type=checkbox])::after{border-radius:7px}
+.choix label:has(input:checked){background:var(--c);animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.choix label:has(input:checked)::after{content:"✓";display:grid;place-items:center;font:900 14px/1 var(--f-body);background:var(--encre);color:var(--blanc)}
+.choix label:has(input:checked) .em{background:var(--blanc)}
+.choix label:has(input:focus-visible){outline:3px solid var(--indigo);outline-offset:3px}
+@keyframes pop{40%{transform:scale(1.035) rotate(-1deg)}}
+.champ{display:block;font-weight:700;margin:14px 0 6px}
+.champ small{font-weight:400;color:#4d4a45;display:block}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--encre);background:var(--blanc);border-radius:16px;margin-top:6px}
+input:focus,textarea:focus{outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 70%,transparent)}
+textarea{min-height:80px}
+.lien{display:none;margin:-4px 0 14px}
+.lien.on{display:block;animation:entre .3s ease}
+.nav{display:flex;gap:12px;align-items:center;margin-top:18px}
+.btn{font-family:var(--f-display);font-weight:900;font-size:16px;background:var(--rouge);color:#fff;border:2px solid var(--encre);border-radius:999px;box-shadow:4px 4px 0 var(--encre);padding:15px 24px;min-height:52px;cursor:pointer;flex:1;text-align:center;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--encre)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--encre)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.retour{background:none;border:none;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 4px;color:var(--encre)}
+.erreur{color:var(--rouge);font-weight:700;margin:8px 0 0;min-height:1.5em}
+.erreur:empty{min-height:0}
+.cache{position:absolute;left:-5000px}
+.fin{text-align:center}
+.note{font-size:14px;color:#4d4a45;margin-top:18px}
+.petit{font-size:14px;font-weight:700;margin:0;color:#4d4a45}
+.medaille{position:relative;width:min(260px,68vw);aspect-ratio:1;margin:8px auto 4px;display:grid;place-items:center}
+.medaille svg{position:absolute;inset:0;width:100%;height:100%;color:var(--soleil);animation:tourne 22s linear infinite;filter:drop-shadow(4px 4px 0 var(--encre))}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.score{position:relative;font-family:var(--f-cond);font-weight:900;font-size:clamp(46px,12vw,60px);line-height:1;letter-spacing:-.02em}
+.score small{font-size:.32em}
+.mot{font-weight:700;font-size:18px;margin:10px auto 18px;max-width:30em;text-wrap:balance}
+.offre{text-align:left;background:var(--lilas);border:2px solid var(--encre);border-radius:24px;box-shadow:4px 4px 0 var(--encre);padding:18px 20px 8px;margin:0 0 20px;transform:rotate(-.6deg)}
+.offre h2{margin:4px 0 2px}
+.promesse{font-weight:700;margin:0 0 8px}
+.prix{font-weight:700;background:var(--blanc);border:2px solid var(--encre);border-radius:16px;padding:8px 12px}
+.actions{display:grid;gap:12px}
+.btn2{background:var(--blanc);color:var(--encre)}
+.resa{display:grid;gap:10px;text-align:left;scroll-margin-top:90px}
+.resa h3{margin:0;font-size:1.15rem}
+.resa iframe{width:100%;height:620px;border:2px solid var(--encre);border-radius:18px;background:#fff}
+.resa .lien-tel{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;font-size:.9rem;justify-self:center}
+.merci-action{background:var(--vert);color:#fff;font-weight:700;padding:14px;border:2px solid var(--encre);border-radius:18px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:tombe 1.8s ease-in forwards}
+@keyframes tombe{to{transform:translateY(110vh) rotate(720deg)}}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+
+/* aéré + mobile au pouce */
+main{padding:24px 34px 30px}
+h2{margin:8px 0 12px}
+.aide{margin:-4px 0 20px}
+.choix{gap:14px;margin:0 0 22px}
+.choix label{min-height:66px;padding:12px 50px 12px 14px;font-size:17px;line-height:1.3}
+.champ{margin:18px 0 6px}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea{min-height:52px}
+.nav{margin-top:26px}
+.retour{min-height:48px;padding:10px 12px}
+@media (max-width:600px){
+ body{font-size:17px}
+ header{position:sticky;top:0;z-index:4;padding:12px 16px}
+ .logo{font-size:18px}
+ .barre{margin:16px 30px 0 18px;height:14px}
+ main{padding:20px 18px 120px}
+ h1{font-size:clamp(30px,9vw,38px)}
+ h2{font-size:22px}
+ .num{display:none}
+ .choix{gap:12px}
+ .choix label{min-height:64px;box-shadow:3px 3px 0 var(--encre)}
+ .choix label:hover{transform:none;box-shadow:3px 3px 0 var(--encre)}
+ #nav,.etape[data-etape=accueil] .nav{position:fixed;left:0;right:0;bottom:0;z-index:4;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--blanc) 92%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top:3px solid var(--encre)}
+ .btn{min-height:56px;font-size:16px}
+ .fin .actions .btn{min-height:58px}
+ .offre{transform:none}
+ .medaille{width:min(220px,62vw)}
+}
+
+/* version légère */
+.boite{border-width:2px;box-shadow:5px 5px 0 var(--encre)}
+header{border-bottom-width:2px;padding:12px 18px}
+.logo{font-size:17px}
+.compteur{font:600 12px var(--f-body);border-width:1.5px;padding:3px 10px}
+.fermer{width:34px;height:34px;border-width:1.5px;box-shadow:none;font:600 16px/1 var(--f-body)}
+.barre{height:8px;border-width:1.5px;margin-top:16px}
+.barre svg{width:24px;height:24px;margin:-12px 0 0 -12px;filter:drop-shadow(1px 1px 0 var(--encre))}
+h1{font-size:clamp(28px,6vw,40px);font-weight:800}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(19px,3.8vw,23px);letter-spacing:-.01em}
+.num{width:32px;height:32px;font:700 14px var(--f-display);border-width:1.5px;box-shadow:none}
+.choix{gap:10px}
+.choix label{min-height:58px;border-width:1.5px;border-radius:16px;box-shadow:2px 2px 0 var(--encre);padding:10px 46px 10px 12px;font-size:16px;font-weight:500}
+.choix label:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--encre)}
+.choix .em{width:36px;height:36px;font-size:18px;border:0}
+.choix label::after{width:20px;height:20px;margin-top:-10px;border-width:1.5px}
+.choix label:has(input:checked) .em{background:rgba(255,255,255,.7)}
+.sous{font-size:13px}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea{border-width:1.5px;border-radius:12px;min-height:48px}
+.champ{font-weight:600}
+.rassure li{border-width:1.5px;font-weight:600;font-size:14px;padding:4px 12px}
+.btn{font-weight:700;font-size:15px;border-width:1.5px;box-shadow:3px 3px 0 var(--encre);min-height:50px;padding:13px 22px}
+.btn:hover{box-shadow:4px 4px 0 var(--encre)}
+.retour{font-weight:600}
+.medaille{width:min(200px,56vw)}
+.medaille svg{filter:drop-shadow(2px 2px 0 var(--encre))}
+.score{font-size:clamp(40px,10vw,52px);font-weight:800}
+.mot{font-size:16px;font-weight:600}
+.offre{border-width:1.5px;box-shadow:3px 3px 0 var(--encre);transform:none;border-radius:20px}
+.prix{border-width:1.5px;font-weight:600;font-size:15px}
+.deco svg{filter:drop-shadow(2px 2px 0 var(--encre));transform:scale(.8)}
+@media (max-width:600px){
+ header{padding:10px 14px}
+ h1{font-size:clamp(26px,8vw,32px)}
+ h2{font-size:20px}
+ .choix label{min-height:58px;box-shadow:2px 2px 0 var(--encre)}
+ .choix label:hover{box-shadow:2px 2px 0 var(--encre)}
+ #nav,.etape[data-etape=accueil] .nav{border-top-width:1.5px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+ .btn{min-height:52px}
+ .boite{border-width:0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:520px){.boite{margin:0;border-radius:0;border-width:0 0 3px;box-shadow:none;overflow:visible}}
+</style>
+<style>
+.apercu{background:var(--citron);border:1.5px solid var(--encre);border-radius:12px;padding:8px 12px;font-size:14px;margin:0 0 14px}
+.cadre-securite{background:color-mix(in srgb,var(--citron) 45%,var(--blanc));border:1.5px solid var(--encre);border-radius:16px;padding:12px 16px;margin:0 0 18px}
+.cadre-securite.clair{background:color-mix(in srgb,var(--lilas) 30%,var(--blanc))}
+.cadre-securite p{margin:6px 0}.cadre-securite ul{margin:6px 0;padding-left:20px}
+select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--encre);border-radius:12px;background:var(--blanc);min-height:48px}
+input[type=file]{display:block;width:100%;font:inherit;font-size:15px;padding:12px;border:1.5px dashed var(--encre);border-radius:12px;background:var(--papier)}
+.choix.trois{grid-template-columns:repeat(3,1fr)}
+.choix.trois label{padding:10px 12px;min-height:52px;justify-content:center}
+.choix.trois label::after{display:none}
+@media (min-width:601px){.choix.deux{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="deco" aria-hidden="true">
+  <svg viewBox="0 0 100 100" style="left:3%;top:8%;width:90px;color:var(--fluo-rose)"><use href="#s-star"/></svg>
+  <svg viewBox="0 0 100 100" style="right:4%;top:14%;width:110px;color:var(--lilas);animation-delay:-3s"><use href="#s-flower"/></svg>
+  <svg viewBox="0 0 100 100" style="left:6%;bottom:10%;width:120px;color:var(--citron);animation-delay:-5s"><use href="#s-burst"/></svg>
+  <svg viewBox="0 0 100 100" style="right:7%;bottom:8%;width:80px;color:var(--orange);animation-delay:-2s"><use href="#s-star"/></svg>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-star" viewBox="0 0 100 100"><polygon fill="currentColor" stroke="#101010" stroke-width="4" stroke-linejoin="round" points="50,4 61.8,36 96,37.6 69.1,58.6 78.5,91.4 50,72.4 21.5,91.4 30.9,58.6 4,37.6 38.2,36"/></symbol>
+  <symbol id="s-flower" viewBox="0 0 100 100"><g fill="currentColor" stroke="#101010" stroke-width="4"><circle cx="50" cy="27" r="22"/><circle cx="50" cy="73" r="22"/><circle cx="27" cy="50" r="22"/><circle cx="73" cy="50" r="22"/></g><circle cx="50" cy="50" r="12" fill="#FFC21A" stroke="#101010" stroke-width="4"/></symbol>
+  <symbol id="s-burst" viewBox="0 0 100 100"><polygon fill="currentColor" stroke="#101010" stroke-width="3" stroke-linejoin="round" points="50.0,1.0 57.6,16.9 71.3,5.9 71.2,23.4 88.3,19.4 80.6,35.2 97.8,39.1 84.0,50.0 97.8,60.9 80.6,64.8 88.3,80.6 71.2,76.6 71.3,94.1 57.6,83.1 50.0,99.0 42.4,83.1 28.7,94.1 28.8,76.6 11.7,80.6 19.4,64.8 2.2,60.9 16.0,50.0 2.2,39.1 19.4,35.2 11.7,19.4 28.8,23.4 28.7,5.9 42.4,16.9"/></symbol>
+</svg>
+<div class="boite">
+<header>
+  <a class="logo" href="/" aria-label="FALALA, accueil"><b>FA</b>LALA</a>
+  <div class="droite"><span class="compteur" id="compteur" aria-live="polite"></span></div>
+</header>
+<div class="barre" aria-hidden="true"><i id="barre"></i><svg viewBox="0 0 100 100" id="barre-etoile"><use href="#s-star"/></svg></div>
+<main>
+<p class="apercu" id="apercu" hidden>👀 Aperçu : rien n'est envoyé. Code d'essai : <b>ESSAI2026</b></p>
+<form id="f" novalidate autocomplete="on">
+  <p class="cache"><label>Ne pas remplir <input name="hp" tabindex="-1" autocomplete="off"></label></p>
+
+  <!-- 0. CODE -->
+  <section class="etape on" data-etape="code">
+    <h1>Bienvenue chez <mark>FALALA</mark> ✨</h1>
+    <p class="intro">Ici, vous me donnez tout ce qu'il me faut pour travailler pour vous. Comptez 10 minutes.</p>
+    <ul class="rassure"><li>🔒 Privé</li><li>🚫 Aucun mot de passe</li><li>⏱ 10 min</li></ul>
+    <label class="champ" for="code">Votre code FALALA<small>Il est dans votre email de bienvenue.</small></label>
+    <input type="text" id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required>
+    <p class="erreur" id="err-code" role="alert"></p>
+    <div class="nav"><button type="button" class="btn" id="go-code">C'est parti</button></div>
+  </section>
+
+  <!-- 1. COMMERCE -->
+  <section class="etape" data-etape="commerce">
+    <span class="num">1</span><h2>Vous et votre commerce</h2>
+    <label class="champ" for="commerce">Nom de votre commerce *</label><input type="text" id="commerce" name="commerce" required maxlength="120" autocomplete="organization">
+    <label class="champ" for="nom">Votre prénom et nom *</label><input type="text" id="nom" name="nom" required maxlength="120" autocomplete="name">
+    <label class="champ" for="email">Votre email *</label><input type="email" id="email" name="email" required maxlength="160" autocomplete="email">
+    <label class="champ" for="telephone">Votre téléphone</label><input type="tel" id="telephone" name="telephone" maxlength="30" autocomplete="tel">
+    <label class="champ" for="adresse">Adresse du commerce</label><textarea id="adresse" name="adresse" maxlength="400" autocomplete="street-address"></textarea>
+    <label class="champ" for="activite">Votre activité en une phrase<small>Ex : primeur bio au cœur du bourg, fruits et légumes de saison.</small></label><textarea id="activite" name="activite" maxlength="600"></textarea>
+  </section>
+
+  <!-- 2. LIENS -->
+  <section class="etape" data-etape="liens">
+    <span class="num">2</span><h2>Vos liens</h2>
+    <p class="aide">Copiez-collez l'adresse de chaque page. Pas de page ? Laissez vide.</p>
+    <label class="champ" for="site">Votre site internet</label><input type="url" id="site" name="site" maxlength="300" placeholder="https://">
+    <label class="champ" for="google">Votre fiche Google<small>Le lien « Partager » de Google Maps.</small></label><input type="url" id="google" name="google" maxlength="300" placeholder="https://maps.app.goo.gl/…">
+    <label class="champ" for="instagram">Instagram</label><input type="text" id="instagram" name="instagram" maxlength="300" placeholder="@moncommerce ou lien">
+    <label class="champ" for="facebook">Facebook</label><input type="text" id="facebook" name="facebook" maxlength="300" placeholder="lien de la page">
+    <label class="champ" for="tiktok">TikTok</label><input type="text" id="tiktok" name="tiktok" maxlength="300">
+    <label class="champ" for="linkedin">LinkedIn</label><input type="text" id="linkedin" name="linkedin" maxlength="300">
+    <label class="champ" for="autres_liens">Autres liens utiles<small>Prise de rendez-vous (Planity, Doctolib…), TripAdvisor, boutique en ligne…</small></label><textarea id="autres_liens" name="autres_liens" maxlength="800"></textarea>
+  </section>
+
+  <!-- 3. ACCES -->
+  <section class="etape" data-etape="acces">
+    <span class="num">3</span><h2>Les accès, <mark>sans mot de passe</mark> 🔒</h2>
+    <div class="cadre-securite">
+      <p><b>Ne m'envoyez jamais de mot de passe.</b> Ajoutez simplement <b>contact@falala.fr</b> comme <b>gestionnaire</b> :</p>
+      <ul>
+        <li><b>Google</b> : votre fiche → Gestionnaires → Ajouter</li>
+        <li><b>Facebook et Instagram</b> : Meta Business Suite → Paramètres → Personnes → Ajouter</li>
+      </ul>
+      <p>Vous gardez la main et pouvez retirer cet accès quand vous voulez.</p>
+    </div>
+    <p class="champ">Qu'avez-vous déjà fait ?</p>
+    <div class="choix">
+      <label><input type="checkbox" name="acces" value="Fiche Google (gestionnaire)"><span class="em">📍</span>J'ai ajouté FALALA sur ma fiche Google</label>
+      <label><input type="checkbox" name="acces" value="Page Facebook (Meta Business)"><span class="em">💙</span>… sur ma page Facebook</label>
+      <label><input type="checkbox" name="acces" value="Instagram (via Meta Business)"><span class="em">📸</span>… sur mon Instagram</label>
+      <label><input type="checkbox" name="acces" value="Site internet (invitation)"><span class="em">🌐</span>… sur mon site internet</label>
+      <label><input type="checkbox" name="acces" value="Pas encore, j'ai besoin d'aide"><span class="em">🤝</span>Pas encore : j'ai besoin d'aide<span class="sous">On le fait ensemble au téléphone, c'est rapide.</span></label>
+    </div>
+    <label class="champ" for="site_outil">Votre site est fait avec…</label>
+    <select id="site_outil" name="site_outil"><option value="">—</option><option>Je n'ai pas de site</option><option>Wix</option><option>WordPress</option><option>Shopify</option><option>Squarespace</option><option>Autre / je ne sais pas</option></select>
+  </section>
+
+  <!-- 4. IMAGE -->
+  <section class="etape" data-etape="image">
+    <span class="num">4</span><h2>Votre image</h2>
+    <label class="champ" for="logo">Votre logo<small>Le fichier le plus net que vous avez (image ou PDF).</small></label>
+    <input type="file" id="logo" accept="image/*,application/pdf">
+    <label class="champ" for="photos">Quelques photos (4 maximum)<small>Boutique, produits, mains au travail… On les allège pour l'envoi.</small></label>
+    <input type="file" id="photos" accept="image/*" multiple>
+    <p class="petit" id="info-fichiers"></p>
+    <label class="champ" for="lien_photos">Plus de photos ? Un lien suffit<small>Google Drive, Dropbox, WeTransfer…</small></label><input type="url" id="lien_photos" name="lien_photos" maxlength="300" placeholder="https://">
+    <label class="champ" for="couleurs">Vos couleurs<small>En mots (vert sapin, orange…) ou en codes.</small></label><input type="text" id="couleurs" name="couleurs" maxlength="200">
+    <p class="champ">Le ton que vous aimez</p>
+    <div class="choix deux">
+      <label><input type="radio" name="ton" value="Chaleureux et simple"><span class="em">☕</span>Chaleureux et simple</label>
+      <label><input type="radio" name="ton" value="Drôle et léger"><span class="em">😄</span>Drôle et léger</label>
+      <label><input type="radio" name="ton" value="Chic et sobre"><span class="em">🖤</span>Chic et sobre</label>
+      <label><input type="radio" name="ton" value="Expert et rassurant"><span class="em">🎓</span>Expert et rassurant</label>
+      <label><input type="radio" name="ton" value="Je ne sais pas, Fanny choisit"><span class="em">✨</span>Je ne sais pas, Fanny choisit</label>
+    </div>
+    <p class="champ">On dit tu ou vous à vos clients ?</p>
+    <div class="choix trois">
+      <label><input type="radio" name="tu_vous" value="Tu">Tu</label>
+      <label><input type="radio" name="tu_vous" value="Vous">Vous</label>
+      <label><input type="radio" name="tu_vous" value="Peu importe">Peu importe</label>
+    </div>
+    <p class="champ">Des emojis ?</p>
+    <div class="choix trois">
+      <label><input type="radio" name="emojis" value="Pas du tout">Pas du tout</label>
+      <label><input type="radio" name="emojis" value="Un peu">Un peu</label>
+      <label><input type="radio" name="emojis" value="Beaucoup">Beaucoup</label>
+    </div>
+  </section>
+
+  <!-- 5. ACTIVITE -->
+  <section class="etape" data-etape="activite">
+    <span class="num">5</span><h2>Votre activité</h2>
+    <label class="champ" for="horaires">Vos horaires<small>Avec les fermetures et horaires d'été si besoin.</small></label><textarea id="horaires" name="horaires" maxlength="800"></textarea>
+    <label class="champ" for="produits">Vos produits ou services phares<small>Avec les prix si vous voulez qu'on les affiche.</small></label><textarea id="produits" name="produits" maxlength="1500"></textarea>
+    <label class="champ" for="unique">Pourquoi vos clients viennent chez vous et pas ailleurs ?</label><textarea id="unique" name="unique" maxlength="1000"></textarea>
+    <label class="champ" for="clients">Qui sont vos clients ?</label><textarea id="clients" name="clients" maxlength="800"></textarea>
+    <label class="champ" for="saisons">Vos saisons fortes et événements<small>Marché de Noël, saison des fraises, fête du village…</small></label><textarea id="saisons" name="saisons" maxlength="800"></textarea>
+    <label class="champ" for="mots_oui">Des mots ou expressions que vous aimez</label><textarea id="mots_oui" name="mots_oui" maxlength="600"></textarea>
+    <label class="champ" for="mots_non">Des mots ou sujets à éviter</label><textarea id="mots_non" name="mots_non" maxlength="600"></textarea>
+    <label class="champ" for="comptes">Des comptes ou commerces dont vous aimez le style</label><textarea id="comptes" name="comptes" maxlength="600"></textarea>
+    <p class="champ">Votre objectif n°1 pour les 3 prochains mois *</p>
+    <div class="choix">
+      <label><input type="radio" name="objectif" value="Plus de clients au magasin" required><span class="em">🛍️</span>Plus de clients au magasin</label>
+      <label><input type="radio" name="objectif" value="Plus d'appels ou de réservations"><span class="em">📞</span>Plus d'appels ou de réservations</label>
+      <label><input type="radio" name="objectif" value="Plus d'avis et une meilleure note Google"><span class="em">⭐</span>Plus d'avis et une meilleure note Google</label>
+      <label><input type="radio" name="objectif" value="Être plus présent sur les réseaux"><span class="em">📱</span>Être plus présent sur les réseaux</label>
+      <label><input type="radio" name="objectif" value="Autre"><span class="em">💬</span>Autre (dites-le en dessous)</label>
+    </div>
+    <label class="champ" for="message">Autre chose à me dire ?</label><textarea id="message" name="message" maxlength="1500"></textarea>
+  </section>
+
+  <!-- 6. DONNEES -->
+  <section class="etape" data-etape="donnees">
+    <span class="num">6</span><h2>Vos données, en clair</h2>
+    <div class="cadre-securite clair">
+      <p><b>À quoi elles servent :</b> uniquement à travailler pour vous (vos pages, vos posts, votre espace « Mon suivi »).</p>
+      <p><b>Qui les voit :</b> seulement Fanny Andrieu (FALALA). Jamais vendues, jamais données à quelqu'un d'autre.</p>
+      <p><b>Où elles sont :</b> dans un espace privé et sécurisé (Airtable). Rien n'est public, rien n'est sur ce site.</p>
+      <p><b>Combien de temps :</b> le temps de notre collaboration, puis 3 ans maximum (obligations légales), puis supprimées.</p>
+      <p><b>Vos droits :</b> voir, corriger ou faire supprimer vos données, et retirer vos accès, à tout moment. Écrivez à <a href="mailto:contact@falala.fr">contact@falala.fr</a>.</p>
+    </div>
+    <div class="choix">
+      <label><input type="checkbox" name="consentement" value="oui" required>J'ai lu et j'accepte que FALALA utilise ces infos pour travailler pour moi *</label>
+      <label><input type="checkbox" name="photos_ok" value="oui">J'autorise FALALA à publier mes photos et mon logo sur mes pages<span class="sous">Ils m'appartiennent ou j'ai le droit de les utiliser.</span></label>
+    </div>
+  </section>
+
+  <!-- FIN -->
+  <section class="etape fin" data-etape="fin">
+    <h1>Merci, c'est <mark>reçu</mark> ! 🎉</h1>
+    <p class="intro">Je regarde tout ça et je reviens vers vous très vite. Vous retrouverez l'avancement dans votre espace « Mon suivi ».</p>
+    <p class="note">Une question ? <a href="mailto:contact@falala.fr">contact@falala.fr</a></p>
+  </section>
+
+  <p class="erreur" id="err" role="alert"></p>
+  <div class="nav" id="nav" hidden>
+    <button type="button" class="retour" id="prec">← Retour</button>
+    <button type="button" class="btn" id="suiv">Suivant</button>
+  </div>
+</form>
+</main>
+</div>
+<script>
+(function(){
+  'use strict';
+  // Relais sécurisé (Make, scénario FAB 29). Aucune clé ici : le relais vérifie le code du client
+  // dans Airtable avant d'enregistrer quoi que ce soit.
+  var HOOK = 'https://hook.eu1.make.com/llko6is6nwwot1fogwa5r3yzt9mybq9z';
+  var EN_LIGNE = /(^|\.)falala\.fr$/.test(location.hostname);
+  var CODE_OK = /^[A-Za-z0-9]{8,24}$/;
+  var MAX_TOTAL = 4.2e6; // taille max de l'envoi (base64)
+  var f = document.getElementById('f');
+  var etapes = [].slice.call(f.querySelectorAll('.etape'));
+  var ordre = etapes.map(function(e){return e.dataset.etape});
+  var i = 0, code = '', envoiEnCours = false;
+  var nav = document.getElementById('nav'), err = document.getElementById('err');
+  var barre = document.getElementById('barre'), etoile = document.getElementById('barre-etoile');
+  var compteur = document.getElementById('compteur');
+  var fichiers = {logo:null, photos:[]};
+
+  if (!EN_LIGNE) document.getElementById('apercu').hidden = false;
+
+  // Code dans le lien (falala.fr/demarrage#CODE) : on le lit puis on l'efface de la barre d'adresse.
+  var h = decodeURIComponent((location.hash || '').slice(1)).trim();
+  if (h) { document.getElementById('code').value = h; history.replaceState(null, '', location.pathname); }
+
+  function montre(n){
+    etapes[i].classList.remove('on'); i = n; etapes[i].classList.add('on');
+    var total = ordre.length - 2, pos = Math.max(0, Math.min(i, total));
+    var pct = (ordre[i] === 'fin') ? 100 : Math.round(pos / total * 100);
+    barre.style.width = pct + '%'; etoile.style.left = pct + '%';
+    compteur.textContent = (i > 0 && ordre[i] !== 'fin') ? (i + ' / ' + total) : '';
+    nav.hidden = (i === 0 || ordre[i] === 'fin');
+    document.getElementById('prec').style.visibility = i > 1 ? 'visible' : 'hidden';
+    document.getElementById('suiv').textContent = ordre[i] === 'donnees' ? "J'envoie mes infos à Fanny" : 'Suivant';
+    err.textContent = '';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function poste(donnees){
+    var p = new URLSearchParams();
+    Object.keys(donnees).forEach(function(k){ if (donnees[k] !== '' && donnees[k] != null) p.append(k, donnees[k]); });
+    // Requête « simple » (pas de pré-vol) : le relais répond {"ok":true} seulement si le code existe.
+    return fetch(HOOK, {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:p.toString()})
+      .then(function(r){ return r.ok ? r.json() : {ok:false}; })
+      .catch(function(){ return {ok:false}; });
+  }
+
+  // Étape 0 : vérifier le code
+  document.getElementById('go-code').addEventListener('click', function(){
+    var b = this, e = document.getElementById('err-code');
+    var c = document.getElementById('code').value.trim().replace(/\s+/g, '').toUpperCase();
+    e.textContent = '';
+    if (!CODE_OK.test(c)) { e.textContent = 'Ce code ne ressemble pas à un code FALALA. Il est dans votre email de bienvenue.'; return; }
+    if (f.hp.value) return;
+    b.disabled = true; b.textContent = 'Je vérifie…';
+    var verif = EN_LIGNE ? poste({action:'verifier', code:c}) : Promise.resolve({ok: c.toUpperCase() === 'ESSAI2026'});
+    verif.then(function(r){
+      b.disabled = false; b.textContent = "C'est parti";
+      if (r && r.ok) { code = c; montre(1); }
+      else e.textContent = "Code non reconnu. Vérifiez-le, ou écrivez à contact@falala.fr.";
+    });
+  });
+
+  function etapeValide(){
+    var champs = etapes[i].querySelectorAll('[required]');
+    for (var k = 0; k < champs.length; k++) {
+      var c = champs[k];
+      if (c.type === 'radio') { if (!f.querySelector('[name="' + c.name + '"]:checked')) return 'Choisissez une réponse pour continuer.'; }
+      else if (c.type === 'checkbox') { if (!c.checked) return 'Cochez la case pour envoyer.'; }
+      else if (!c.value.trim()) { c.focus(); return 'Il manque une info obligatoire (*).'; }
+      else if (c.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.value.trim())) { c.focus(); return "Cet email n'a pas l'air complet."; }
+    }
+    return '';
+  }
+
+  document.getElementById('prec').addEventListener('click', function(){ if (i > 1) montre(i - 1); });
+  document.getElementById('suiv').addEventListener('click', function(){
+    var m = etapeValide(); if (m) { err.textContent = m; return; }
+    if (ordre[i] === 'donnees') envoie(); else montre(i + 1);
+  });
+
+  // Fichiers : les photos sont allégées (1600 px, JPEG) avant l'envoi.
+  function lis(file){ return new Promise(function(ok, ko){ var r = new FileReader(); r.onload = function(){ ok(String(r.result).split(',')[1]); }; r.onerror = ko; r.readAsDataURL(file); }); }
+  function allege(file){
+    if (!/^image\/(jpeg|png|webp|heic|heif|gif)$/.test(file.type)) {
+      return file.size < 900e3 ? lis(file).then(function(d){ return {nom:file.name, type:file.type || 'application/octet-stream', data:d}; }) : Promise.reject('gros');
+    }
+    return new Promise(function(ok, ko){
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function(){
+        var max = 1600, w = img.naturalWidth, hh = img.naturalHeight, s = Math.min(1, max / Math.max(w, hh));
+        var cv = document.createElement('canvas'); cv.width = Math.round(w * s); cv.height = Math.round(hh * s);
+        var cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
+        URL.revokeObjectURL(url);
+        var d = cv.toDataURL('image/jpeg', 0.82).split(',')[1];
+        ok({nom: file.name.replace(/\.[^.]+$/, '') + '.jpg', type:'image/jpeg', data:d});
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); ko('illisible'); };
+      img.src = url;
+    });
+  }
+  var info = document.getElementById('info-fichiers');
+  function majInfo(){
+    var n = fichiers.photos.length, t = [];
+    if (fichiers.logo) t.push('Logo prêt ✓');
+    if (n) t.push(n + ' photo' + (n > 1 ? 's' : '') + ' prête' + (n > 1 ? 's' : '') + ' ✓');
+    info.textContent = t.join(' · ');
+  }
+  document.getElementById('logo').addEventListener('change', function(){
+    var file = this.files[0]; fichiers.logo = null; majInfo(); if (!file) return;
+    info.textContent = 'Préparation du logo…';
+    allege(file).then(function(x){ fichiers.logo = x; majInfo(); })
+      .catch(function(){ info.textContent = 'Ce logo est trop lourd : mettez plutôt un lien plus bas, ou envoyez-le par email.'; });
+  });
+  document.getElementById('photos').addEventListener('change', function(){
+    var liste = [].slice.call(this.files, 0, 4); fichiers.photos = []; majInfo(); if (!liste.length) return;
+    info.textContent = 'Préparation des photos…';
+    Promise.all(liste.map(function(x){ return allege(x).catch(function(){ return null; }); }))
+      .then(function(r){ fichiers.photos = r.filter(Boolean); majInfo(); if (this && this.files && this.files.length > 4) info.textContent += ' (4 maximum)'; }.bind(this));
+  });
+
+  function envoie(){
+    if (envoiEnCours) return; envoiEnCours = true;
+    var b = document.getElementById('suiv'); b.disabled = true; b.textContent = 'Envoi en cours…';
+    var d = {action:'envoyer', code:code, hp:f.hp.value};
+    ['commerce','nom','email','telephone','adresse','activite','site','google','instagram','facebook','tiktok','linkedin','autres_liens','site_outil','lien_photos','couleurs','horaires','produits','unique','clients','saisons','mots_oui','mots_non','comptes','message']
+      .forEach(function(k){ d[k] = (f.elements[k].value || '').trim(); });
+    ['ton','tu_vous','emojis','objectif'].forEach(function(k){ var c = f.querySelector('[name="' + k + '"]:checked'); d[k] = c ? c.value : ''; });
+    d.acces = [].map.call(f.querySelectorAll('[name="acces"]:checked'), function(c){ return c.value; }).join('|');
+    d.consentement = f.consentement.checked ? 'oui' : '';
+    d.photos_ok = f.photos_ok.checked ? 'oui' : '';
+    var taille = 0;
+    function ajoute(prefixe, x){ if (!x || taille + x.data.length > MAX_TOTAL) return; taille += x.data.length; d[prefixe + '_nom'] = x.nom; d[prefixe + '_type'] = x.type; d[prefixe + '_data'] = x.data; }
+    ajoute('logo', fichiers.logo);
+    fichiers.photos.forEach(function(x, k){ ajoute('photo' + (k + 1), x); });
+    var go = EN_LIGNE ? poste(d) : new Promise(function(ok){ setTimeout(function(){ ok({ok:true}); }, 700); });
+    go.then(function(r){
+      envoiEnCours = false; b.disabled = false;
+      if (r && r.ok) { montre(ordre.indexOf('fin')); }
+      else { b.textContent = "J'envoie mes infos à Fanny"; err.textContent = "Oups, l'envoi n'est pas passé. Réessayez dans un instant, ou écrivez à contact@falala.fr."; }
+    });
+  }
+})();
+</script>
+</body>
+</html>
