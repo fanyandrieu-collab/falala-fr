@@ -420,7 +420,7 @@ input[type=file]{display:block;width:100%;font:inherit;font-size:15px;padding:12
     if (f.hp.value) return;
     b.disabled = true; b.textContent = 'Je vérifie…';
     var verif = EN_LIGNE ? poste({action:'verifier', code:c})
-      : Promise.resolve(c === 'ESSAI2026' ? {ok:true, commerce:'Le%20Primeur%20du%20Port', nom:'Camille', email:'', telephone:''} : c === 'DEJA2026' ? {ok:true, deja:'1', nom:'Camille'} : {ok:false});
+      : Promise.resolve(c === 'ESSAI2026' ? {ok:true, commerce:'Le%20Primeur%20du%20Port', nom:'Camille', email:'camille%40exemple.fr', telephone:'06%2000%2000%2000%2000', ville:'Arzon', site:'', google:'', instagram:'https%3A%2F%2Finstagram.com%2Fprimeurduport', facebook:''} : c === 'DEJA2026' ? {ok:true, deja:'1', nom:'Camille'} : {ok:false});
     verif.then(function(r){
       b.disabled = false; b.textContent = "C'est parti";
       if (r && r.ok) {
@@ -433,7 +433,9 @@ input[type=file]{display:block;width:100%;font:inherit;font-size:15px;padding:12
           montre(ordre.indexOf('espace'));
           return;
         }
-        ['commerce','nom','email','telephone'].forEach(function(k){ var v = dec(r[k]); if (v && !f.elements[k].value) f.elements[k].value = v; });
+        // clé envoyée par FALALA -> case du formulaire
+        var cases = {commerce:'commerce', nom:'nom', email:'email', telephone:'telephone', ville:'adresse', site:'site', google:'google', instagram:'instagram', facebook:'facebook'};
+        Object.keys(cases).forEach(function(k){ var el = f.elements[cases[k]], v = dec(r[k]); if (el && v && !el.value && (el.type !== 'url' || /^https?:\/\//i.test(v))) el.value = v; });
         montre(1);
       }
       else e.textContent = "Code non reconnu. Vérifiez-le, ou écrivez à contact@falala.fr.";
