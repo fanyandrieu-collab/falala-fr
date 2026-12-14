@@ -208,7 +208,7 @@ input[type=file]{display:block;width:100%;font:inherit;font-size:15px;padding:12
 </header>
 <div class="barre" aria-hidden="true"><i id="barre"></i><svg viewBox="0 0 100 100" id="barre-etoile"><use href="#s-star"/></svg></div>
 <main>
-<p class="apercu" id="apercu" hidden>👀 Aperçu : rien n'est envoyé. Code d'essai : <b>ESSAI2026</b></p>
+<p class="apercu" id="apercu" hidden>👀 Aperçu : rien n'est envoyé. Code d'essai : <b>ESSAI2026</b> (nouveau client) ou <b>DEJA2026</b> (client qui a déjà rempli)</p>
 <form id="f" novalidate autocomplete="on">
   <p class="cache"><label>Ne pas remplir <input name="hp" tabindex="-1" autocomplete="off"></label></p>
 
@@ -347,6 +347,15 @@ input[type=file]{display:block;width:100%;font:inherit;font-size:15px;padding:12
     <p class="note">Une question ? <a href="mailto:contact@falala.fr">contact@falala.fr</a></p>
   </section>
 
+  <!-- ESPACE : client qui a déjà envoyé ses infos (il ne remplit rien une 2e fois) -->
+  <section class="etape fin" data-etape="espace">
+    <h1>Bonjour<span id="espace-prenom"></span> 👋</h1>
+    <p class="intro">Bienvenue dans <mark>votre espace FALALA</mark>.</p>
+    <p class="intro">✅ Vos infos sont bien reçues : <b>vous n'avez rien à remplir.</b></p>
+    <p class="intro">Votre suivi s'affichera ici au fur et à mesure : ce qui est fait, ce qui arrive, vos résultats.</p>
+    <p class="note">Un changement (horaires, nouveau lien…) ? Écrivez-moi à <a href="mailto:contact@falala.fr">contact@falala.fr</a></p>
+  </section>
+
   <p class="erreur" id="err" role="alert"></p>
   <div class="nav" id="nav" hidden>
     <button type="button" class="retour" id="prec">← Retour</button>
@@ -381,11 +390,12 @@ input[type=file]{display:block;width:100%;font:inherit;font-size:15px;padding:12
 
   function montre(n){
     etapes[i].classList.remove('on'); i = n; etapes[i].classList.add('on');
-    var total = ordre.length - 2, pos = Math.max(0, Math.min(i, total));
-    var pct = (ordre[i] === 'fin') ? 100 : Math.round(pos / total * 100);
+    var total = ordre.indexOf('donnees'), pos = Math.max(0, Math.min(i, total));
+    var fini = (ordre[i] === 'fin' || ordre[i] === 'espace');
+    var pct = fini ? 100 : Math.round(pos / total * 100);
     barre.style.width = pct + '%'; etoile.style.left = pct + '%';
-    compteur.textContent = (i > 0 && ordre[i] !== 'fin') ? (i + ' / ' + total) : '';
-    nav.hidden = (i === 0 || ordre[i] === 'fin');
+    compteur.textContent = (i > 0 && !fini) ? (i + ' / ' + total) : '';
+    nav.hidden = (i === 0 || fini);
     document.getElementById('prec').style.visibility = i > 1 ? 'visible' : 'hidden';
     document.getElementById('suiv').textContent = ordre[i] === 'donnees' ? "J'envoie mes infos à Fanny" : 'Suivant';
     err.textContent = '';
@@ -409,10 +419,23 @@ input[type=file]{display:block;width:100%;font:inherit;font-size:15px;padding:12
     if (!CODE_OK.test(c)) { e.textContent = 'Ce code ne ressemble pas à un code FALALA. Il est dans votre email de bienvenue.'; return; }
     if (f.hp.value) return;
     b.disabled = true; b.textContent = 'Je vérifie…';
-    var verif = EN_LIGNE ? poste({action:'verifier', code:c}) : Promise.resolve({ok: c.toUpperCase() === 'ESSAI2026'});
+    var verif = EN_LIGNE ? poste({action:'verifier', code:c})
+      : Promise.resolve(c === 'ESSAI2026' ? {ok:true, commerce:'Le%20Primeur%20du%20Port', nom:'Camille', email:'', telephone:''} : c === 'DEJA2026' ? {ok:true, deja:'1', nom:'Camille'} : {ok:false});
     verif.then(function(r){
       b.disabled = false; b.textContent = "C'est parti";
-      if (r && r.ok) { code = c; montre(1); }
+      if (r && r.ok) {
+        code = c;
+        // Ce que FALALA sait déjà (fiche client) : on ne le redemande pas.
+        var dec = function(v){ try { return decodeURIComponent(String(v || '').replace(/\+/g, ' ')).trim(); } catch(x){ return ''; } };
+        if (String(r.deja) === '1') {
+          var pr = dec(r.nom).split(' ')[0];
+          document.getElementById('espace-prenom').textContent = pr ? ' ' + pr : '';
+          montre(ordre.indexOf('espace'));
+          return;
+        }
+        ['commerce','nom','email','telephone'].forEach(function(k){ var v = dec(r[k]); if (v && !f.elements[k].value) f.elements[k].value = v; });
+        montre(1);
+      }
       else e.textContent = "Code non reconnu. Vérifiez-le, ou écrivez à contact@falala.fr.";
     });
   });
