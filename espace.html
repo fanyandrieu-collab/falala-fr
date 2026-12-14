@@ -344,7 +344,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
     var com = dec(r.commerce); $('commerce').textContent = com; $('commerce').hidden = !com;
     var deja = String(r.deja) === '1';
     // Email photo : un petit modèle à compléter (un lien ne peut pas joindre la photo à la place du client).
-    var corps = ['Bonjour Fanny,', '', 'Voici ma photo (je la joins à cet email).', '', 'Ce qu\u2019on voit sur la photo : ', '', 'L\u2019info ou l\u2019offre à mettre en avant : ', '', 'Prix, date ou horaires à citer : ', '', 'Où publier (Instagram, Facebook, Google) : ', '', 'Autre précision : ', '', '--', 'Commerce : ' + (com || ''), 'Envoyé depuis mon espace FALALA'].join('\r\n');
+    var corps = ['Bonjour Fanny,', '', 'Voici ma photo (je la joins à cet email).', '', 'Ce qu\u2019on voit sur la photo : ', '', 'Ma photo, je la veux telle quelle ou améliorée ? : ', '', 'L\u2019info ou l\u2019offre à mettre en avant : ', '', 'Prix, date ou horaires à citer : ', '', 'Où publier (Instagram, Facebook, Google) : ', '', 'Autre précision : ', '', '--', 'Commerce : ' + (com || ''), 'Envoyé depuis mon espace FALALA'].join('\r\n');
     $('btn-photo').href = 'mailto:photo@falala.fr?subject=' + encodeURIComponent('Photo de ' + (com || prenom || 'mon commerce')) + '&body=' + encodeURIComponent(corps);
 
     var mot = dec(r.mot); $('mot-txt').textContent = mot; $('mot').hidden = !mot;
