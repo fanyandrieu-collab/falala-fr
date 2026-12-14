@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon suivi · FALALA</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#12201A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Unbounded:wght@700;900&display=swap">
+<style>
+:root{--nuit:#12201A;--papier:#EEE8E2;--encre:#101010;--rouge:#D7362C;--soleil:#FFC21A;--vert:#1EA672;--indigo:#4A37E3;--lilas:#C6A4F4;--rose:#FF3D9A;--citron:#DCFF2E;--orange:#FF6A2B;--blanc:#fff;--gris:#5a554e;
+--f:'Outfit',system-ui,sans-serif;--ft:'Unbounded','Arial Black',sans-serif;--pad:clamp(16px,4.4vw,40px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--encre);font:400 17px/1.5 var(--f);overflow-x:clip;
+ background-image:radial-gradient(circle,rgba(16,16,16,.12) 1.5px,transparent 2px);background-size:22px 22px}
+a{color:inherit}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;border-radius:6px}
+.large{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+
+/* ---------- haut de page : l'affiche ---------- */
+.haut{background:var(--nuit);color:var(--blanc);border-bottom:3px solid var(--encre);position:relative;overflow:hidden}
+.barre-haut{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;padding-bottom:6px}
+.logo{display:inline-flex;align-items:center;gap:6px;font:900 19px/1 var(--ft);text-decoration:none;color:var(--blanc)}
+.logo b{background:var(--rouge);padding:4px 8px 3px;border-radius:8px;transform:rotate(-6deg);display:inline-block}
+.logo svg{width:16px;height:16px;margin-left:2px}
+.prive{font:600 13px/1 var(--f);border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 11px;white-space:nowrap}
+.affiche{display:grid;gap:22px;padding-top:22px;padding-bottom:30px;position:relative}
+.sur{font:600 15px/1.2 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--soleil);margin-bottom:10px}
+h1{font:900 clamp(34px,10.4vw,84px)/.98 var(--ft);letter-spacing:-.02em;overflow-wrap:break-word}
+h1 span{color:var(--soleil);display:block}
+.commerce{display:inline-block;margin-top:16px;background:var(--rouge);color:var(--blanc);font:800 clamp(17px,4.6vw,22px)/1.2 var(--f);padding:7px 14px 8px;border:2px solid var(--encre);border-radius:12px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--encre);max-width:100%;overflow-wrap:anywhere}
+.avance{display:flex;align-items:center;gap:16px}
+.macaron{flex:none;position:relative;width:clamp(104px,28vw,150px);aspect-ratio:1;display:grid;place-items:center;color:var(--encre);text-align:center}
+.macaron svg{position:absolute;inset:0;width:100%;height:100%;color:var(--citron);animation:tourne 40s linear infinite}
+.macaron div{position:relative;font:900 clamp(24px,7vw,36px)/1 var(--ft)}
+.macaron small{display:block;font:800 clamp(9.5px,2.5vw,12px)/1.1 var(--f);text-transform:uppercase;letter-spacing:.03em;margin-top:4px}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.avance-txt{flex:1}
+.avance-txt p{font:600 clamp(17px,4.6vw,21px)/1.3 var(--f)}
+.jauge{position:relative;height:14px;margin:12px 14px 0 0;border:2px solid var(--blanc);border-radius:999px;background:rgba(255,255,255,.12)}
+.jauge i{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background:repeating-linear-gradient(-45deg,var(--rouge) 0 8px,var(--orange) 8px 16px);transition:width 1s cubic-bezier(.3,1.3,.5,1)}
+.jauge svg{position:absolute;top:50%;left:0;width:30px;height:30px;margin:-15px 0 0 -15px;transition:left 1s cubic-bezier(.3,1.3,.5,1)}
+
+/* ---------- cartes ---------- */
+#espace{padding-top:26px;padding-bottom:34px;display:grid;gap:22px}
+.col{display:contents}
+.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}
+.carte{background:var(--blanc);border:2px solid var(--encre);border-radius:24px;box-shadow:5px 5px 0 var(--encre);padding:20px clamp(16px,4vw,26px) 22px}
+.carte>h2{font:900 clamp(18px,4.8vw,23px)/1.15 var(--ft);letter-spacing:-.01em;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.pastille{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--encre);display:grid;place-items:center;font-size:19px;line-height:1;background:var(--soleil)}
+.vide{color:var(--gris)}
+.mot{background:var(--soleil);transform:rotate(-.7deg);position:relative}
+.mot::before{content:"";position:absolute;top:-13px;left:50%;width:92px;height:26px;margin-left:-46px;background:rgba(255,255,255,.7);border:1.5px solid var(--encre);transform:rotate(-3deg)}
+.mot h2{font:800 14px/1 var(--f)!important;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px!important}
+.mot p{font:600 clamp(18px,4.8vw,21px)/1.4 var(--f);white-space:pre-line;overflow-wrap:anywhere}
+.mot .signe{font:800 16px/1 var(--f);margin-top:10px;text-align:right}
+.afaire{background:var(--rouge);color:var(--blanc)}
+.afaire p{margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 22px;font:800 17px/1.2 var(--f);text-decoration:none;text-align:center;color:var(--blanc);background:var(--rouge);border:2px solid var(--encre);border-radius:999px;box-shadow:4px 4px 0 var(--encre);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--encre)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--encre)}
+.btn.clair{background:var(--blanc);color:var(--encre)}
+.btn.jaune{background:var(--soleil);color:var(--encre)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btns .btn{flex:1 1 220px}
+
+/* étapes : une route qui descend */
+.etapes li{position:relative;display:grid;grid-template-columns:38px 1fr;gap:14px;padding-bottom:18px}
+.etapes li:last-child{padding-bottom:0}
+.etapes li::before{content:"";position:absolute;left:18px;top:38px;bottom:0;width:0;border-left:2.5px dashed #b9b2a8}
+.etapes li.fait::before{border-left:2.5px solid var(--vert)}
+.etapes li:last-child::before{display:none}
+.pt{width:38px;height:38px;border-radius:50%;border:2px solid var(--encre);display:grid;place-items:center;font:900 15px/1 var(--ft);background:var(--papier);position:relative;z-index:1}
+.fait .pt{background:var(--vert);color:var(--blanc)}
+.encours .pt{background:var(--soleil);box-shadow:0 0 0 5px rgba(255,194,26,.35)}
+.etapes b{display:block;font:600 18px/1.3 var(--f);padding-top:6px;overflow-wrap:anywhere}
+.encours b{font-weight:800}
+.avenir b{color:var(--gris);font-weight:400}
+.quand{display:inline-block;margin-top:5px;font:600 14px/1 var(--f);border-radius:999px;padding:5px 10px;background:var(--papier);color:var(--gris)}
+.fait .quand{background:#dff3ea;color:#0d6b47}
+.encours .quand{background:var(--encre);color:var(--soleil)}
+
+/* rendez-vous */
+.rdv{background:var(--lilas)}
+.rdv-date{display:flex;align-items:center;gap:16px}
+.feuille{flex:none;width:86px;border:2px solid var(--encre);border-radius:14px;overflow:hidden;background:var(--blanc);text-align:center;box-shadow:3px 3px 0 var(--encre);transform:rotate(-3deg)}
+.feuille i{display:block;font:800 13px/1 var(--f);font-style:normal;letter-spacing:.1em;text-transform:uppercase;background:var(--rouge);color:var(--blanc);padding:6px 2px;border-bottom:2px solid var(--encre)}
+.feuille b{display:block;font:900 34px/1 var(--ft);padding:8px 0 9px}
+.rdv-txt b{display:block;font:800 clamp(19px,5vw,23px)/1.2 var(--f)}
+.rdv-txt span{display:block;margin-top:4px}
+.rdv .vide{color:var(--encre);margin-bottom:14px}
+
+/* publications */
+.posts li{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1.5px dashed #c9c2b8}
+.posts li:first-child{padding-top:0}
+.posts li:last-child{border-bottom:0;padding-bottom:0}
+.posts .jour{flex:none;width:58px;text-align:center;font:900 15px/1.15 var(--ft);border:2px solid var(--encre);border-radius:12px;padding:8px 2px;background:var(--papier)}
+.posts .enligne .jour{background:var(--vert);color:var(--blanc)}
+.posts .prog .jour{background:var(--citron)}
+.posts b{display:block;font:600 17px/1.3 var(--f);overflow-wrap:anywhere}
+.posts small{display:block;font-size:14.5px;color:var(--gris);margin-top:2px}
+
+/* pages + infos */
+.pages{display:flex;flex-wrap:wrap;gap:10px}
+.pages a{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;font:800 16px/1.2 var(--f);text-decoration:none;border:2px solid var(--encre);border-radius:999px;box-shadow:3px 3px 0 var(--encre);transition:transform .12s,box-shadow .12s}
+.pages a:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--encre)}
+.pages a:nth-child(4n+1){background:var(--citron)}.pages a:nth-child(4n+2){background:var(--lilas)}.pages a:nth-child(4n+3){background:var(--soleil)}.pages a:nth-child(4n){background:#ffd3e6}
+.forfait-nom{font:900 clamp(21px,5.6vw,27px)/1.1 var(--ft);letter-spacing:-.01em}
+.forfait-promesse{display:inline-block;margin:10px 0 8px;font:800 15px/1 var(--f);background:var(--encre);color:var(--citron);padding:7px 12px;border-radius:999px}
+.infos{margin-top:14px;border-top:1.5px dashed #c9c2b8;padding-top:12px}
+.infos div{display:flex;gap:10px;padding:4px 0;font-size:16px}
+.infos dt{flex:none;width:6.2em;color:var(--gris)}
+.infos dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.recu{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin-top:12px}
+.recu::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--vert);color:var(--blanc);display:grid;place-items:center;font:900 14px/1 var(--f);border:2px solid var(--encre)}
+.petit{font-size:14.5px;color:var(--gris);margin-top:12px}
+.contact{background:var(--nuit);color:var(--blanc)}
+.contact .pastille{background:var(--rose)}
+.contact p{margin-bottom:16px}
+
+/* entrée par code, attente */
+.porte{max-width:520px;margin:0 auto;text-align:center}
+.porte h2{justify-content:center}
+.porte label{display:block;font-weight:600;margin:14px 0 8px}
+.porte input{width:100%;min-height:56px;font:800 22px/1 var(--f);letter-spacing:.14em;text-align:center;text-transform:uppercase;border:2px solid var(--encre);border-radius:16px;padding:10px;background:var(--papier)}
+.porte .btn{width:100%;margin-top:14px}
+.erreur{color:var(--rouge);font-weight:800;margin-top:12px;min-height:1.5em}
+.attente{text-align:center;padding:40px 0;font-weight:600}
+.attente svg{width:74px;height:74px;animation:tourne 2.4s linear infinite;display:block;margin:0 auto 14px}
+.apercu{background:var(--citron);border:2px solid var(--encre);border-radius:14px;padding:10px 14px;font-size:15px}
+footer{padding:10px var(--pad) calc(34px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--gris);font-size:15px}
+footer strong{display:block;font:900 clamp(18px,5vw,24px)/1.2 var(--ft);color:var(--encre);margin-bottom:10px}
+footer mark{background:var(--lilas);padding:0 .2em;border-radius:6px}
+footer button{background:none;border:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px}
+
+@media (min-width:700px){
+ .avance{max-width:520px}
+}
+@media (min-width:960px){
+ .affiche{grid-template-columns:1fr minmax(300px,380px);align-items:end;gap:36px;padding-top:34px;padding-bottom:44px}
+ .avance{flex-direction:column;align-items:flex-start;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.3);border-radius:24px;padding:18px 20px 22px}
+ .avance-txt{width:100%}
+}
+@media (min-width:960px){
+ #espace{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding-top:36px}
+ .plein{grid-column:1/-1}
+ .col{display:grid;gap:28px;align-content:start}
+ .contact{display:grid;grid-template-columns:1fr auto;column-gap:30px;align-items:center}
+ .contact h2{grid-column:1}.contact p{grid-column:1;margin:0}.contact .btns{grid-column:2;grid-row:1/3;flex-wrap:nowrap}
+ .contact .btns .btn{flex:none}
+ .mot{transform:rotate(-.35deg)}
+ .deco{display:block}
+}
+.deco{display:none;position:absolute;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="etoile" viewBox="0 0 100 100"><polygon fill="#FFC21A" stroke="#101010" stroke-width="5" stroke-linejoin="round" points="50,4 61.8,36 96,37.6 69.1,58.6 78.5,91.4 50,72.4 21.5,91.4 30.9,58.6 4,37.6 38.2,36"/><ellipse cx="50" cy="52" rx="12" ry="9" fill="#fff" stroke="#101010" stroke-width="4"/><circle cx="52" cy="52" r="4.5" fill="#101010"/></symbol>
+  <symbol id="eclat" viewBox="0 0 100 100"><polygon fill="currentColor" stroke="#101010" stroke-width="2.5" stroke-linejoin="round" points="50.0,1.0 57.6,16.9 71.3,5.9 71.2,23.4 88.3,19.4 80.6,35.2 97.8,39.1 84.0,50.0 97.8,60.9 80.6,64.8 88.3,80.6 71.2,76.6 71.3,94.1 57.6,83.1 50.0,99.0 42.4,83.1 28.7,94.1 28.8,76.6 11.7,80.6 19.4,64.8 2.2,60.9 16.0,50.0 2.2,39.1 19.4,35.2 11.7,19.4 28.8,23.4 28.7,5.9 42.4,16.9"/></symbol>
+</svg>
+
+<div class="haut">
+  <div class="large barre-haut">
+    <a class="logo" href="/" aria-label="FALALA, accueil"><b>FA</b>LALA<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#etoile"/></svg></a>
+    <span class="prive">🔒 Espace privé</span>
+  </div>
+  <div class="large affiche" id="affiche" hidden>
+    <div>
+      <p class="sur">Mon suivi</p>
+      <h1>Bonjour<span id="prenom"></span></h1>
+      <p class="commerce" id="commerce" hidden></p>
+    </div>
+    <div class="avance" id="avance" hidden>
+      <div class="macaron"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#eclat"/></svg><div><span id="compte"></span><small id="compte-mot"></small></div></div>
+      <div class="avance-txt">
+        <p id="avance-phrase"></p>
+        <div class="jauge" aria-hidden="true"><i id="jauge"></i><svg viewBox="0 0 100 100" id="jauge-etoile"><use href="#etoile"/></svg></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Attente -->
+<div class="large attente" id="attente" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#etoile"/></svg>J'ouvre votre espace…</div>
+
+<!-- Entrée par code (lien sans code, ou code non reconnu) -->
+<div class="large" id="porte" hidden style="padding-top:28px;padding-bottom:34px">
+  <p class="apercu" id="apercu" hidden style="max-width:520px;margin:0 auto 18px">👀 Aperçu : rien n'est en ligne. Codes d'essai : <b>DEJA2026</b> (client suivi) ou <b>ESSAI2026</b> (nouveau client).</p>
+  <form class="carte porte" id="f-code" novalidate>
+    <h2>Votre espace FALALA</h2>
+    <p>Le plus simple : cliquez sur le bouton de votre email de bienvenue.</p>
+    <label for="code">Ou tapez votre code FALALA</label>
+    <input id="code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24">
+    <button class="btn" type="submit" id="go">J'ouvre mon espace</button>
+    <p class="erreur" id="err" role="alert"></p>
+    <p class="petit">Jamais de mot de passe. Un souci ? <a href="mailto:contact@falala.fr">contact@falala.fr</a></p>
+  </form>
+</div>
+
+<!-- L'espace -->
+<main class="large" id="espace" hidden>
+  <section class="carte mot plein" id="mot" hidden><h2>Le mot de Fanny</h2><p id="mot-txt"></p><p class="signe">Fanny ✨</p></section>
+
+  <section class="carte afaire plein" id="afaire" hidden>
+    <h2><span class="pastille">✍️</span>À vous de jouer</h2>
+    <p>Il me manque vos infos pour démarrer : votre logo, vos photos, vos horaires… Comptez 10 minutes, tout ce que je sais déjà est pré-rempli.</p>
+    <a class="btn clair" id="vers-form" href="/demarrage">Je remplis mon formulaire</a>
+  </section>
+
+  <div class="col">
+    <section class="carte o1" aria-labelledby="t-etapes">
+      <h2 id="t-etapes"><span class="pastille">🪜</span>Où on en est</h2>
+      <ol class="etapes" id="etapes"></ol>
+      <p class="vide" id="etapes-vide">Je prépare votre plan. Les étapes s'afficheront ici dans les prochains jours.</p>
+    </section>
+    <section class="carte o3" aria-labelledby="t-posts">
+      <h2 id="t-posts"><span class="pastille" style="background:var(--citron)">📣</span>Vos publications</h2>
+      <ul class="posts" id="posts"></ul>
+      <p class="vide" id="posts-vide">Vos publications apparaîtront ici dès qu'elles seront prêtes.</p>
+    </section>
+    <section class="carte o5" id="pages-bloc" hidden aria-labelledby="t-pages">
+      <h2 id="t-pages"><span class="pastille" style="background:#ffd3e6">🔗</span>Vos pages</h2>
+      <div class="pages" id="pages"></div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="carte rdv o2" aria-labelledby="t-rdv">
+      <h2 id="t-rdv"><span class="pastille" style="background:var(--blanc)">📅</span>Notre prochain rendez-vous</h2>
+      <div class="rdv-date" id="rdv" hidden>
+        <div class="feuille" aria-hidden="true"><i id="rdv-mois"></i><b id="rdv-jour"></b></div>
+        <div class="rdv-txt"><b id="rdv-quand"></b><span>En visio ou par téléphone, avec Fanny.</span></div>
+      </div>
+      <div id="rdv-vide">
+        <p class="vide">Pas de rendez-vous prévu pour l'instant.</p>
+        <a class="btn clair" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2vgUjCWrwNCH2FTv-AtjBhIHuDhs4Ve031RBfETRQg8OYFrU9L5_Ksr4V7R4-vSe3FlySqWatg">Je réserve 15 minutes</a>
+      </div>
+    </section>
+
+    <section class="carte o4" aria-labelledby="t-forfait">
+      <h2 id="t-forfait"><span class="pastille" style="background:var(--lilas)">📦</span>Votre forfait</h2>
+      <p class="forfait-nom" id="forfait-nom"></p>
+      <p class="forfait-promesse" id="forfait-promesse" hidden></p>
+      <p id="forfait-quoi"></p>
+      <p class="recu" id="recu" hidden>Vos infos sont bien reçues. Vous n'avez rien à remplir.</p>
+      <dl class="infos" id="infos" hidden></dl>
+      <p class="petit">Un changement (horaires, téléphone, nouveau lien) ? Écrivez-moi, je mets à jour.</p>
+    </section>
+
+  </div>
+    <section class="carte contact plein o6" aria-labelledby="t-contact">
+      <h2 id="t-contact"><span class="pastille">💌</span>Me joindre</h2>
+      <p>Une question, une idée, une photo à publier ? Écrivez-moi, je vous réponds vite.</p>
+      <div class="btns">
+        <a class="btn jaune" href="mailto:contact@falala.fr?subject=Pour%20mon%20suivi%20FALALA">J'écris à Fanny</a>
+        <a class="btn clair" href="mailto:contact@falala.fr?subject=Une%20photo%20pour%20mes%20publications&body=Bonjour%20Fanny%2C%20voici%20une%20photo%20%3A">J'envoie une photo</a>
+      </div>
+    </section>
+</main>
+
+<footer id="pied" hidden>
+  <strong>Vous êtes <mark>FAbuleux</mark></strong>
+  <p>Gardez ce lien dans vos favoris : c'est la clé de votre espace. Ne le partagez pas.</p>
+  <button type="button" id="fermer">Fermer mon espace sur cet appareil</button>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  // Relais sécurisé (Make, FAB 29). Aucune donnée client dans cette page : le relais cherche la fiche
+  // par le code et ne renvoie que celle-là. Un faux code ne renvoie rien.
+  var HOOK = 'https://hook.eu1.make.com/llko6is6nwwot1fogwa5r3yzt9mybq9z';
+  var EN_LIGNE = /(^|\.)falala\.fr$/.test(location.hostname);
+  var CODE_OK = /^[A-Za-z0-9]{8,24}$/;
+  var CLE = 'falala-espace';
+  var $ = function(id){ return document.getElementById(id); };
+  var el = function(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+  var dec = function(v){ try { return decodeURIComponent(String(v == null ? '' : v).replace(/\+/g, ' ')).trim(); } catch(x){ return ''; } };
+  var memoire = { lire:function(){ try { return localStorage.getItem(CLE) || ''; } catch(x){ return ''; } },
+                  ecrire:function(v){ try { v ? localStorage.setItem(CLE, v) : localStorage.removeItem(CLE); } catch(x){} } };
+  var MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  var MOIS3 = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+  var JOURS = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+
+  // "17/12" -> date la plus proche d'aujourd'hui (l'année n'est pas envoyée)
+  function lisDate(t){
+    var m = /(\d{1,2})\/(\d{1,2})/.exec(t || ''); if (!m) return null;
+    var auj = new Date(), a = auj.getFullYear(), best = null;
+    [a - 1, a, a + 1].forEach(function(y){ var d = new Date(y, +m[2] - 1, +m[1]); if (d.getMonth() !== +m[2] - 1) return;
+      if (!best || Math.abs(d - auj) < Math.abs(best - auj)) best = d; });
+    return best;
+  }
+  function jourMois(d){ return d.getDate() + (d.getDate() === 1 ? 'er' : '') + ' ' + MOIS[d.getMonth()]; }
+
+  function demo(c){
+    var e = encodeURIComponent;
+    if (c === 'DEJA2026') return {ok:true, deja:'1', nom:'Camille', commerce:e('Le Primeur du Port'), email:e('camille@exemple.fr'), telephone:e('06 00 00 00 00'), ville:'Arzon',
+      forfait:e('⚡ PACK GOOGLE EXPRESS'), mot:e("Merci pour votre formulaire, j'ai tout ce qu'il me faut ! Je m'occupe de votre fiche Google cette semaine."),
+      etapes:e('Recevoir vos accès Google et vos photos|✅ Livré|14/12~Nettoyer votre fiche Google|🟡 En cours|15/12~Ajouter 10 belles photos|🔴 À faire|16/12~Vous livrer l\'avant/après|🔴 À faire|16/12'),
+      rdv:e('le 17/12 à 10h30'), posts:e('Nos horaires des fêtes|Programmé|18/12|Google, Instagram~Les clémentines sont arrivées|Posté|13/12|Instagram, Facebook'),
+      google:e('https://maps.app.goo.gl/exemple'), instagram:e('https://instagram.com/primeurduport'), facebook:e('https://facebook.com/primeurduport'), site:''};
+    if (c === 'ESSAI2026') return {ok:true, deja:'0', nom:'Camille', commerce:e('Le Primeur du Port'), ville:'Arzon', forfait:e('La Saison FAbuleuse')};
+    return {ok:false};
+  }
+
+  function demande(c){
+    if (!EN_LIGNE) return new Promise(function(ok){ setTimeout(function(){ ok(demo(c)); }, 350); });
+    return fetch(HOOK, {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:'action=verifier&code=' + encodeURIComponent(c)})
+      .then(function(r){ return r.ok ? r.json() : {ok:false}; })
+      .catch(function(){ return {panne:true}; });
+  }
+
+  function montre(quoi){
+    ['attente','porte','espace'].forEach(function(k){ $(k).hidden = (k !== quoi); });
+    $('affiche').hidden = $('pied').hidden = (quoi !== 'espace');
+  }
+
+  function ouvre(c, depuisLien){
+    montre('attente');
+    demande(c).then(function(r){
+      if (r && r.ok) { memoire.ecrire(c); history.replaceState(null, '', location.pathname + '#' + c); remplis(r, c); montre('espace'); window.scrollTo(0, 0); return; }
+      if (!(r && r.panne)) memoire.ecrire('');
+      montre('porte');
+      $('err').textContent = (r && r.panne) ? 'Pas de connexion pour le moment. Réessayez dans un instant.'
+        : depuisLien === 'memoire' ? '' : "Code non reconnu. Vérifiez-le, ou écrivez à contact@falala.fr.";
+    });
+  }
+
+  // Tout est écrit en texte simple (textContent) : jamais de HTML venu de l'extérieur.
+  function remplis(r, c){
+    var prenom = dec(r.nom).split(' ')[0];
+    $('prenom').textContent = prenom ? ' ' + prenom : '';
+    document.title = 'Mon suivi' + (prenom ? ' · ' + prenom : '') + ' · FALALA';
+    var com = dec(r.commerce); $('commerce').textContent = com; $('commerce').hidden = !com;
+    var deja = String(r.deja) === '1';
+
+    var mot = dec(r.mot); $('mot-txt').textContent = mot; $('mot').hidden = !mot;
+    $('afaire').hidden = deja; $('vers-form').href = (EN_LIGNE ? '/demarrage' : 'demarrage.html') + '#' + c; $('recu').hidden = !deja;
+
+    // Forfait : le nom interne est traduit en nom d'offre
+    var fo = dec(r.forfait), F = ['Votre accompagnement FALALA', '', 'Je m’occupe de votre visibilité, vous vous occupez de vos clients.'];
+    if (/coup de propre|pack google/i.test(fo)) F = ['Le Coup de propre', 'On me voit', 'Votre fiche Google, votre Instagram et votre Facebook remis au propre.'];
+    else if (/saison|plan fabuleux|mise [àa] neuf|suivi/i.test(fo)) F = ['La Saison FAbuleuse', 'On me reconnaît', 'Votre image mise au carré, puis vos publications chaque mois.'];
+    else if (/nouveau d[ée]part|pack de marque|forfait complet/i.test(fo)) F = ['Le Nouveau Départ', 'On me choisit', 'Votre marque et votre site refaits à neuf, puis vos publications chaque mois.'];
+    $('forfait-nom').textContent = F[0]; $('forfait-promesse').textContent = '« ' + F[1] + ' »'; $('forfait-promesse').hidden = !F[1]; $('forfait-quoi').textContent = F[2];
+
+    // Ses infos reçues
+    var dl = $('infos'), n = 0; dl.textContent = '';
+    [['Commerce', com], ['Ville', dec(r.ville)], ['Email', dec(r.email)], ['Téléphone', dec(r.telephone)]].forEach(function(x){
+      if (!x[1]) return; var d = el('div'); d.appendChild(el('dt', '', x[0])); d.appendChild(el('dd', '', x[1])); dl.appendChild(d); n++; });
+    dl.hidden = n === 0;
+
+    // Étapes
+    var et = dec(r.etapes).split('~').map(function(l){ var p = l.split('|'); var st = p[1] || '';
+      return {nom:(p[0] || '').trim(), etat:/livr|fait|termin|✅/i.test(st) ? 'fait' : /cours|🟡/i.test(st) ? 'encours' : 'avenir', date:lisDate(p[2])}; }).filter(function(x){ return x.nom; });
+    var rang = {fait:0, encours:1, avenir:2};
+    et = et.map(function(x, k){ x.k = k; return x; }).sort(function(a, b){ return rang[a.etat] - rang[b.etat] || a.k - b.k; });
+    var ol = $('etapes'); ol.textContent = ''; var faits = 0, num = 0;
+    et.forEach(function(x){ var li = el('li', x.etat); num++;
+      if (x.etat === 'fait') faits++;
+      li.appendChild(el('span', 'pt', x.etat === 'fait' ? '✓' : String(num)));
+      var d = el('div'); d.appendChild(el('b', '', x.nom));
+      var q = x.etat === 'fait' ? 'Fait' + (x.date ? ' le ' + jourMois(x.date) : '') : x.etat === 'encours' ? 'En cours' + (x.date ? ' · prévu le ' + jourMois(x.date) : '') : 'À venir' + (x.date ? ' · vers le ' + jourMois(x.date) : '');
+      d.appendChild(el('span', 'quand', q)); li.appendChild(d); ol.appendChild(li); });
+    $('etapes-vide').hidden = et.length > 0;
+    $('avance').hidden = et.length === 0;
+    if (et.length) {
+      $('compte').textContent = faits + '/' + et.length; $('compte-mot').textContent = faits > 1 ? 'étapes faites' : 'étape faite';
+      var enc = et.filter(function(x){ return x.etat === 'encours'; })[0];
+      $('avance-phrase').textContent = faits === et.length ? 'Tout est fait. Bravo, vous êtes FAbuleux !' : enc ? 'En ce moment : ' + enc.nom.charAt(0).toLowerCase() + enc.nom.slice(1) + '.' : 'La suite arrive, je m’en occupe.';
+      var pct = Math.round(faits / et.length * 100);
+      setTimeout(function(){ $('jauge').style.width = pct + '%'; $('jauge-etoile').style.left = pct + '%'; }, 120);
+    }
+
+    // Rendez-vous ("le 17/12 à 10h30")
+    var rdv = dec(r.rdv), dr = lisDate(rdv), h = /(\d{1,2})\s*h\s*(\d{2})?/i.exec(rdv.replace(/^.*\d\/\d+/, ''));
+    $('rdv').hidden = !rdv; $('rdv-vide').hidden = !!rdv;
+    if (rdv) {
+      if (dr) { $('rdv-mois').textContent = MOIS3[dr.getMonth()]; $('rdv-jour').textContent = dr.getDate();
+        var j = JOURS[dr.getDay()]; $('rdv-quand').textContent = j.charAt(0).toUpperCase() + j.slice(1) + ' ' + jourMois(dr) + (h ? ' à\u00a0' + (+h[1]) + '\u00a0h' + (h[2] && h[2] !== '00' ? '\u00a0' + h[2] : '') : ''); }
+      else { $('rdv-mois').textContent = 'RDV'; $('rdv-jour').textContent = '★'; $('rdv-quand').textContent = rdv; }
+    }
+
+    // Publications : à venir d'abord (la plus proche en haut), puis celles en ligne (la plus récente en haut)
+    var po = dec(r.posts).split('~').map(function(l){ var p = l.split('|'); var st = p[1] || '';
+      return {titre:(p[0] || '').trim(), etat:/post|publi|ligne/i.test(st) ? 'enligne' : /program/i.test(st) ? 'prog' : 'prepa', date:lisDate(p[2]), ou:(p[3] || '').trim()}; }).filter(function(x){ return x.titre; });
+    po.sort(function(a, b){ var A = a.etat === 'enligne', B = b.etat === 'enligne'; if (A !== B) return A ? 1 : -1; var s = (a.date || 0) - (b.date || 0); return A ? -s : s; });
+    var ul = $('posts'); ul.textContent = '';
+    po.slice(0, 8).forEach(function(x){ var li = el('li', x.etat);
+      var jr = el('span', 'jour'); if (x.date) { jr.appendChild(document.createTextNode(String(x.date.getDate()))); jr.appendChild(el('br')); jr.appendChild(document.createTextNode(MOIS3[x.date.getMonth()])); } else jr.textContent = '…';
+      li.appendChild(jr); var d = el('div'); d.appendChild(el('b', '', x.titre));
+      d.appendChild(el('small', '', (x.etat === 'enligne' ? 'En ligne' : x.etat === 'prog' ? 'Programmée' : 'En préparation') + (x.ou ? ' · ' + x.ou : '')));
+      li.appendChild(d); ul.appendChild(li); });
+    $('posts-vide').hidden = po.length > 0;
+
+    // Ses pages : seulement de vrais liens https
+    var box = $('pages'), np = 0; box.textContent = '';
+    [['google','Ma fiche Google'],['instagram','Instagram'],['facebook','Facebook'],['site','Mon site']].forEach(function(x){ var u = dec(r[x[0]]);
+      if (/^https:\/\/[^\s]+$/i.test(u)) { var a = el('a', '', x[1] + ' ↗'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; box.appendChild(a); np++; } });
+    $('pages-bloc').hidden = np === 0;
+  }
+
+  $('f-code').addEventListener('submit', function(e){
+    e.preventDefault();
+    var c = $('code').value.trim().replace(/\s+/g, '').toUpperCase(); $('err').textContent = '';
+    if (!CODE_OK.test(c)) { $('err').textContent = 'Ce code ne ressemble pas à un code FALALA. Il est dans votre email de bienvenue.'; return; }
+    ouvre(c);
+  });
+  $('fermer').addEventListener('click', function(){ memoire.ecrire(''); history.replaceState(null, '', location.pathname); $('code').value = ''; $('err').textContent = ''; montre('porte'); window.scrollTo(0, 0); });
+  window.addEventListener('hashchange', depart);
+
+  function depart(){
+    if (!EN_LIGNE) $('apercu').hidden = false;
+    var h = dec((location.hash || '').slice(1)).replace(/\s+/g, '').toUpperCase();
+    if (CODE_OK.test(h)) return ouvre(h, 'lien');
+    var m = memoire.lire();
+    if (CODE_OK.test(m)) return ouvre(m, 'memoire');
+    montre('porte');
+  }
+  depart();
+})();
+</script>
+</body>
+</html>

@@ -343,17 +343,9 @@ input[type=file]{display:block;width:100%;font:inherit;font-size:15px;padding:12
   <!-- FIN -->
   <section class="etape fin" data-etape="fin">
     <h1>Merci, c'est <mark>reçu</mark> ! 🎉</h1>
-    <p class="intro">Je regarde tout ça et je reviens vers vous très vite. Vous retrouverez l'avancement dans votre espace « Mon suivi ».</p>
+    <p class="intro">Je regarde tout ça et je m'y mets. Vous suivrez tout dans votre espace « Mon suivi », au fur et à mesure.</p>
+    <div class="actions"><a class="btn" id="vers-espace" href="/espace">J'ouvre mon espace</a></div>
     <p class="note">Une question ? <a href="mailto:contact@falala.fr">contact@falala.fr</a></p>
-  </section>
-
-  <!-- ESPACE : client qui a déjà envoyé ses infos (il ne remplit rien une 2e fois) -->
-  <section class="etape fin" data-etape="espace">
-    <h1>Bonjour<span id="espace-prenom"></span> 👋</h1>
-    <p class="intro">Bienvenue dans <mark>votre espace FALALA</mark>.</p>
-    <p class="intro">✅ Vos infos sont bien reçues : <b>vous n'avez rien à remplir.</b></p>
-    <p class="intro">Votre suivi s'affichera ici au fur et à mesure : ce qui est fait, ce qui arrive, vos résultats.</p>
-    <p class="note">Un changement (horaires, nouveau lien…) ? Écrivez-moi à <a href="mailto:contact@falala.fr">contact@falala.fr</a></p>
   </section>
 
   <p class="erreur" id="err" role="alert"></p>
@@ -391,7 +383,7 @@ input[type=file]{display:block;width:100%;font:inherit;font-size:15px;padding:12
   function montre(n){
     etapes[i].classList.remove('on'); i = n; etapes[i].classList.add('on');
     var total = ordre.indexOf('donnees'), pos = Math.max(0, Math.min(i, total));
-    var fini = (ordre[i] === 'fin' || ordre[i] === 'espace');
+    var fini = (ordre[i] === 'fin');
     var pct = fini ? 100 : Math.round(pos / total * 100);
     barre.style.width = pct + '%'; etoile.style.left = pct + '%';
     compteur.textContent = (i > 0 && !fini) ? (i + ' / ' + total) : '';
@@ -428,9 +420,8 @@ input[type=file]{display:block;width:100%;font:inherit;font-size:15px;padding:12
         // Ce que FALALA sait déjà (fiche client) : on ne le redemande pas.
         var dec = function(v){ try { return decodeURIComponent(String(v || '').replace(/\+/g, ' ')).trim(); } catch(x){ return ''; } };
         if (String(r.deja) === '1') {
-          var pr = dec(r.nom).split(' ')[0];
-          document.getElementById('espace-prenom').textContent = pr ? ' ' + pr : '';
-          montre(ordre.indexOf('espace'));
+          // Déjà rempli : on l'emmène dans son espace « Mon suivi » (il ne remplit rien une 2e fois).
+          location.replace((EN_LIGNE ? '/espace' : 'espace.html') + '#' + c);
           return;
         }
         // clé envoyée par FALALA -> case du formulaire
@@ -517,7 +508,7 @@ input[type=file]{display:block;width:100%;font:inherit;font-size:15px;padding:12
     var go = EN_LIGNE ? poste(d) : new Promise(function(ok){ setTimeout(function(){ ok({ok:true}); }, 700); });
     go.then(function(r){
       envoiEnCours = false; b.disabled = false;
-      if (r && r.ok) { montre(ordre.indexOf('fin')); }
+      if (r && r.ok) { document.getElementById('vers-espace').href = EN_LIGNE ? '/espace#' + code : 'espace.html#DEJA2026'; montre(ordre.indexOf('fin')); }
       else { b.textContent = "J'envoie mes infos à Fanny"; err.textContent = "Oups, l'envoi n'est pas passé. Réessayez dans un instant, ou écrivez à contact@falala.fr."; }
     });
   }
