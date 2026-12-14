@@ -260,7 +260,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
   </div>
     <section class="carte contact plein o6" aria-labelledby="t-contact">
       <h2 id="t-contact"><span class="pastille">💌</span>Me joindre</h2>
-      <p>Une question, une idée, une photo à publier ? Écrivez-moi, je vous réponds vite.</p>
+      <p>Une question, une idée ? Écrivez-moi, je vous réponds vite.<br>Une photo à publier ? L'email est déjà prêt : joignez la photo et complétez les lignes.</p>
       <div class="btns">
         <a class="btn jaune" href="mailto:contact@falala.fr?subject=Pour%20mon%20suivi%20FALALA">J'écris à Fanny</a>
         <a class="btn clair" id="btn-photo" href="mailto:photo@falala.fr?subject=Photo%20pour%20mes%20publications&body=Bonjour%20Fanny%2C%20voici%20une%20photo%20%3A">J'envoie une photo</a>
@@ -343,7 +343,9 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
     document.title = 'Mon suivi' + (prenom ? ' · ' + prenom : '') + ' · FALALA';
     var com = dec(r.commerce); $('commerce').textContent = com; $('commerce').hidden = !com;
     var deja = String(r.deja) === '1';
-    $('btn-photo').href = 'mailto:photo@falala.fr?subject=' + encodeURIComponent('Photo de ' + (com || prenom || 'mon commerce')) + '&body=' + encodeURIComponent('Bonjour Fanny, voici une photo :');
+    // Email photo : un petit modèle à compléter (un lien ne peut pas joindre la photo à la place du client).
+    var corps = ['Bonjour Fanny,', '', 'Voici ma photo (je la joins à cet email).', '', 'Ce qu\u2019on voit sur la photo : ', '', 'L\u2019info ou l\u2019offre à mettre en avant : ', '', 'Prix, date ou horaires à citer : ', '', 'Où publier (Instagram, Facebook, Google) : ', '', 'Autre précision : ', '', '--', 'Commerce : ' + (com || ''), 'Envoyé depuis mon espace FALALA'].join('\r\n');
+    $('btn-photo').href = 'mailto:photo@falala.fr?subject=' + encodeURIComponent('Photo de ' + (com || prenom || 'mon commerce')) + '&body=' + encodeURIComponent(corps);
 
     var mot = dec(r.mot); $('mot-txt').textContent = mot; $('mot').hidden = !mot;
     $('afaire').hidden = deja; $('vers-form').href = (EN_LIGNE ? '/demarrage' : 'demarrage.html') + '#' + c; $('recu').hidden = !deja;
