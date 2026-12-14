@@ -263,7 +263,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
       <p>Une question, une idée, une photo à publier ? Écrivez-moi, je vous réponds vite.</p>
       <div class="btns">
         <a class="btn jaune" href="mailto:contact@falala.fr?subject=Pour%20mon%20suivi%20FALALA">J'écris à Fanny</a>
-        <a class="btn clair" href="mailto:contact@falala.fr?subject=Une%20photo%20pour%20mes%20publications&body=Bonjour%20Fanny%2C%20voici%20une%20photo%20%3A">J'envoie une photo</a>
+        <a class="btn clair" id="btn-photo" href="mailto:photo@falala.fr?subject=Photo%20pour%20mes%20publications&body=Bonjour%20Fanny%2C%20voici%20une%20photo%20%3A">J'envoie une photo</a>
       </div>
     </section>
 </main>
@@ -343,6 +343,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
     document.title = 'Mon suivi' + (prenom ? ' · ' + prenom : '') + ' · FALALA';
     var com = dec(r.commerce); $('commerce').textContent = com; $('commerce').hidden = !com;
     var deja = String(r.deja) === '1';
+    $('btn-photo').href = 'mailto:photo@falala.fr?subject=' + encodeURIComponent('Photo de ' + (com || prenom || 'mon commerce')) + '&body=' + encodeURIComponent('Bonjour Fanny, voici une photo :');
 
     var mot = dec(r.mot); $('mot-txt').textContent = mot; $('mot').hidden = !mot;
     $('afaire').hidden = deja; $('vers-form').href = (EN_LIGNE ? '/demarrage' : 'demarrage.html') + '#' + c; $('recu').hidden = !deja;
