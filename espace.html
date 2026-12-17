@@ -402,7 +402,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
       forfait:e('⚡ PACK GOOGLE EXPRESS'), mot:e("Merci pour votre formulaire, j'ai tout ce qu'il me faut ! Je m'occupe de votre fiche Google cette semaine."),
       etapes:e('Recevoir vos accès Google et vos photos|✅ Livré|14/12~Nettoyer votre fiche Google|🟡 En cours|15/12~Ajouter 10 belles photos|🔴 À faire|16/12~Vous livrer l\'avant/après|🔴 À faire|16/12'),
       rdv:e('le 17/12 à 10h30'), valider:e("Arrivage de mandarines ce matin, sur le comptoir dès 9 h. Venez les goûter !"), urgents:e('0/1'), posts:e('Nos horaires des fêtes|Programmé|18/12|Google, Instagram~Les clémentines sont arrivées|Posté|13/12|Instagram, Facebook'),
-      google:e('https://maps.app.goo.gl/exemple'), instagram:e('https://instagram.com/primeurduport'), facebook:e('https://facebook.com/primeurduport'), site:''};
+      google:e('https://maps.app.goo.gl/exemple'), instagram:e('https://instagram.com/primeurduport'), facebook:e('https://facebook.com/primeurduport'), site:'', drive:e('https://drive.google.com/drive/folders/exemple')};
     if (c === 'ESSAI2026') return {ok:true, deja:'0', nom:'Camille', commerce:e('Le Primeur du Port'), ville:'Arzon', forfait:e('La Saison FAbuleuse')};
     return {ok:false};
   }
@@ -501,8 +501,10 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
 
     // Ses pages : seulement de vrais liens https
     var box = $('pages'), np = 0; box.textContent = '';
-    [['google','Ma fiche Google'],['instagram','Instagram'],['facebook','Facebook'],['site','Mon site']].forEach(function(x){ var u = dec(r[x[0]]);
-      if (/^https:\/\/[^\s]+$/i.test(u)) { var a = el('a', '', x[1] + ' ↗'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; box.appendChild(a); np++; } });
+    [['google','Ma fiche Google'],['instagram','Instagram'],['facebook','Facebook'],['site','Mon site'],['drive','Mon dossier Drive']].forEach(function(x){ var u = dec(r[x[0]]);
+      // Le dossier Drive : seulement un vrai lien Google Drive en https
+      var ok = x[0] === 'drive' ? /^https:\/\/drive\.google\.com\/[^\s]+$/i.test(u) : /^https:\/\/[^\s]+$/i.test(u);
+      if (ok) { var a = el('a', '', x[1] + ' ↗'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; box.appendChild(a); np++; } });
     $('pages-bloc').hidden = np === 0;
 
     rendValider(r);
