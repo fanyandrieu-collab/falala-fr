@@ -1,28 +1,45 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Simulateur de prix : site one page (brouillon)</title>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon simulateur de prix · FALALA</title>
+<meta name="description" content="Composez votre site one page : base à partir de 990 €, options au choix, total qui se calcule tout de suite.">
+<link rel="icon" href="favicon.svg">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Outfit,system-ui,sans-serif;background:#fff7e6;color:#1d1d1d;padding:18px}
-.wrap{max-width:520px;margin:0 auto}
-h1{font-family:Unbounded,system-ui,sans-serif;font-weight:900;font-size:20px;color:#D7362C;margin:6px 0 4px}
-.sub{font-size:14px;margin:0 0 16px}
-.base{background:#FFC83D;border-radius:16px;padding:14px 16px;font-weight:600;margin-bottom:12px}
-label.opt{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer;border:2px solid transparent}
-label.opt:has(input:checked){border-color:#D7362C}
-label.opt input{width:20px;height:20px;accent-color:#D7362C}
+:root{--nuit:#12201A;--papier:#EEE8E2;--rouge:#D7362C;--soleil:#FFC21A;--ink:#1d1d1d}
+body{margin:0;background:var(--papier);color:var(--ink);font:500 17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--nuit);color:var(--papier);padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+header a{color:var(--papier);text-decoration:none;font-weight:700}
+header .logo{font-size:20px;letter-spacing:.02em}
+main{max-width:600px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.15;margin:4px 0 8px;color:var(--rouge);font-weight:900}
+.sub{margin:0 0 22px}
+.base{background:var(--soleil);border-radius:18px;padding:16px 18px;font-weight:700;margin-bottom:14px}
+label.opt{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:9px;cursor:pointer;border:2px solid transparent}
+label.opt:has(input:checked){border-color:var(--rouge)}
+label.opt input{width:22px;height:22px;accent-color:var(--rouge);flex:none}
 label.opt .n{flex:1}
-label.opt .p{font-weight:600;white-space:nowrap}
-.total{background:#D7362C;color:#fff;border-radius:16px;padding:16px;margin-top:14px;display:flex;justify-content:space-between;align-items:center}
-.total .t{font-family:Unbounded,system-ui,sans-serif;font-weight:900;font-size:18px}
-.total .v{font-family:Unbounded,system-ui,sans-serif;font-weight:900;font-size:22px}
-.btn{display:block;width:100%;margin-top:14px;background:#1d1d1d;color:#fff;border:0;border-radius:14px;padding:14px;font:600 16px Outfit,sans-serif;cursor:pointer}
-.small{font-size:12px;color:#555;margin-top:12px}
-</style></head><body>
-<div class="wrap">
-  <h1>Votre site, à votre prix</h1>
-  <p class="sub">Cochez les options utiles. Le total se met à jour tout de suite.</p>
+label.opt .p{font-weight:700;white-space:nowrap}
+.total{background:var(--nuit);color:var(--papier);border-radius:18px;padding:18px 20px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.total .t{font-weight:700;font-size:18px}
+.total .v{font-weight:900;font-size:clamp(24px,6vw,30px);color:var(--soleil)}
+#mois{font-size:15px;margin:8px 4px 0;min-height:1em}
+.btn{display:block;text-align:center;margin-top:16px;background:var(--rouge);color:#fff;text-decoration:none;border-radius:16px;padding:16px;font-weight:800;font-size:18px}
+.note{font-size:14px;color:#555;margin-top:16px}
+.retour{display:inline-block;margin-top:24px;color:var(--nuit);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">FALALA</a>
+  <a href="index.html">Retour au site</a>
+</header>
+<main>
+  <h1>Composez votre site, voyez le prix</h1>
+  <p class="sub">Cochez les options dont vous avez besoin. Le total se met à jour tout de suite.</p>
+
   <div class="base">Base : site one page, à partir de 990 € (hors nom de domaine et hébergement)</div>
 
   <label class="opt"><input type="checkbox" data-p="90"><span class="n">Galerie photos</span><span class="p">90 €</span></label>
@@ -36,23 +53,31 @@ label.opt .p{font-weight:600;white-space:nowrap}
   <label class="opt"><input type="checkbox" data-m="29"><span class="n">Mise à jour par vous-même</span><span class="p">29 € / mois</span></label>
 
   <div class="total"><span class="t">Total</span><span class="v" id="tot">990 €</span></div>
-  <div id="mois" class="small"></div>
-  <button class="btn" type="button">Demander mon devis</button>
-  <p class="small">Prix indicatifs. Le devis final est confirmé avec vous avant tout paiement.</p>
-</div>
+  <div id="mois"></div>
+  <a class="btn" id="devis" href="mailto:contact@falala.fr?subject=Demande%20de%20devis%20site%20one%20page">Demander mon devis</a>
+  <p class="note">Prix indicatifs. Le devis final est confirmé avec vous avant tout paiement.</p>
+  <a class="retour" href="index.html">← Retour aux offres</a>
+</main>
 <script>
 const base = 990;
+const devis = document.getElementById('devis');
+const lien = devis.getAttribute('href');
 function maj(){
-  let once = base, mois = 0;
+  let once = base, mois = 0, choix = [];
   document.querySelectorAll('input[type=checkbox]').forEach(c=>{
     if(!c.checked) return;
+    const nom = c.closest('label').querySelector('.n').textContent;
+    choix.push(nom);
     if(c.dataset.p) once += +c.dataset.p;
     if(c.dataset.m) mois += +c.dataset.m;
   });
   document.getElementById('tot').textContent = once.toLocaleString('fr-FR') + ' €';
   document.getElementById('mois').textContent = mois ? '+ ' + mois + ' € par mois (mise à jour)' : '';
+  const detail = choix.length ? '%0D%0AOptions : ' + encodeURIComponent(choix.join(', ')) + '%0D%0ATotal indicatif : ' + once + ' €' : '';
+  devis.setAttribute('href', lien + detail);
 }
 document.querySelectorAll('input[type=checkbox]').forEach(c=>c.addEventListener('change',maj));
 maj();
 </script>
-</body></html>
+</body>
+</html>
