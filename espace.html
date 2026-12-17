@@ -513,7 +513,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
   // ---------- Validation d'un post par le client ----------
   // Le relais de validation n'est PAS encore branché : HOOK_VALIDER reste vide tant que Fanny n'a pas dit oui.
   // Tant que Make ne renvoie pas le champ « valider », la section reste cachée.
-  var HOOK_VALIDER = '';
+  var HOOK_VALIDER = 'https://hook.eu1.make.com/3nixeycjh5upxfanp4aqlcql8arjgrm8';
   var valEnvoye = false;
   function valMontre(k){ $('valider-boutons').hidden = (k !== 'boutons'); $('valider-champ').hidden = (k !== 'retouche'); $('valider-fait').hidden = (k !== 'fait'); }
   function rendValider(r){
