@@ -415,7 +415,8 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
 
     // Ses infos reçues
     var dl = $('infos'), n = 0; dl.textContent = '';
-    [['Commerce', com], ['Ville', dec(r.ville)], ['Email', dec(r.email)], ['Téléphone', dec(r.telephone)]].forEach(function(x){
+    // Données de contact (ville, email, téléphone) non affichées : seules les infos non sensibles restent à l'écran.
+    [].forEach(function(x){
       if (!x[1]) return; var d = el('div'); d.appendChild(el('dt', '', x[0])); d.appendChild(el('dd', '', x[1])); dl.appendChild(d); n++; });
     dl.hidden = n === 0;
 
