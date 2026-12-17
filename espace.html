@@ -130,6 +130,17 @@ legend.champ{margin:0 0 8px}
 .coches label{min-height:48px;padding:8px 16px 8px 12px;border-radius:999px;font-weight:600}
 .photo .erreur{margin-top:14px}
 .photo .btns{margin-top:6px;align-items:center}
+/* validation d'un post par le client */
+.valider{background:var(--citron)}
+.valider-img{display:block;max-width:100%;height:auto;border:2px solid var(--encre);border-radius:14px;margin:0 0 14px}
+.valider-txt{white-space:pre-line;background:var(--blanc);border:2px solid var(--encre);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.valider textarea{width:100%;font:400 17px/1.4 var(--f);padding:12px 14px;min-height:84px;border:2px solid var(--encre);border-radius:14px;background:var(--blanc);color:var(--encre);margin-bottom:12px}
+.valider .btns{margin-top:6px;align-items:center}
+.valider .btn[disabled]{opacity:.6;cursor:wait}
+/* jauge des posts du jour inclus cette semaine */
+.urgent{background:var(--soleil)}
+.jauge-u{height:14px;border:2px solid var(--encre);border-radius:999px;background:var(--blanc);overflow:hidden;margin:10px 0 14px}
+.jauge-u i{display:block;height:100%;width:0;background:var(--rouge);transition:width .6s}
 .lien{background:none;border:0;font:600 16px var(--f);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:12px;color:var(--encre);min-height:48px}
 .btn[disabled]{opacity:.6;cursor:wait}
 @media (min-width:520px){.deuxchoix{grid-template-columns:1fr 1fr}}
@@ -240,6 +251,31 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
     <h2><span class="pastille">✍️</span>À vous de jouer</h2>
     <p>Il me manque vos infos pour démarrer : votre logo, vos photos, vos horaires… Comptez 10 minutes, tout ce que je sais déjà est pré-rempli.</p>
     <a class="btn clair" id="vers-form" href="/demarrage">Je remplis mon formulaire</a>
+  </section>
+
+  <section class="carte valider plein" id="valider" hidden aria-labelledby="t-valider">
+    <h2 id="t-valider"><span class="pastille">✅</span>Votre post, à valider</h2>
+    <p>Voici le texte prêt à publier. Vous le validez, ou vous demandez une retouche.</p>
+    <img id="valider-img" class="valider-img" alt="" hidden>
+    <p class="valider-txt" id="valider-txt"></p>
+    <div class="btns" id="valider-boutons">
+      <button type="button" class="btn" id="valider-ok">✅ Je valide</button>
+      <button type="button" class="btn clair" id="valider-retouche-btn">✏️ Je demande une retouche</button>
+    </div>
+    <div id="valider-champ" hidden>
+      <label class="champ" for="valider-commentaire">Qu'est-ce qu'on change ?</label>
+      <textarea id="valider-commentaire" maxlength="500"></textarea>
+      <div class="btns"><button type="button" class="btn" id="valider-envoi-retouche">J'envoie ma demande</button><button type="button" class="lien" id="valider-annule">Annuler</button></div>
+    </div>
+    <p class="recu" id="valider-fait" hidden>Merci, bien reçu. Fanny s'en occupe.</p>
+    <p class="erreur" id="valider-err"></p>
+  </section>
+
+  <section class="carte urgent plein" id="urgent" hidden aria-labelledby="t-urgent">
+    <h2 id="t-urgent"><span class="pastille">⚡</span>Vos posts du jour</h2>
+    <p id="urgent-txt"></p>
+    <div class="jauge-u" aria-hidden="true"><i id="urgent-barre"></i></div>
+    <p class="petit">Un arrivage, un plat du jour ? Envoyez la photo dans la carte « Une photo à publier ? » ci-dessous.</p>
   </section>
 
   <div class="col">
@@ -365,7 +401,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
     if (c === 'DEJA2026') return {ok:true, deja:'1', nom:'Camille', commerce:e('Le Primeur du Port'), email:e('camille@exemple.fr'), telephone:e('06 00 00 00 00'), ville:'Arzon',
       forfait:e('⚡ PACK GOOGLE EXPRESS'), mot:e("Merci pour votre formulaire, j'ai tout ce qu'il me faut ! Je m'occupe de votre fiche Google cette semaine."),
       etapes:e('Recevoir vos accès Google et vos photos|✅ Livré|14/12~Nettoyer votre fiche Google|🟡 En cours|15/12~Ajouter 10 belles photos|🔴 À faire|16/12~Vous livrer l\'avant/après|🔴 À faire|16/12'),
-      rdv:e('le 17/12 à 10h30'), posts:e('Nos horaires des fêtes|Programmé|18/12|Google, Instagram~Les clémentines sont arrivées|Posté|13/12|Instagram, Facebook'),
+      rdv:e('le 17/12 à 10h30'), valider:e("Arrivage de mandarines ce matin, sur le comptoir dès 9 h. Venez les goûter !"), urgents:e('0/1'), posts:e('Nos horaires des fêtes|Programmé|18/12|Google, Instagram~Les clémentines sont arrivées|Posté|13/12|Instagram, Facebook'),
       google:e('https://maps.app.goo.gl/exemple'), instagram:e('https://instagram.com/primeurduport'), facebook:e('https://facebook.com/primeurduport'), site:''};
     if (c === 'ESSAI2026') return {ok:true, deja:'0', nom:'Camille', commerce:e('Le Primeur du Port'), ville:'Arzon', forfait:e('La Saison FAbuleuse')};
     return {ok:false};
@@ -468,8 +504,55 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
     [['google','Ma fiche Google'],['instagram','Instagram'],['facebook','Facebook'],['site','Mon site']].forEach(function(x){ var u = dec(r[x[0]]);
       if (/^https:\/\/[^\s]+$/i.test(u)) { var a = el('a', '', x[1] + ' ↗'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; box.appendChild(a); np++; } });
     $('pages-bloc').hidden = np === 0;
+
+    rendValider(r);
+    rendUrgent(r);
   }
 
+
+  // ---------- Validation d'un post par le client ----------
+  // Le relais de validation n'est PAS encore branché : HOOK_VALIDER reste vide tant que Fanny n'a pas dit oui.
+  // Tant que Make ne renvoie pas le champ « valider », la section reste cachée.
+  var HOOK_VALIDER = 'https://hook.eu1.make.com/3nixeycjh5upxfanp4aqlcql8arjgrm8';
+  var valEnvoye = false;
+  function valMontre(k){ $('valider-boutons').hidden = (k !== 'boutons'); $('valider-champ').hidden = (k !== 'retouche'); $('valider-fait').hidden = (k !== 'fait'); }
+  function rendValider(r){
+    var txt = dec(r.valider), sec = $('valider');
+    sec.hidden = !txt; if (!txt) return;
+    $('valider-txt').textContent = txt;
+    var v = dec(r.visuel), img = $('valider-img');
+    if (/^https:\/\/[^\s]+$/i.test(v)) { img.src = v; img.hidden = false; } else { img.removeAttribute('src'); img.hidden = true; }
+    valEnvoye = false; $('valider-err').textContent = ''; $('valider-commentaire').value = '';
+    valMontre('boutons');
+  }
+  function envoiValidation(action, commentaire, bouton){
+    if (valEnvoye) return; valEnvoye = true; bouton.disabled = true; $('valider-err').textContent = '';
+    var corps = 'action=' + action + '&code=' + encodeURIComponent(codeOuvert) + (commentaire ? '&commentaire=' + encodeURIComponent(commentaire) : '');
+    var go = !EN_LIGNE ? new Promise(function(ok){ setTimeout(function(){ ok({ok:true}); }, 350); })
+      : !HOOK_VALIDER ? Promise.resolve({ok:false})
+      : fetch(HOOK_VALIDER, {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:corps}).then(function(r){ return r.ok ? r.json() : {ok:false}; }).catch(function(){ return {ok:false}; });
+    go.then(function(r){ bouton.disabled = false;
+      if (r && r.ok) { valMontre('fait'); }
+      else { valEnvoye = false; $('valider-err').textContent = "Je n'ai pas bien reçu votre réponse. Réessayez dans un instant, ou écrivez à contact@falala.fr."; }
+    });
+  }
+  $('valider-ok').addEventListener('click', function(){ envoiValidation('valider', '', this); });
+  $('valider-retouche-btn').addEventListener('click', function(){ valMontre('retouche'); $('valider-commentaire').focus(); });
+  $('valider-annule').addEventListener('click', function(){ valMontre('boutons'); });
+  $('valider-envoi-retouche').addEventListener('click', function(){
+    var t = $('valider-commentaire').value.trim();
+    if (!t) { $('valider-err').textContent = "Dites-moi ce qu'on change, en quelques mots."; $('valider-commentaire').focus(); return; }
+    envoiValidation('retouche', t, this);
+  });
+
+  // Jauge des posts du jour : le relais envoie « utilisés/inclus » (ex. « 0/1 »). Vide = pas de quota pour ce forfait.
+  function rendUrgent(r){
+    var m = /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(dec(r.urgents)), c = $('urgent');
+    c.hidden = !m; if (!m) return;
+    var u = +m[1], q = +m[2];
+    $('urgent-txt').textContent = 'Cette semaine : ' + u + ' utilisé' + (u > 1 ? 's' : '') + ' sur ' + q + ' inclus.';
+    $('urgent-barre').style.width = (q ? Math.min(100, Math.round(u / q * 100)) : 0) + '%';
+  }
 
   // ---------- Formulaire photo ----------
   var HOOK_PHOTO = 'https://hook.eu1.make.com/utd7habfi6mowooy6pvc5iilg2sk32zy';
