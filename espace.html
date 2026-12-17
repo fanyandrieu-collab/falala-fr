@@ -137,6 +137,10 @@ legend.champ{margin:0 0 8px}
 .valider textarea{width:100%;font:400 17px/1.4 var(--f);padding:12px 14px;min-height:84px;border:2px solid var(--encre);border-radius:14px;background:var(--blanc);color:var(--encre);margin-bottom:12px}
 .valider .btns{margin-top:6px;align-items:center}
 .valider .btn[disabled]{opacity:.6;cursor:wait}
+/* jauge des posts du jour inclus cette semaine */
+.urgent{background:var(--soleil)}
+.jauge-u{height:14px;border:2px solid var(--encre);border-radius:999px;background:var(--blanc);overflow:hidden;margin:10px 0 14px}
+.jauge-u i{display:block;height:100%;width:0;background:var(--rouge);transition:width .6s}
 .lien{background:none;border:0;font:600 16px var(--f);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:12px;color:var(--encre);min-height:48px}
 .btn[disabled]{opacity:.6;cursor:wait}
 @media (min-width:520px){.deuxchoix{grid-template-columns:1fr 1fr}}
@@ -267,6 +271,13 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
     <p class="erreur" id="valider-err"></p>
   </section>
 
+  <section class="carte urgent plein" id="urgent" hidden aria-labelledby="t-urgent">
+    <h2 id="t-urgent"><span class="pastille">⚡</span>Vos posts du jour</h2>
+    <p id="urgent-txt"></p>
+    <div class="jauge-u" aria-hidden="true"><i id="urgent-barre"></i></div>
+    <p class="petit">Un arrivage, un plat du jour ? Envoyez la photo dans la carte « Une photo à publier ? » ci-dessous.</p>
+  </section>
+
   <div class="col">
     <section class="carte o1" aria-labelledby="t-etapes">
       <h2 id="t-etapes"><span class="pastille">🪜</span>Où on en est</h2>
@@ -390,7 +401,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
     if (c === 'DEJA2026') return {ok:true, deja:'1', nom:'Camille', commerce:e('Le Primeur du Port'), email:e('camille@exemple.fr'), telephone:e('06 00 00 00 00'), ville:'Arzon',
       forfait:e('⚡ PACK GOOGLE EXPRESS'), mot:e("Merci pour votre formulaire, j'ai tout ce qu'il me faut ! Je m'occupe de votre fiche Google cette semaine."),
       etapes:e('Recevoir vos accès Google et vos photos|✅ Livré|14/12~Nettoyer votre fiche Google|🟡 En cours|15/12~Ajouter 10 belles photos|🔴 À faire|16/12~Vous livrer l\'avant/après|🔴 À faire|16/12'),
-      rdv:e('le 17/12 à 10h30'), valider:e("Arrivage de mandarines ce matin, sur le comptoir dès 9 h. Venez les goûter !"),posts:e('Nos horaires des fêtes|Programmé|18/12|Google, Instagram~Les clémentines sont arrivées|Posté|13/12|Instagram, Facebook'),
+      rdv:e('le 17/12 à 10h30'), valider:e("Arrivage de mandarines ce matin, sur le comptoir dès 9 h. Venez les goûter !"), urgents:e('0/1'), posts:e('Nos horaires des fêtes|Programmé|18/12|Google, Instagram~Les clémentines sont arrivées|Posté|13/12|Instagram, Facebook'),
       google:e('https://maps.app.goo.gl/exemple'), instagram:e('https://instagram.com/primeurduport'), facebook:e('https://facebook.com/primeurduport'), site:''};
     if (c === 'ESSAI2026') return {ok:true, deja:'0', nom:'Camille', commerce:e('Le Primeur du Port'), ville:'Arzon', forfait:e('La Saison FAbuleuse')};
     return {ok:false};
@@ -495,6 +506,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
     $('pages-bloc').hidden = np === 0;
 
     rendValider(r);
+    rendUrgent(r);
   }
 
 
@@ -532,6 +544,15 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
     if (!t) { $('valider-err').textContent = "Dites-moi ce qu'on change, en quelques mots."; $('valider-commentaire').focus(); return; }
     envoiValidation('retouche', t, this);
   });
+
+  // Jauge des posts du jour : le relais envoie « utilisés/inclus » (ex. « 0/1 »). Vide = pas de quota pour ce forfait.
+  function rendUrgent(r){
+    var m = /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(dec(r.urgents)), c = $('urgent');
+    c.hidden = !m; if (!m) return;
+    var u = +m[1], q = +m[2];
+    $('urgent-txt').textContent = 'Cette semaine : ' + u + ' utilisé' + (u > 1 ? 's' : '') + ' sur ' + q + ' inclus.';
+    $('urgent-barre').style.width = (q ? Math.min(100, Math.round(u / q * 100)) : 0) + '%';
+  }
 
   // ---------- Formulaire photo ----------
   var HOOK_PHOTO = 'https://hook.eu1.make.com/utd7habfi6mowooy6pvc5iilg2sk32zy';
