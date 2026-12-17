@@ -56,18 +56,37 @@ h2{font-family:var(--f-display);font-weight:900;font-size:clamp(22px,5vw,28px);l
 .note{font-size:14px;margin:14px 0 0;opacity:.8}
 footer{max-width:720px;margin:0 auto;padding:0 20px 40px;font-size:14px}
 footer a{font-weight:700}
+
+/* charte FALALA : grain papier, formes, accents d'affiche */
+body{position:relative;background:var(--papier)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.09;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+main,header,footer{position:relative;z-index:1}
+.forme{position:absolute;width:86px;height:86px;color:var(--soleil);pointer-events:none;z-index:0}
+.forme.haut{top:-8px;right:4px;transform:rotate(12deg)}
+.forme.bas{bottom:24px;left:-10px;color:var(--lilas);width:64px;height:64px}
+section{position:relative}
+.kicker{background:var(--soleil);color:var(--encre)}
+.indispensable{background:var(--soleil)}
+.besoin:nth-child(3n+1){background:#fff}
+.besoin:nth-child(3n+2){background:var(--papier)}
+.besoin:nth-child(3n){background:#fff}
+.besoin:has(input:checked){background:var(--lilas)!important}
+h1,h2{text-transform:none}
+.btn{box-shadow:4px 4px 0 var(--rouge)}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="index.html" aria-label="FALALA, accueil"><span class="fa">FA</span>LALA<span class="star" aria-hidden="true">★</span></a>
+  <a class="logo" href="index.html" aria-label="FALALA, accueil"><span class="fa">FA</span>LALA<svg class="star" viewBox="0 0 100 100" aria-hidden="true" style="width:16px;height:16px;margin-left:6px"><polygon fill="#FFC21A" points="50,2 61,36 97,36 68,57 79,92 50,70 21,92 32,57 3,36 39,36"/></svg></a>
   <a class="retour" href="index.html">← Retour au site</a>
 </div></header>
 
 <main>
+  <svg class="forme haut" viewBox="0 0 100 100" aria-hidden="true"><polygon fill="currentColor" points="50,2 61,36 97,36 68,57 79,92 50,70 21,92 32,57 3,36 39,36"/></svg>
+  <svg class="forme bas" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="currentColor"/></svg>
   <section>
     <span class="kicker">Votre site</span>
-    <h1>Un client qui vous cherche <span>ne vous trouve pas</span> ?</h1>
+    <h1>Un client qui vous cherche <span>ne vous trouve pas</span>&nbsp;?</h1>
     <div class="manque">
       <p>Sans site clair, on passe à côté de vous. Vos horaires, vos photos, vos avis : tout est éparpillé.</p>
       <p>Un client qui ne vous trouve pas en 10 secondes va chez le concurrent.</p>
