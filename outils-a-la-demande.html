@@ -2,62 +2,87 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Outils à la demande · FALALA</title>
-<meta name="description" content="Outils à la demande : ajoutez des options à votre site one page (base à partir de 990 €) et voyez le total tout de suite.">
-<link rel="icon" href="favicon.svg">
+<meta name="description" content="Des outils à ajouter à votre site, quand vous en avez besoin. Cochez, le total se calcule tout de suite.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@700;900&display=swap">
 <style>
+:root{--nuit:#12201A;--papier:#EEE8E2;--encre:#101010;--blanc:#FFFFFF;--rouge:#D7362C;--lilas:#C6A4F4;--soleil:#FFC21A;--f-display:'Unbounded','Arial Black',system-ui,sans-serif;--f-body:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}
-:root{--nuit:#12201A;--papier:#EEE8E2;--rouge:#D7362C;--soleil:#FFC21A;--ink:#1d1d1d}
-body{margin:0;background:var(--papier);color:var(--ink);font:500 17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{background:var(--nuit);color:var(--papier);padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
-header a{color:var(--papier);text-decoration:none;font-weight:700}
-header .logo{font-size:20px;letter-spacing:.02em}
-main{max-width:600px;margin:0 auto;padding:28px 18px 60px}
-h1{font-size:clamp(26px,6vw,36px);line-height:1.15;margin:4px 0 8px;color:var(--rouge);font-weight:900}
-.sub{margin:0 0 22px}
-.base{background:var(--soleil);border-radius:18px;padding:16px 18px;font-weight:700;margin-bottom:14px}
-label.opt{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:9px;cursor:pointer;border:2px solid transparent}
-label.opt:has(input:checked){border-color:var(--rouge)}
-label.opt input{width:22px;height:22px;accent-color:var(--rouge);flex:none}
-label.opt .n{flex:1}
-label.opt .p{font-weight:700;white-space:nowrap}
-.total{background:var(--nuit);color:var(--papier);border-radius:18px;padding:18px 20px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.total .t{font-weight:700;font-size:18px}
-.total .v{font-weight:900;font-size:clamp(24px,6vw,30px);color:var(--soleil)}
+body{margin:0;background:var(--papier);color:var(--encre);font:400 17px/1.5 var(--f-body)}
+a{color:inherit}
+.top{background:var(--nuit);color:var(--papier);padding:14px 20px}
+.top .wrap{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-family:var(--f-display);font-weight:900;font-size:22px;text-decoration:none;color:var(--papier);display:flex;align-items:center;gap:2px}
+.logo .fa{background:var(--rouge);color:#fff;padding:2px 8px 3px;border-radius:8px;transform:rotate(-4deg);display:inline-block}
+.logo .star{color:var(--soleil);font-size:14px;margin-left:4px}
+.top a.retour{font-weight:700;text-decoration:none;font-size:15px;border:2px solid var(--papier);border-radius:999px;padding:6px 14px}
+main{max-width:720px;margin:0 auto;padding:34px 20px 70px}
+.kicker{display:inline-block;background:var(--soleil);font-family:var(--f-display);font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;transform:rotate(-2deg)}
+h1{font-family:var(--f-display);font-weight:900;font-size:clamp(30px,7vw,46px);line-height:1.08;margin:14px 0 12px;letter-spacing:-.01em}
+h1 span{color:var(--rouge)}
+.lead{font-size:18px;margin:0 0 26px;max-width:560px}
+.base{background:var(--nuit);color:var(--papier);border-radius:22px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.base b{font-family:var(--f-display);font-weight:900;font-size:17px}
+.base span{font-size:14px;opacity:.85;display:block}
+.base .prix{font-family:var(--f-display);font-weight:900;font-size:22px;color:var(--soleil);white-space:nowrap}
+.grille{display:grid;gap:10px}
+label.opt{display:flex;gap:14px;align-items:center;background:var(--blanc);border:2px solid var(--encre);border-radius:18px;padding:14px 18px;cursor:pointer;box-shadow:4px 4px 0 var(--encre);transition:transform .1s}
+label.opt:hover{transform:translate(-1px,-1px)}
+label.opt:has(input:checked){background:var(--lilas)}
+label.opt input{appearance:none;width:24px;height:24px;border:2px solid var(--encre);border-radius:7px;background:var(--blanc);flex:none;display:grid;place-items:center;margin:0}
+label.opt input:checked{background:var(--rouge)}
+label.opt input:checked::after{content:"✓";color:#fff;font-weight:900;font-size:16px}
+label.opt .n{flex:1;font-weight:700;font-size:17px}
+label.opt .n small{display:block;font-weight:400;font-size:14px;opacity:.8}
+label.opt .p{font-family:var(--f-display);font-weight:900;font-size:15px;white-space:nowrap}
+.total{background:var(--rouge);color:#fff;border-radius:22px;padding:20px 22px;margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:4px 4px 0 var(--encre)}
+.total .t{font-family:var(--f-display);font-weight:900;font-size:18px}
+.total .v{font-family:var(--f-display);font-weight:900;font-size:clamp(26px,6vw,34px)}
 #mois{font-size:15px;margin:8px 4px 0;min-height:1em}
-.btn{display:block;text-align:center;margin-top:16px;background:var(--rouge);color:#fff;text-decoration:none;border-radius:16px;padding:16px;font-weight:800;font-size:18px}
-.note{font-size:14px;color:#555;margin-top:16px}
-.retour{display:inline-block;margin-top:24px;color:var(--nuit);font-weight:700}
+.btn{display:block;text-align:center;margin-top:18px;background:var(--encre);color:var(--papier);text-decoration:none;border-radius:18px;padding:18px;font-family:var(--f-display);font-weight:900;font-size:17px}
+.btn:hover{background:var(--rouge)}
+.note{font-size:14px;margin:16px 0 0;opacity:.8}
+footer{max-width:720px;margin:0 auto;padding:0 20px 40px;font-size:14px}
+footer a{font-weight:700}
 </style>
 </head>
 <body>
-<header>
-  <a class="logo" href="index.html">FALALA</a>
-  <a href="index.html">Retour au site</a>
-</header>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="FALALA, accueil"><span class="fa">FA</span>LALA<span class="star" aria-hidden="true">★</span></a>
+  <a class="retour" href="index.html">← Retour au site</a>
+</div></header>
+
 <main>
-  <h1>Outils à la demande</h1>
-  <p class="sub">Vous ajoutez à votre site seulement ce dont vous avez besoin. Cochez, le total se calcule tout de suite.</p>
+  <span class="kicker">Outils à la demande</span>
+  <h1>Ajoutez <span>ce qu'il vous faut</span>, quand il vous faut</h1>
+  <p class="lead">Votre site one page est la base. Ensuite, vous ajoutez les petits outils qui vous rendent service. Cochez, le total se calcule tout de suite.</p>
 
-  <div class="base">Base : site one page, à partir de 990 € (hors nom de domaine et hébergement)</div>
+  <div class="base"><div><b>La base : votre site one page</b><span>Présentation, contact, adapté au téléphone</span></div><div class="prix">990 €</div></div>
 
-  <label class="opt"><input type="checkbox" data-p="90"><span class="n">Galerie photos</span><span class="p">90 €</span></label>
-  <label class="opt"><input type="checkbox" data-p="120"><span class="n">Prise de rendez-vous</span><span class="p">120 €</span></label>
-  <label class="opt"><input type="checkbox" data-p="150"><span class="n">Carte ou menu</span><span class="p">150 €</span></label>
-  <label class="opt"><input type="checkbox" data-p="60"><span class="n">Avis Google affichés</span><span class="p">60 €</span></label>
-  <label class="opt"><input type="checkbox" data-p="60"><span class="n">Formulaire de contact avancé</span><span class="p">60 €</span></label>
-  <label class="opt"><input type="checkbox" data-p="180"><span class="n">Page actu ou blog</span><span class="p">180 €</span></label>
-  <label class="opt"><input type="checkbox" data-p="150"><span class="n">Deuxième langue</span><span class="p">150 €</span></label>
-  <label class="opt"><input type="checkbox" data-p="490"><span class="n">Petite boutique (10 produits)</span><span class="p">490 €</span></label>
-  <label class="opt"><input type="checkbox" data-m="29"><span class="n">Mise à jour par vous-même</span><span class="p">29 € / mois</span></label>
+  <div class="grille">
+    <label class="opt"><input type="checkbox" data-p="90"><span class="n">Galerie photos<small>Vos réalisations, en grand</small></span><span class="p">90 €</span></label>
+    <label class="opt"><input type="checkbox" data-p="120"><span class="n">Prise de rendez-vous<small>Vos clients réservent en ligne</small></span><span class="p">120 €</span></label>
+    <label class="opt"><input type="checkbox" data-p="150"><span class="n">Carte ou menu<small>Pour restaurant ou bar</small></span><span class="p">150 €</span></label>
+    <label class="opt"><input type="checkbox" data-p="60"><span class="n">Avis Google affichés<small>Vos meilleurs avis, sur votre site</small></span><span class="p">60 €</span></label>
+    <label class="opt"><input type="checkbox" data-p="60"><span class="n">Formulaire de contact avancé<small>Demande de devis, questions</small></span><span class="p">60 €</span></label>
+    <label class="opt"><input type="checkbox" data-p="180"><span class="n">Page actu ou blog<small>Vos nouvelles, vos conseils</small></span><span class="p">180 €</span></label>
+    <label class="opt"><input type="checkbox" data-p="150"><span class="n">Deuxième langue<small>Pour vos clients de passage</small></span><span class="p">150 €</span></label>
+    <label class="opt"><input type="checkbox" data-p="490"><span class="n">Petite boutique<small>Jusqu'à 10 produits</small></span><span class="p">490 €</span></label>
+    <label class="opt"><input type="checkbox" data-m="29"><span class="n">Mise à jour par vous-même<small>Vous changez vos textes et photos</small></span><span class="p">29 € / mois</span></label>
+  </div>
 
   <div class="total"><span class="t">Total</span><span class="v" id="tot">990 €</span></div>
   <div id="mois"></div>
-  <a class="btn" id="devis" href="mailto:contact@falala.fr?subject=Demande%20de%20devis%20site%20one%20page">Demander mon devis</a>
-  <p class="note">Prix indicatifs. Le devis final est confirmé avec vous avant tout paiement.</p>
-  <a class="retour" href="index.html">← Retour aux offres</a>
+  <a class="btn" id="devis" href="mailto:contact@falala.fr?subject=Demande%20de%20devis%20outils%20%C3%A0%20la%20demande">Demander mon devis</a>
+  <p class="note">Prix indicatifs, hors nom de domaine et hébergement. Le devis final est confirmé avec vous avant tout paiement.</p>
 </main>
+
+<footer><div>FALALA · <a href="index.html">Accueil</a> · <a href="cgv.html">Conditions générales de vente</a> · <a href="mailto:contact@falala.fr">contact@falala.fr</a></div></footer>
+
 <script>
 const base = 990;
 const devis = document.getElementById('devis');
@@ -66,14 +91,13 @@ function maj(){
   let once = base, mois = 0, choix = [];
   document.querySelectorAll('input[type=checkbox]').forEach(c=>{
     if(!c.checked) return;
-    const nom = c.closest('label').querySelector('.n').textContent;
-    choix.push(nom);
+    choix.push(c.closest('label').querySelector('.n').firstChild.textContent.trim());
     if(c.dataset.p) once += +c.dataset.p;
     if(c.dataset.m) mois += +c.dataset.m;
   });
   document.getElementById('tot').textContent = once.toLocaleString('fr-FR') + ' €';
   document.getElementById('mois').textContent = mois ? '+ ' + mois + ' € par mois (mise à jour)' : '';
-  const detail = choix.length ? '%0D%0AOptions : ' + encodeURIComponent(choix.join(', ')) + '%0D%0ATotal indicatif : ' + once + ' €' : '';
+  const detail = choix.length ? '%0D%0AOutils : ' + encodeURIComponent(choix.join(', ')) + '%0D%0ATotal indicatif : ' + once + ' €' : '';
   devis.setAttribute('href', lien + detail);
 }
 document.querySelectorAll('input[type=checkbox]').forEach(c=>c.addEventListener('change',maj));
