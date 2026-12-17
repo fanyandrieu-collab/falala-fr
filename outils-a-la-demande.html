@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Outils à la demande · FALALA</title>
-<meta name="description" content="Des outils à ajouter à votre site, quand vous en avez besoin. Cochez, le total se calcule tout de suite.">
+<title>Votre site, prêt à vous ramener des clients · FALALA</title>
+<meta name="description" content="Un site qui montre qui vous êtes, puis les outils qui répondent à vos besoins. Le total se calcule tout de suite.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,31 +21,39 @@ a{color:inherit}
 .logo .star{color:var(--soleil);font-size:14px;margin-left:4px}
 .top a.retour{font-weight:700;text-decoration:none;font-size:15px;border:2px solid var(--papier);border-radius:999px;padding:6px 14px}
 main{max-width:720px;margin:0 auto;padding:34px 20px 70px}
+section{margin-bottom:44px}
 .kicker{display:inline-block;background:var(--soleil);font-family:var(--f-display);font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;transform:rotate(-2deg)}
-h1{font-family:var(--f-display);font-weight:900;font-size:clamp(30px,7vw,46px);line-height:1.08;margin:14px 0 12px;letter-spacing:-.01em}
+h1{font-family:var(--f-display);font-weight:900;font-size:clamp(30px,7vw,46px);line-height:1.08;margin:14px 0 14px;letter-spacing:-.01em}
 h1 span{color:var(--rouge)}
-.lead{font-size:18px;margin:0 0 26px;max-width:560px}
-.base{background:var(--nuit);color:var(--papier);border-radius:22px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
-.base b{font-family:var(--f-display);font-weight:900;font-size:17px}
-.base span{font-size:14px;opacity:.85;display:block}
-.base .prix{font-family:var(--f-display);font-weight:900;font-size:22px;color:var(--soleil);white-space:nowrap}
-.grille{display:grid;gap:10px}
-label.opt{display:flex;gap:14px;align-items:center;background:var(--blanc);border:2px solid var(--encre);border-radius:18px;padding:14px 18px;cursor:pointer;box-shadow:4px 4px 0 var(--encre);transition:transform .1s}
-label.opt:hover{transform:translate(-1px,-1px)}
-label.opt:has(input:checked){background:var(--lilas)}
-label.opt input{appearance:none;width:24px;height:24px;border:2px solid var(--encre);border-radius:7px;background:var(--blanc);flex:none;display:grid;place-items:center;margin:0}
-label.opt input:checked{background:var(--rouge)}
-label.opt input:checked::after{content:"✓";color:#fff;font-weight:900;font-size:16px}
-label.opt .n{flex:1;font-weight:700;font-size:17px}
-label.opt .n small{display:block;font-weight:400;font-size:14px;opacity:.8}
-label.opt .p{font-family:var(--f-display);font-weight:900;font-size:15px;white-space:nowrap}
-.total{background:var(--rouge);color:#fff;border-radius:22px;padding:20px 22px;margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:4px 4px 0 var(--encre)}
+h2{font-family:var(--f-display);font-weight:900;font-size:clamp(22px,5vw,28px);line-height:1.15;margin:0 0 14px}
+.lead{font-size:18px;margin:0 0 18px}
+.manque{background:var(--encre);color:var(--papier);border-radius:22px;padding:20px 22px;box-shadow:5px 5px 0 var(--rouge)}
+.manque p{margin:0 0 8px}
+.manque p:last-child{margin:0}
+.manque b{color:var(--soleil)}
+.indispensable{background:var(--soleil);border:2px solid var(--encre);border-radius:22px;padding:22px;box-shadow:5px 5px 0 var(--encre)}
+.indispensable ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.indispensable li::before{content:"✓ ";font-weight:900}
+.prix{font-family:var(--f-display);font-weight:900;font-size:26px;margin-top:16px}
+.prix small{font-family:var(--f-body);font-weight:500;font-size:14px;display:block}
+.besoins{display:grid;gap:12px}
+.besoin{background:var(--blanc);border:2px solid var(--encre);border-radius:18px;padding:16px 18px;box-shadow:4px 4px 0 var(--encre)}
+.besoin:has(input:checked){background:var(--lilas)}
+.besoin label{display:flex;gap:14px;align-items:flex-start;cursor:pointer}
+.besoin input{appearance:none;width:24px;height:24px;border:2px solid var(--encre);border-radius:7px;background:var(--blanc);flex:none;display:grid;place-items:center;margin:2px 0 0}
+.besoin input:checked{background:var(--rouge)}
+.besoin input:checked::after{content:"✓";color:#fff;font-weight:900;font-size:16px}
+.besoin .q{font-family:var(--f-display);font-weight:900;font-size:16px;display:block;margin-bottom:4px}
+.besoin .txt{display:block;font-size:15px}
+.besoin .p{font-family:var(--f-display);font-weight:900;font-size:15px;white-space:nowrap;margin-left:auto;padding-left:10px}
+.besoin .ligne{display:flex;justify-content:space-between;gap:10px;flex:1;align-items:flex-start}
+.total{background:var(--rouge);color:#fff;border-radius:22px;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:5px 5px 0 var(--encre)}
 .total .t{font-family:var(--f-display);font-weight:900;font-size:18px}
 .total .v{font-family:var(--f-display);font-weight:900;font-size:clamp(26px,6vw,34px)}
 #mois{font-size:15px;margin:8px 4px 0;min-height:1em}
 .btn{display:block;text-align:center;margin-top:18px;background:var(--encre);color:var(--papier);text-decoration:none;border-radius:18px;padding:18px;font-family:var(--f-display);font-weight:900;font-size:17px}
 .btn:hover{background:var(--rouge)}
-.note{font-size:14px;margin:16px 0 0;opacity:.8}
+.note{font-size:14px;margin:14px 0 0;opacity:.8}
 footer{max-width:720px;margin:0 auto;padding:0 20px 40px;font-size:14px}
 footer a{font-weight:700}
 </style>
@@ -57,28 +65,52 @@ footer a{font-weight:700}
 </div></header>
 
 <main>
-  <span class="kicker">Outils à la demande</span>
-  <h1>Ajoutez <span>ce qu'il vous faut</span>, quand il vous faut</h1>
-  <p class="lead">Votre site one page est la base. Ensuite, vous ajoutez les petits outils qui vous rendent service. Cochez, le total se calcule tout de suite.</p>
+  <section>
+    <span class="kicker">Votre site</span>
+    <h1>Un client qui vous cherche <span>ne vous trouve pas</span> ?</h1>
+    <div class="manque">
+      <p>Sans site clair, on passe à côté de vous. Vos horaires, vos photos, vos avis : tout est éparpillé.</p>
+      <p>Un client qui ne vous trouve pas en 10 secondes va chez le concurrent.</p>
+      <p><b>Votre site règle ça.</b> Il dit qui vous êtes, ce que vous faites, et comment vous joindre.</p>
+    </div>
+  </section>
 
-  <div class="base"><div><b>La base : votre site one page</b><span>Présentation, contact, adapté au téléphone</span></div><div class="prix">990 €</div></div>
+  <section>
+    <h2>L'indispensable</h2>
+    <div class="indispensable">
+      <p class="lead" style="margin:0">Ce qui fait que vous êtes trouvé et contacté.</p>
+      <ul>
+        <li>Une page claire qui présente votre activité</li>
+        <li>Vos horaires, votre adresse, votre téléphone</li>
+        <li>Un bouton pour vous contacter, lisible sur téléphone</li>
+        <li>Adapté au téléphone, rapide à charger</li>
+      </ul>
+      <div class="prix">990 € <small>Hors nom de domaine et hébergement. Payé en 3 fois possible.</small></div>
+    </div>
+  </section>
 
-  <div class="grille">
-    <label class="opt"><input type="checkbox" data-p="90"><span class="n">Galerie photos<small>Vos réalisations, en grand</small></span><span class="p">90 €</span></label>
-    <label class="opt"><input type="checkbox" data-p="120"><span class="n">Prise de rendez-vous<small>Vos clients réservent en ligne</small></span><span class="p">120 €</span></label>
-    <label class="opt"><input type="checkbox" data-p="150"><span class="n">Carte ou menu<small>Pour restaurant ou bar</small></span><span class="p">150 €</span></label>
-    <label class="opt"><input type="checkbox" data-p="60"><span class="n">Avis Google affichés<small>Vos meilleurs avis, sur votre site</small></span><span class="p">60 €</span></label>
-    <label class="opt"><input type="checkbox" data-p="60"><span class="n">Formulaire de contact avancé<small>Demande de devis, questions</small></span><span class="p">60 €</span></label>
-    <label class="opt"><input type="checkbox" data-p="180"><span class="n">Page actu ou blog<small>Vos nouvelles, vos conseils</small></span><span class="p">180 €</span></label>
-    <label class="opt"><input type="checkbox" data-p="150"><span class="n">Deuxième langue<small>Pour vos clients de passage</small></span><span class="p">150 €</span></label>
-    <label class="opt"><input type="checkbox" data-p="490"><span class="n">Petite boutique<small>Jusqu'à 10 produits</small></span><span class="p">490 €</span></label>
-    <label class="opt"><input type="checkbox" data-m="29"><span class="n">Mise à jour par vous-même<small>Vous changez vos textes et photos</small></span><span class="p">29 € / mois</span></label>
-  </div>
+  <section>
+    <h2>Ajoutez ce qui vous fait gagner des clients</h2>
+    <p class="lead">Cochez ce qui répond à votre besoin. Le total se met à jour.</p>
+    <div class="besoins">
+      <div class="besoin"><label><input type="checkbox" data-p="120"><span class="ligne"><span><span class="q">Vous perdez des clients qui veulent réserver ?</span><span class="txt">Prise de rendez-vous en ligne, sans appel.</span></span><span class="p">120 €</span></span></label></div>
+      <div class="besoin"><label><input type="checkbox" data-p="60"><span class="ligne"><span><span class="q">Vos avis Google ne se voient pas ?</span><span class="txt">Vos meilleurs avis affichés sur le site.</span></span><span class="p">60 €</span></span></label></div>
+      <div class="besoin"><label><input type="checkbox" data-p="90"><span class="ligne"><span><span class="q">Vos photos ne donnent pas envie ?</span><span class="txt">Une galerie de vos réalisations ou de vos produits.</span></span><span class="p">90 €</span></span></label></div>
+      <div class="besoin"><label><input type="checkbox" data-p="150"><span class="ligne"><span><span class="q">Vous êtes restaurant ou bar ?</span><span class="txt">Votre carte ou votre menu, toujours à jour.</span></span><span class="p">150 €</span></span></label></div>
+      <div class="besoin"><label><input type="checkbox" data-p="60"><span class="ligne"><span><span class="q">Les demandes de devis arrivent mal ?</span><span class="txt">Un formulaire qui pose les bonnes questions.</span></span><span class="p">60 €</span></span></label></div>
+      <div class="besoin"><label><input type="checkbox" data-p="180"><span class="ligne"><span><span class="q">Vous voulez qu'on vous voie qui vous êtes ?</span><span class="txt">Une page actu ou blog : vos nouvelles, vos conseils.</span></span><span class="p">180 €</span></span></label></div>
+      <div class="besoin"><label><input type="checkbox" data-p="150"><span class="ligne"><span><span class="q">Vous avez des clients de passage ?</span><span class="txt">Votre site dans une deuxième langue.</span></span><span class="p">150 €</span></span></label></div>
+      <div class="besoin"><label><input type="checkbox" data-p="490"><span class="ligne"><span><span class="q">Vous vendez des produits en ligne ?</span><span class="txt">Une petite boutique, jusqu'à 10 produits.</span></span><span class="p">490 €</span></span></label></div>
+      <div class="besoin"><label><input type="checkbox" data-m="29"><span class="ligne"><span><span class="q">Vous voulez changer vos textes seul ?</span><span class="txt">Mise à jour de votre site par vous-même.</span></span><span class="p">29 € / mois</span></span></label></div>
+    </div>
+  </section>
 
-  <div class="total"><span class="t">Total</span><span class="v" id="tot">990 €</span></div>
-  <div id="mois"></div>
-  <a class="btn" id="devis" href="mailto:contact@falala.fr?subject=Demande%20de%20devis%20outils%20%C3%A0%20la%20demande">Demander mon devis</a>
-  <p class="note">Prix indicatifs, hors nom de domaine et hébergement. Le devis final est confirmé avec vous avant tout paiement.</p>
+  <section>
+    <div class="total"><span class="t">Votre total</span><span class="v" id="tot">990 €</span></div>
+    <div id="mois"></div>
+    <a class="btn" id="devis" href="mailto:contact@falala.fr?subject=Demande%20de%20devis%20site">Demander mon devis</a>
+    <p class="note">Prix indicatifs. Le devis final est confirmé avec vous avant tout paiement.</p>
+  </section>
 </main>
 
 <footer><div>FALALA · <a href="index.html">Accueil</a> · <a href="cgv.html">Conditions générales de vente</a> · <a href="mailto:contact@falala.fr">contact@falala.fr</a></div></footer>
@@ -88,17 +120,16 @@ const base = 990;
 const devis = document.getElementById('devis');
 const lien = devis.getAttribute('href');
 function maj(){
-  let once = base, mois = 0, choix = [];
+  let once = base, mois = 0, n = 0;
   document.querySelectorAll('input[type=checkbox]').forEach(c=>{
     if(!c.checked) return;
-    choix.push(c.closest('label').querySelector('.n').firstChild.textContent.trim());
+    n++;
     if(c.dataset.p) once += +c.dataset.p;
     if(c.dataset.m) mois += +c.dataset.m;
   });
   document.getElementById('tot').textContent = once.toLocaleString('fr-FR') + ' €';
   document.getElementById('mois').textContent = mois ? '+ ' + mois + ' € par mois (mise à jour)' : '';
-  const detail = choix.length ? '%0D%0AOutils : ' + encodeURIComponent(choix.join(', ')) + '%0D%0ATotal indicatif : ' + once + ' €' : '';
-  devis.setAttribute('href', lien + detail);
+  devis.setAttribute('href', lien + (n ? '%0D%0ATotal indicatif : ' + once + ' €' : ''));
 }
 document.querySelectorAll('input[type=checkbox]').forEach(c=>c.addEventListener('change',maj));
 maj();
