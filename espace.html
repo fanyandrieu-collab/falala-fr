@@ -210,6 +210,29 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
 }
 .deco{display:none;position:absolute;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* cartes pliables colorées : pliées sur téléphone, ouvertes sur ordinateur */
+.ligne{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.gauche{flex:1;min-width:0}
+.ligne .pages{flex:none;display:flex;flex-direction:column;gap:7px;align-items:stretch}
+.ligne .pages a{font-size:13.5px;padding:8px 12px;white-space:nowrap;text-align:center;color:var(--encre);border:2px solid var(--encre);border-radius:999px;font-weight:800;text-decoration:none}
+.carte.pliable{padding:0;overflow:hidden}
+.carte.pliable>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:16px clamp(16px,4vw,26px);font:900 clamp(16px,4.4vw,20px)/1.2 var(--ft);flex-wrap:wrap}
+.carte.pliable>summary::-webkit-details-marker{display:none}
+.carte.pliable>summary::after{content:"＋";margin-left:auto;font:900 22px/1 var(--f)}
+.carte.pliable[open]>summary::after{content:"−"}
+.carte.pliable summary em{flex-basis:100%;order:3;margin:-4px 0 0 28px;font:600 14px/1.2 var(--f);font-style:normal;color:var(--gris)}
+.carte.pliable .corps{padding:0 clamp(16px,4vw,26px) 22px}
+.dot{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--encre)}
+.c1{border-left:10px solid var(--vert)}.c1 .dot{background:var(--vert)}
+.c3{border-left:10px solid var(--soleil)}.c3 .dot{background:var(--soleil)}
+.c4{border-left:10px solid var(--rouge)}.c4 .dot{background:var(--rouge)}
+.c5{border-left:10px solid var(--encre)}.c5 .dot{background:var(--encre)}
+.affiche h1{font-size:clamp(28px,8.4vw,72px)}
+@media (min-width:960px){
+ .carte.pliable>summary{pointer-events:none;cursor:default}
+ .carte.pliable>summary::after{display:none}
+}
 </style>
 </head>
 <body>
@@ -226,9 +249,9 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
   <div class="large affiche" id="affiche" hidden>
     <div>
       <p class="sur">Mon suivi</p>
-      <h1>Bonjour<span id="prenom"></span></h1>
-      <p class="commerce" id="commerce" hidden></p>
-      <div class="pages" id="pages" hidden></div>
+      <div class="ligne"><div class="gauche"><h1>Bonjour<span id="prenom"></span></h1>
+      <p class="commerce" id="commerce" hidden></p></div>
+      <div class="pages" id="pages" hidden></div></div>
     </div>
     <div class="avance" id="avance" hidden>
       <div class="avance-txt">
@@ -285,18 +308,19 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
 
 
   <div class="col">
-    <section class="carte o1" aria-labelledby="t-etapes">
-      <h2 id="t-etapes"><span class="pastille">☑️</span>Les missions</h2>
+    <details class="carte pliable o1 c1" data-pli><summary><span class="dot"></span><b>Où on en est ?</b><em id="etapes-resume">Suivi de votre projet</em></summary><div class="corps">
       <ol class="etapes" id="etapes"></ol>
       <p class="vide" id="etapes-vide">Je prépare votre plan. Les étapes s'afficheront ici dans les prochains jours.</p>
-    </section>
-    <section class="carte o3" aria-labelledby="t-posts">
-      <h2 id="t-posts"><span class="pastille" style="background:var(--citron)">📅</span>Calendrier de vos posts</h2>
+    </div></details>
+    <details class="carte pliable o3 c3" data-pli><summary><span class="dot"></span><b>Calendrier des posts</b><em id="posts-resume">Vos publications</em></summary><div class="corps">
       <ul class="posts" id="posts"></ul>
       <p class="vide" id="posts-vide">Vos publications apparaîtront ici dès qu'elles seront prêtes.</p>
-    </section>
-    <section class="carte photo o3" aria-labelledby="t-photo">
-      <h2 id="t-photo"><span class="pastille" style="background:var(--blanc)">📸</span>Post du jour et photo à publier</h2>
+    </div></details>
+      </div>
+
+  <div class="col">
+
+    <details class="carte pliable o3 c4" data-pli><summary><span class="dot"></span><b>Post urgent</b><em>Envoyer une photo</em></summary><div class="corps">
       <div id="urgent" class="urgent-dans" hidden><p id="urgent-txt"></p><div class="jauge-u" aria-hidden="true"><i id="urgent-barre"></i></div></div>
       <div id="ph-accueil">
         <p>Envoyez-la ici avec deux ou trois infos. Je m'occupe du reste.</p>
@@ -329,11 +353,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
         <p class="recu" style="margin-top:0">Photo bien reçue, merci ! Je prépare votre publication.</p>
         <button type="button" class="btn clair" id="ph-encore" style="margin-top:16px">J'envoie une autre photo</button>
       </div>
-    </section>
-  </div>
-
-  <div class="col">
-
+    </div></details>
     <section class="carte o4" id="forfait-carte" hidden aria-labelledby="t-forfait">
       <h2 id="t-forfait"><span class="pastille" style="background:var(--lilas)">📦</span>Votre forfait</h2>
       <p class="forfait-nom" id="forfait-nom"></p>
@@ -346,8 +366,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
     </section>
 
   </div>
-    <section class="carte contact plein o6" aria-labelledby="t-contact">
-      <h2 id="t-contact"><span class="pastille">💌</span>Me joindre</h2>
+    <details class="carte pliable o6 c5 plein" data-pli><summary><span class="dot"></span><b>Me joindre</b><em>Message et RDV</em></summary><div class="corps">
       <p>Une question, une idée ? Écrivez-moi, je vous réponds vite.</p>
     <div class="rdv-petit">
       <p class="rdv-titre">Prochain RDV</p>
@@ -363,7 +382,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
       <div class="btns">
         <a class="btn jaune" href="mailto:contact@falala.fr?subject=Pour%20mon%20suivi%20FALALA">J'écris à Fanny</a>
       </div>
-    </section>
+    </div></details>
 </main>
 
 <footer id="pied" hidden>
@@ -473,6 +492,8 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
       var q = x.etat === 'fait' ? 'Fait' + (x.date ? ' le ' + jourMois(x.date) : '') : x.etat === 'encours' ? 'En cours' + (x.date ? ' · prévu le ' + jourMois(x.date) : '') : 'À faire' + (x.date ? ' · vers le ' + jourMois(x.date) : '');
       d.appendChild(el('span', 'quand', q)); li.appendChild(d); ol.appendChild(li); });
     $('etapes-vide').hidden = et.length > 0;
+    var nEc = et.filter(function(x){ return x.etat === 'encours'; }).length;
+    $('etapes-resume').textContent = et.length ? faits + (faits > 1 ? ' faits' : ' fait') + ' · ' + nEc + ' en cours · ' + (et.length - faits - nEc) + ' à faire' : 'Votre plan arrive';
     $('avance').hidden = true;
     if (et.length) {
 
@@ -507,10 +528,12 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
       det.appendChild(el('small', '', x.ou ? 'Où : ' + x.ou : ''));
       li.appendChild(det); ul.appendChild(li); });
     $('posts-vide').hidden = po.length > 0;
+    var nVal = po.filter(function(x){ return x.etat === 'valider'; }).length, nPro = po.filter(function(x){ return x.etat === 'prog'; }).length;
+    $('posts-resume').textContent = po.length ? (nVal ? nVal + ' à valider · ' : '') + nPro + (nPro > 1 ? ' programmés' : ' programmé') : 'Aucun post pour l\'instant';
 
     // Ses pages : seulement de vrais liens https
     var box = $('pages'), np = 0; box.textContent = '';
-    [['google','Ma fiche Google'],['instagram','Instagram'],['facebook','Facebook'],['site','Mon site'],['drive','Mon dossier Drive']].forEach(function(x){ var u = dec(r[x[0]]);
+    [['google','Google'],['instagram','Instagram'],['facebook','Facebook'],['site','Site internet'],['drive','Drive']].forEach(function(x){ var u = dec(r[x[0]]);
       // Le dossier Drive : seulement un vrai lien Google Drive en https
       var ok = x[0] === 'drive' ? /^https:\/\/drive\.google\.com\/[^\s]+$/i.test(u) : /^https:\/\/[^\s]+$/i.test(u);
       if (ok) { var a = el('a', '', x[1] + ' ↗'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; box.appendChild(a); np++; } });
@@ -624,6 +647,9 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
     if (CODE_OK.test(m)) return ouvre(m, 'memoire');
     montre('porte');
   }
+  var grand = window.matchMedia('(min-width:960px)');
+  function pli(){ document.querySelectorAll('details[data-pli]').forEach(function(d){ d.open = grand.matches; }); }
+  pli(); if (grand.addEventListener) grand.addEventListener('change', pli);
   depart();
 })();
 </script>
