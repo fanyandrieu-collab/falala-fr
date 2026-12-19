@@ -286,7 +286,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
 
   <div class="col">
     <section class="carte o1" aria-labelledby="t-etapes">
-      <h2 id="t-etapes"><span class="pastille">🪜</span>Où on en est</h2>
+      <h2 id="t-etapes"><span class="pastille">☑️</span>Vos missions à faire</h2>
       <ol class="etapes" id="etapes"></ol>
       <p class="vide" id="etapes-vide">Je prépare votre plan. Les étapes s'afficheront ici dans les prochains jours.</p>
     </section>
@@ -467,7 +467,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
     var ol = $('etapes'); ol.textContent = ''; var faits = 0, num = 0;
     et.forEach(function(x){ var li = el('li', x.etat); num++;
       if (x.etat === 'fait') faits++;
-      li.appendChild(el('span', 'pt', x.etat === 'fait' ? '✓' : String(num)));
+      li.appendChild(el('span', 'pt', x.etat === 'fait' ? '☑' : '☐'));
       var d = el('div'); d.appendChild(el('b', '', x.nom));
       var q = x.etat === 'fait' ? 'Fait' + (x.date ? ' le ' + jourMois(x.date) : '') : x.etat === 'encours' ? 'En cours' + (x.date ? ' · prévu le ' + jourMois(x.date) : '') : 'À venir' + (x.date ? ' · vers le ' + jourMois(x.date) : '');
       d.appendChild(el('span', 'quand', q)); li.appendChild(d); ol.appendChild(li); });
