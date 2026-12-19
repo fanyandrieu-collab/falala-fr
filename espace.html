@@ -248,8 +248,11 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
 
 <!-- L'espace -->
 <main class="large" id="espace" hidden>
-  <section class="carte mot plein" id="mot" hidden><h2>Le mot de Fanny</h2><p id="mot-txt"></p><p class="signe">Fanny ✨</p></section>
 
+    <section class="carte o5" id="pages-bloc" hidden aria-labelledby="t-pages">
+      <h2 id="t-pages"><span class="pastille" style="background:#ffd3e6">🔗</span>Vos pages</h2>
+      <div class="pages" id="pages"></div>
+    </section>
   <section class="carte afaire plein" id="afaire" hidden>
     <h2><span class="pastille">✍️</span>À vous de jouer</h2>
     <p>Il me manque vos infos pour démarrer : votre logo, vos photos, vos horaires… Comptez 10 minutes, tout ce que je sais déjà est pré-rempli.</p>
@@ -325,10 +328,6 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
         <p class="recu" style="margin-top:0">Photo bien reçue, merci ! Je prépare votre publication.</p>
         <button type="button" class="btn clair" id="ph-encore" style="margin-top:16px">J'envoie une autre photo</button>
       </div>
-    </section>
-    <section class="carte o5" id="pages-bloc" hidden aria-labelledby="t-pages">
-      <h2 id="t-pages"><span class="pastille" style="background:#ffd3e6">🔗</span>Vos pages</h2>
-      <div class="pages" id="pages"></div>
     </section>
   </div>
 
@@ -443,7 +442,6 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
     var deja = String(r.deja) === '1';
     codeOuvert = c; phVide(); phMontre('ph-accueil');
 
-    var mot = dec(r.mot); $('mot-txt').textContent = mot; $('mot').hidden = !mot;
     $('afaire').hidden = deja; $('vers-form').href = (EN_LIGNE ? '/demarrage' : 'demarrage.html') + '#' + c; $('recu').hidden = !deja;
 
     // Forfait : le nom interne est traduit en nom d'offre
