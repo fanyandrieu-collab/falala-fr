@@ -110,7 +110,14 @@ h1 span{color:var(--soleil);display:block}
 .posts summary{display:flex;align-items:flex-start;gap:12px;cursor:pointer;list-style:none}
 .posts summary::-webkit-details-marker{display:none}
 .posts summary b{flex:1;min-width:0}
-.posts details small{padding-left:70px}
+.posts details small{padding-left:138px}
+.vignette{flex:none;width:56px;height:56px;border-radius:10px;border:2px solid var(--encre);background:var(--papier);display:grid;place-items:center;overflow:hidden;font-size:22px}
+.vignette img{width:100%;height:100%;object-fit:cover}
+.urgent-dans{margin-bottom:6px}
+.rdv-petit{margin:0 0 16px}
+.rdv-titre{font:800 14px/1 var(--f);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.rdv-petit .feuille{display:none}
+.rdv-petit .rdv-txt b{font-size:17px}
 
 /* formulaire photo */
 .photo{background:var(--citron)}
@@ -219,6 +226,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
       <p class="sur">Mon suivi</p>
       <h1>Bonjour<span id="prenom"></span></h1>
       <p class="commerce" id="commerce" hidden></p>
+      <div class="pages" id="pages" hidden></div>
     </div>
     <div class="avance" id="avance" hidden>
       <div class="avance-txt">
@@ -249,10 +257,6 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
 <!-- L'espace -->
 <main class="large" id="espace" hidden>
 
-    <section class="carte o5" id="pages-bloc" hidden aria-labelledby="t-pages">
-      <h2 id="t-pages"><span class="pastille" style="background:#ffd3e6">🔗</span>Vos pages</h2>
-      <div class="pages" id="pages"></div>
-    </section>
   <section class="carte afaire plein" id="afaire" hidden>
     <h2><span class="pastille">✍️</span>À vous de jouer</h2>
     <p>Il me manque vos infos pour démarrer : votre logo, vos photos, vos horaires… Comptez 10 minutes, tout ce que je sais déjà est pré-rempli.</p>
@@ -277,12 +281,6 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
     <p class="erreur" id="valider-err"></p>
   </section>
 
-  <section class="carte urgent plein" id="urgent" hidden aria-labelledby="t-urgent">
-    <h2 id="t-urgent"><span class="pastille">⚡</span>Vos posts du jour</h2>
-    <p id="urgent-txt"></p>
-    <div class="jauge-u" aria-hidden="true"><i id="urgent-barre"></i></div>
-    <p class="petit">Un arrivage, un plat du jour ? Envoyez la photo dans la carte « Une photo à publier ? » ci-dessous.</p>
-  </section>
 
   <div class="col">
     <section class="carte o1" aria-labelledby="t-etapes">
@@ -291,12 +289,13 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
       <p class="vide" id="etapes-vide">Je prépare votre plan. Les étapes s'afficheront ici dans les prochains jours.</p>
     </section>
     <section class="carte o3" aria-labelledby="t-posts">
-      <h2 id="t-posts"><span class="pastille" style="background:var(--citron)">📣</span>Vos publications</h2>
+      <h2 id="t-posts"><span class="pastille" style="background:var(--citron)">📅</span>Calendrier de vos posts</h2>
       <ul class="posts" id="posts"></ul>
       <p class="vide" id="posts-vide">Vos publications apparaîtront ici dès qu'elles seront prêtes.</p>
     </section>
     <section class="carte photo o3" aria-labelledby="t-photo">
-      <h2 id="t-photo"><span class="pastille" style="background:var(--blanc)">📸</span>Une photo à publier ?</h2>
+      <h2 id="t-photo"><span class="pastille" style="background:var(--blanc)">📸</span>Post du jour et photo à publier</h2>
+      <div id="urgent" class="urgent-dans" hidden><p id="urgent-txt"></p><div class="jauge-u" aria-hidden="true"><i id="urgent-barre"></i></div></div>
       <div id="ph-accueil">
         <p>Envoyez-la ici avec deux ou trois infos. Je m'occupe du reste.</p>
         <button type="button" class="btn" id="ph-ouvre">J'envoie une photo</button>
@@ -332,17 +331,6 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
   </div>
 
   <div class="col">
-    <section class="carte rdv o2" aria-labelledby="t-rdv">
-      <h2 id="t-rdv"><span class="pastille" style="background:var(--blanc)">📅</span>Notre prochain RDV</h2>
-      <div class="rdv-date" id="rdv" hidden>
-        <div class="feuille" aria-hidden="true"><i id="rdv-mois"></i><b id="rdv-jour"></b></div>
-        <div class="rdv-txt"><b id="rdv-quand"></b><span>En visio ou par téléphone, avec Fanny.</span></div>
-      </div>
-      <div id="rdv-vide">
-        <p class="vide">Pas de RDV prévu pour l'instant.</p>
-        <a class="btn clair" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2vgUjCWrwNCH2FTv-AtjBhIHuDhs4Ve031RBfETRQg8OYFrU9L5_Ksr4V7R4-vSe3FlySqWatg">Je réserve 15 minutes</a>
-      </div>
-    </section>
 
     <section class="carte o4" id="forfait-carte" hidden aria-labelledby="t-forfait">
       <h2 id="t-forfait"><span class="pastille" style="background:var(--lilas)">📦</span>Votre forfait</h2>
@@ -359,6 +347,17 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
     <section class="carte contact plein o6" aria-labelledby="t-contact">
       <h2 id="t-contact"><span class="pastille">💌</span>Me joindre</h2>
       <p>Une question, une idée ? Écrivez-moi, je vous réponds vite.</p>
+    <div class="rdv-petit">
+      <p class="rdv-titre">Prochain RDV</p>
+      <div class="rdv-date" id="rdv" hidden>
+        <div class="feuille" aria-hidden="true"><i id="rdv-mois"></i><b id="rdv-jour"></b></div>
+        <div class="rdv-txt"><b id="rdv-quand"></b><span>En visio ou par téléphone, avec Fanny.</span></div>
+      </div>
+      <div id="rdv-vide">
+        <p class="vide">Pas de RDV prévu pour l'instant.</p>
+        <a class="btn clair" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2vgUjCWrwNCH2FTv-AtjBhIHuDhs4Ve031RBfETRQg8OYFrU9L5_Ksr4V7R4-vSe3FlySqWatg">Je réserve 15 minutes</a>
+      </div>
+    </div>
       <div class="btns">
         <a class="btn jaune" href="mailto:contact@falala.fr?subject=Pour%20mon%20suivi%20FALALA">J'écris à Fanny</a>
       </div>
@@ -469,10 +468,10 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
       if (x.etat === 'fait') faits++;
       li.appendChild(el('span', 'pt', x.etat === 'fait' ? '☑' : '☐'));
       var d = el('div'); d.appendChild(el('b', '', x.nom));
-      var q = x.etat === 'fait' ? 'Fait' + (x.date ? ' le ' + jourMois(x.date) : '') : x.etat === 'encours' ? 'En cours' + (x.date ? ' · prévu le ' + jourMois(x.date) : '') : 'À venir' + (x.date ? ' · vers le ' + jourMois(x.date) : '');
+      var q = x.etat === 'fait' ? 'Fait' + (x.date ? ' le ' + jourMois(x.date) : '') : x.etat === 'encours' ? 'En cours' + (x.date ? ' · prévu le ' + jourMois(x.date) : '') : 'À faire' + (x.date ? ' · vers le ' + jourMois(x.date) : '');
       d.appendChild(el('span', 'quand', q)); li.appendChild(d); ol.appendChild(li); });
     $('etapes-vide').hidden = et.length > 0;
-    $('avance').hidden = et.length === 0;
+    $('avance').hidden = true;
     if (et.length) {
 
       var enc = et.filter(function(x){ return x.etat === 'encours'; })[0];
@@ -492,7 +491,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
 
     // Publications : à venir d'abord (la plus proche en haut), puis celles en ligne (la plus récente en haut)
     var po = dec(r.posts).split('~').map(function(l){ var p = l.split('|'); var st = p[1] || '';
-      return {titre:(p[0] || '').trim(), etat:/post|publi|ligne/i.test(st) ? 'enligne' : /program/i.test(st) ? 'prog' : 'prepa', date:lisDate(p[2]), ou:(p[3] || '').trim()}; }).filter(function(x){ return x.titre; });
+      return {titre:(p[0] || '').trim(), etat:/post|publi|ligne/i.test(st) ? 'enligne' : /program/i.test(st) ? 'prog' : 'prepa', date:lisDate(p[2]), ou:(p[3] || '').trim(), img:(p[4] || '').trim()}; }).filter(function(x){ return x.titre; });
     po.sort(function(a, b){ var A = a.etat === 'enligne', B = b.etat === 'enligne'; if (A !== B) return A ? 1 : -1; var s = (a.date || 0) - (b.date || 0); return A ? -s : s; });
     var ul = $('posts'); ul.textContent = '';
     po.slice(0, 8).forEach(function(x){ var li = el('li', x.etat);
@@ -500,7 +499,8 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
       var det = el('details'); det.open = window.matchMedia('(min-width:520px)').matches;
       var sum = el('summary'), jr = el('span', 'jour');
       if (x.date) { jr.appendChild(document.createTextNode(String(x.date.getDate()))); jr.appendChild(el('br')); jr.appendChild(document.createTextNode(MOIS3[x.date.getMonth()])); } else jr.textContent = '…';
-      sum.appendChild(jr); sum.appendChild(el('b', '', x.titre)); det.appendChild(sum);
+      var th = el('span', 'vignette'); if (/^https:\/\/[^\s]+$/i.test(x.img)) { var im = el('img'); im.src = x.img; im.alt = ''; th.appendChild(im); } else th.textContent = '📷';
+      sum.appendChild(jr); sum.appendChild(th); sum.appendChild(el('b', '', x.titre)); det.appendChild(sum);
       det.appendChild(el('small', '', (x.etat === 'enligne' ? 'En ligne' : x.etat === 'prog' ? 'Programmée' : 'En préparation') + (x.ou ? ' · ' + x.ou : '')));
       li.appendChild(det); ul.appendChild(li); });
     $('posts-vide').hidden = po.length > 0;
@@ -511,7 +511,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
       // Le dossier Drive : seulement un vrai lien Google Drive en https
       var ok = x[0] === 'drive' ? /^https:\/\/drive\.google\.com\/[^\s]+$/i.test(u) : /^https:\/\/[^\s]+$/i.test(u);
       if (ok) { var a = el('a', '', x[1] + ' ↗'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; box.appendChild(a); np++; } });
-    $('pages-bloc').hidden = np === 0;
+    $('pages').hidden = np === 0;
 
     rendValider(r);
     rendUrgent(r);
