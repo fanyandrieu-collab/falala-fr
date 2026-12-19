@@ -115,6 +115,7 @@ h1 span{color:var(--soleil);display:block}
 .posts details small{padding-left:138px}
 .vignette{flex:none;width:56px;height:56px;border-radius:10px;border:2px solid var(--encre);background:var(--papier);display:grid;place-items:center;overflow:hidden;font-size:22px}
 .vignette img{width:100%;height:100%;object-fit:cover}
+.post-txt{margin:8px 0 2px 0;padding:10px 12px;background:var(--papier);border-radius:12px;font-size:15.5px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
 .urgent-dans{margin-bottom:6px}
 .rdv-petit{margin:0 0 16px}
 .rdv-titre{font:800 14px/1 var(--f);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
@@ -424,7 +425,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
     if (c === 'DEJA2026') return {ok:true, deja:'1', nom:'Camille', commerce:e('Le Primeur du Port'), email:e('camille@exemple.fr'), telephone:e('06 00 00 00 00'), ville:'Arzon',
       forfait:e('⚡ PACK GOOGLE EXPRESS'), mot:e("Merci pour votre formulaire, j'ai tout ce qu'il me faut ! Je m'occupe de votre fiche Google cette semaine."),
       etapes:e('Recevoir vos accès Google et vos photos|✅ Livré|14/12~Nettoyer votre fiche Google|🟡 En cours|15/12~Ajouter 10 belles photos|🔴 À faire|16/12~Vous livrer l\'avant/après|🔴 À faire|16/12'),
-      rdv:e('le 17/12 à 10h30'), valider:e("Arrivage de mandarines ce matin, sur le comptoir dès 9 h. Venez les goûter !"), urgents:e('0/1'), posts:e('Nos horaires des fêtes|Programmé|18/12|Google, Instagram~Les clémentines sont arrivées|Posté|13/12|Instagram, Facebook'),
+      rdv:e('le 17/12 à 10h30'), valider:e("Arrivage de mandarines ce matin, sur le comptoir dès 9 h. Venez les goûter !"), urgents:e('0/1'), posts:e('Nos horaires des fêtes|Programmé|18/12|Google, Instagram||' + encodeURIComponent("Pendant les fêtes, le primeur est ouvert du lundi au samedi, 8 h - 19 h, et le dimanche matin. Passez nous voir !") + '~Arrivage de mandarines|À valider|20/12|Instagram||' + encodeURIComponent("Arrivage de mandarines ce matin, sur le comptoir dès 9 h. Venez les goûter !") + '~Les clémentines sont arrivées|Posté|13/12|Instagram, Facebook||' + encodeURIComponent('Les premières clémentines de la saison sont là. Sucrées, juteuses, locales !')),
       google:e('https://maps.app.goo.gl/exemple'), instagram:e('https://instagram.com/primeurduport'), facebook:e('https://facebook.com/primeurduport'), site:'', drive:e('https://drive.google.com/drive/folders/exemple')};
     if (c === 'ESSAI2026') return {ok:true, deja:'0', nom:'Camille', commerce:e('Le Primeur du Port'), ville:'Arzon', forfait:e('La Saison FAbuleuse')};
     return {ok:false};
@@ -514,7 +515,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
 
     // Publications : à venir d'abord (la plus proche en haut), puis celles en ligne (la plus récente en haut)
     var po = dec(r.posts).split('~').map(function(l){ var p = l.split('|'); var st = p[1] || '';
-      return {titre:(p[0] || '').trim(), etat:/valid/i.test(st) ? 'valider' : /post|publi|ligne/i.test(st) ? 'enligne' : /program/i.test(st) ? 'prog' : 'prepa', date:lisDate(p[2]), ou:(p[3] || '').trim(), img:(p[4] || '').trim()}; }).filter(function(x){ return x.titre; });
+      return {titre:(p[0] || '').trim(), etat:/valid/i.test(st) ? 'valider' : /post|publi|ligne/i.test(st) ? 'enligne' : /program/i.test(st) ? 'prog' : 'prepa', date:lisDate(p[2]), ou:(p[3] || '').trim(), img:(p[4] || '').trim(), texte:(p[5] || '').trim()}; }).filter(function(x){ return x.titre; });
     po.sort(function(a, b){ var A = a.etat === 'enligne', B = b.etat === 'enligne'; if (A !== B) return A ? 1 : -1; var s = (a.date || 0) - (b.date || 0); return A ? -s : s; });
     var ul = $('posts'); ul.textContent = '';
     po.slice(0, 8).forEach(function(x){ var li = el('li', x.etat);
@@ -526,6 +527,8 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
       sum.appendChild(jr); sum.appendChild(th); sum.appendChild(el('b', '', x.titre)); det.appendChild(sum);
       sum.appendChild(el('span', 'pill ' + x.etat, x.etat === 'enligne' ? 'Publié' : x.etat === 'prog' ? 'Programmé' : x.etat === 'valider' ? 'À valider' : 'En préparation'));
       det.appendChild(el('small', '', x.ou ? 'Où : ' + x.ou : ''));
+      var tx = ''; try { tx = decodeURIComponent(x.texte); } catch (e2) { tx = x.texte; }
+      if (tx) det.appendChild(el('p', 'post-txt', tx));
       li.appendChild(det); ul.appendChild(li); });
     $('posts-vide').hidden = po.length > 0;
     var nVal = po.filter(function(x){ return x.etat === 'valider'; }).length, nPro = po.filter(function(x){ return x.etat === 'prog'; }).length;
