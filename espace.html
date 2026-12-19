@@ -221,7 +221,6 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
       <p class="commerce" id="commerce" hidden></p>
     </div>
     <div class="avance" id="avance" hidden>
-      <div class="macaron"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#eclat"/></svg><div><span id="compte"></span><small id="compte-mot"></small></div></div>
       <div class="avance-txt">
         <p id="avance-phrase"></p>
         <div class="jauge" aria-hidden="true"><i id="jauge"></i><svg viewBox="0 0 100 100" id="jauge-etoile"><use href="#etoile"/></svg></div>
@@ -477,7 +476,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
     $('etapes-vide').hidden = et.length > 0;
     $('avance').hidden = et.length === 0;
     if (et.length) {
-      $('compte').textContent = faits + '/' + et.length; $('compte-mot').textContent = faits > 1 ? 'étapes faites' : 'étape faite';
+
       var enc = et.filter(function(x){ return x.etat === 'encours'; })[0];
       $('avance-phrase').textContent = faits === et.length ? 'Tout est fait. Bravo, vous êtes FAbuleux !' : enc ? 'En ce moment : ' + enc.nom.charAt(0).toLowerCase() + enc.nom.slice(1) + '.' : 'La suite arrive, je m’en occupe.';
       var pct = Math.round(faits / et.length * 100);
