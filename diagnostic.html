@@ -456,8 +456,7 @@ input[type=text],input[type=email],input[type=tel],input[type=url],textarea{bord
   const OFFRES = {
     'Le Coup de propre': {p:'« On me voit. »', t:'Votre fiche Google, votre Instagram et votre Facebook mis au propre en 48 h : les mêmes infos partout, les bonnes photos de profil, des horaires à jour. Le Petit Guide FAbuleux (PDF) est offert.', prix:'129\u00a0€'},
     'La Saison FAbuleuse': {p:'« On me reconnaît. »', t:'Une mini-charte à partir de votre logo, puis du com préparé pour vous chaque mois : 8 posts par mois, 1 actu Google, les réponses aux avis et un bilan chiffré chaque mois.', prix:'390\u00a0€ le premier mois (création de la charte), puis 129\u00a0€/mois du mois 2 au mois 6 (engagement de 6 mois).'},
-    'Le Nouveau Départ': {p:'« On me choisit. »', t:'Votre image, votre com et votre site internet : tout neuf, tout pareil partout.', prix:'2\u00a0490\u00a0€ en 3 × 830\u00a0€, puis 129\u00a0€/mois sans engagement'}
-  };
+    'Sur demande': {p:'« Je veux tout refaire. »', t:'Une refonte complète de votre image et de votre site, sur demande : on en parle au téléphone.', prix:'Sur demande'}};
   const val = n => [...form.querySelectorAll('[name="'+n+'"]:checked')].map(x => x.value).join(', ');
   function calcule(){
     const g = {'À jour':30,'Jamais touchée':15,'Je ne sais pas':5,'Pas de fiche':0}[val('fiche_google')] || 0;
@@ -466,7 +465,7 @@ input[type=text],input[type=email],input[type=tel],input[type=url],textarea{bord
     const img = {'Logo et couleurs partout':20,'Juste un logo':10,'Rien':0}[val('image')] || 0;
     const site = {'Oui':10,'Non, pas besoin':5}[val('site')] || 0;
     const score = g + res + pub + img + site, souci = val('souci');
-    const offre = (val('site').includes('voudrais') || souci.includes('site')) ? 'Le Nouveau Départ'
+    const offre = (val('site').includes('voudrais') || souci.includes('site')) ? 'Sur demande'
       : (souci.includes('poster') || souci.includes('image')) ? 'La Saison FAbuleuse' : 'Le Coup de propre';
     const mot = score < 40 ? 'On part presque de zéro : bonne nouvelle, tout est à gagner.'
       : score < 70 ? 'Vous avez des bases : il reste une belle marge pour vous faire remarquer.'
