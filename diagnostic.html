@@ -455,7 +455,7 @@ input[type=text],input[type=email],input[type=tel],input[type=url],textarea{bord
 
   const OFFRES = {
     'Le Coup de propre': {p:'« On me voit. »', t:'Votre fiche Google, votre Instagram et votre Facebook mis au propre en 48 h : les mêmes infos partout, les bonnes photos de profil, des horaires à jour. Le Petit Guide FAbuleux (PDF) est offert.', prix:'129\u00a0€'},
-    'La Saison FAbuleuse': {p:'« On me reconnaît. »', t:'Une mini-charte à partir de votre logo, puis du com préparé pour vous chaque mois : 8 posts par mois, 1 actu Google, les réponses aux avis et un bilan chiffré chaque mois.', prix:'390\u00a0€ le premier mois (création de la charte), puis 129\u00a0€/mois du mois 2 au mois 6 (engagement de 6 mois).'},
+    'La Saison FAbuleuse': {nom:'La marque au propre', p:'« On me reconnaît. »', t:'Votre style à partir de votre logo : couleurs, polices, modèles de posts, et vos pages remises au propre. Ensuite, si vous voulez, vos posts sont préparés chaque mois avec la Saison FAbuleuse.', prix:'390\u00a0€ une fois, sans abonnement. Ensuite, au choix : 129\u00a0€/mois, sans engagement.'},
     'Sur demande': {p:'« Je veux tout refaire. »', t:'Une refonte complète de votre image et de votre site, sur demande : on en parle au téléphone.', prix:'Sur demande'}};
   const val = n => [...form.querySelectorAll('[name="'+n+'"]:checked')].map(x => x.value).join(', ');
   function calcule(){
@@ -496,7 +496,7 @@ input[type=text],input[type=email],input[type=tel],input[type=url],textarea{bord
     const o = OFFRES[res.offre];
     document.getElementById('fin-prenom').textContent = form.prenom.value.trim();
     document.getElementById('score-mot').textContent = res.mot;
-    document.getElementById('offre-nom').textContent = res.offre;
+    document.getElementById('offre-nom').textContent = o.nom || res.offre;
     document.getElementById('offre-promesse').textContent = o.p;
     document.getElementById('offre-texte').textContent = o.t;
     document.getElementById('offre-prix').textContent = o.prix;
