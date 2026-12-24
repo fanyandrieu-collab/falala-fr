@@ -454,7 +454,9 @@ input[type=text],input[type=email],input[type=tel],input[type=url],textarea{bord
   }
 
   const OFFRES = {
-    'La Saison FAbuleuse': {nom:'La marque au propre', p:'« On me reconnaît. »', t:'Votre style à partir de votre logo : couleurs, polices, modèles de posts, et vos pages Google, Instagram et Facebook à jour. Le Petit Guide FAbuleux (PDF) est offert. Ensuite, si vous voulez, vos posts sont préparés chaque mois avec la Saison FAbuleuse.', prix:'590\u00a0€ une fois, sans abonnement. Ensuite, au choix : 129\u00a0€/mois, sans engagement.'},
+    // Clés : noms attendus par Make. « nom » : nom affiché au client.
+    'Le Coup de propre': {nom:'Le Coup de frais', p:'« J’ai ma base. »', t:'Votre logo nettoyé, votre charte sur une page, 3 modèles de posts, et vos pages Google, Instagram et Facebook à jour. Le Petit Guide FAbuleux (PDF) est offert.', prix:'590\u00a0€ une fois, sans abonnement. Ensuite, au choix : vos posts du mois, 129\u00a0€/mois, sans engagement.'},
+    'La Saison FAbuleuse': {nom:'Le Grand Lifting', p:'« On me reconnaît. »', t:'Tout le Coup de frais, et en plus votre logo relooké, une charte plus complète et 3 supports dessinés. Le Petit Guide FAbuleux (PDF) est offert.', prix:'1\u00a0490\u00a0€ une fois, sans abonnement. Ensuite, au choix : vos posts du mois, 129\u00a0€/mois, sans engagement.'},
     'Sur demande': {p:'« Je veux tout refaire. »', t:'Une refonte complète de votre image et de votre site, sur demande : on en parle au téléphone.', prix:'Sur demande'}};
   const val = n => [...form.querySelectorAll('[name="'+n+'"]:checked')].map(x => x.value).join(', ');
   function calcule(){
@@ -464,7 +466,8 @@ input[type=text],input[type=email],input[type=tel],input[type=url],textarea{bord
     const img = {'Logo et couleurs partout':20,'Juste un logo':10,'Rien':0}[val('image')] || 0;
     const site = {'Oui':10,'Non, pas besoin':5}[val('site')] || 0;
     const score = g + res + pub + img + site, souci = val('souci');
-    const offre = (val('site').includes('voudrais') || souci.includes('site')) ? 'Sur demande' : 'La Saison FAbuleuse'; // nom attendu par Make ; le nom affiché est dans OFFRES
+    const offre = (val('site').includes('voudrais') || souci.includes('site')) ? 'Sur demande'
+      : souci.includes('image') ? 'La Saison FAbuleuse' : 'Le Coup de propre';
     const mot = score < 40 ? 'On part presque de zéro : bonne nouvelle, tout est à gagner.'
       : score < 70 ? 'Vous avez des bases : il reste une belle marge pour vous faire remarquer.'
       : 'Belle présence ! On peut la rendre encore plus forte.';
@@ -498,7 +501,7 @@ input[type=text],input[type=email],input[type=tel],input[type=url],textarea{bord
     document.getElementById('offre-promesse').textContent = o.p;
     document.getElementById('offre-texte').textContent = o.t;
     document.getElementById('offre-prix').textContent = o.prix;
-    const direct = res.offre === 'Le Coup de propre';
+    const direct = false; // plus de paiement direct tant que le nouveau lien Stripe n'existe pas
     const bCmd = document.querySelector('[data-action="commande"]'), bApp = document.querySelector('[data-action="appel"]');
     bCmd.hidden = !direct;
     bApp.className = direct ? 'btn btn2' : 'btn';
@@ -509,14 +512,6 @@ input[type=text],input[type=email],input[type=tel],input[type=url],textarea{bord
     let t0 = null; const pas = t => { t0 = t0 || t; const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(fin * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(pas); }; requestAnimationFrame(pas);
   }
   const merci = document.getElementById('merci-action'), telBox = document.getElementById('tel-appel');
-  const PAIEMENT = 'https://buy.stripe.com/7sY6oJ5T55Yf9iGd2vcMM01';
-  function payer(){
-    document.getElementById('actions').hidden = true;
-    merci.hidden = false; merci.textContent = 'Je vous emmène vers le paiement sécurisé…';
-    const go = () => { try { (window.top || window).location.href = PAIEMENT; } catch(e){ location.href = PAIEMENT; } };
-    poste({score: res.score, offre: res.offre, action: 'Je commande (va payer)', telephone: form.telephone.value}).finally(go);
-    setTimeout(go, 2500);
-  }
   function action(type, tel){
     document.getElementById('actions').hidden = true; telBox.hidden = true;
     poste({score: res.score, offre: res.offre, action: type === 'commande' ? 'Je commande' : 'Je veux un appel', telephone: tel || form.telephone.value})
@@ -542,7 +537,6 @@ input[type=text],input[type=email],input[type=tel],input[type=url],textarea{bord
     telBox.hidden = false; document.getElementById('tel2').focus();
   });
   document.querySelectorAll('[data-action]').forEach(b => b.addEventListener('click', () => {
-    if (b.dataset.action === 'commande' && res.offre === 'Le Coup de propre') return payer();
     if (b.dataset.action === 'appel' && RESA) return reserver();
     if (b.dataset.action === 'appel' && !form.telephone.value.trim()){ document.getElementById('actions').hidden = true; telBox.hidden = false; document.getElementById('tel2').focus(); return; }
     action(b.dataset.action);
