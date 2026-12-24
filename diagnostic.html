@@ -454,8 +454,7 @@ input[type=text],input[type=email],input[type=tel],input[type=url],textarea{bord
   }
 
   const OFFRES = {
-    'Le Coup de propre': {p:'« On me voit. »', t:'Votre fiche Google, votre Instagram et votre Facebook mis au propre en 48 h : les mêmes infos partout, les bonnes photos de profil, des horaires à jour. Le Petit Guide FAbuleux (PDF) est offert.', prix:'129\u00a0€'},
-    'La Saison FAbuleuse': {nom:'La marque au propre', p:'« On me reconnaît. »', t:'Votre style à partir de votre logo : couleurs, polices, modèles de posts, et vos pages remises au propre. Ensuite, si vous voulez, vos posts sont préparés chaque mois avec la Saison FAbuleuse.', prix:'390\u00a0€ une fois, sans abonnement. Ensuite, au choix : 129\u00a0€/mois, sans engagement.'},
+    'La Saison FAbuleuse': {nom:'La marque au propre', p:'« On me reconnaît. »', t:'Votre style à partir de votre logo : couleurs, polices, modèles de posts, et vos pages Google, Instagram et Facebook à jour. Le Petit Guide FAbuleux (PDF) est offert. Ensuite, si vous voulez, vos posts sont préparés chaque mois avec la Saison FAbuleuse.', prix:'590\u00a0€ une fois, sans abonnement. Ensuite, au choix : 129\u00a0€/mois, sans engagement.'},
     'Sur demande': {p:'« Je veux tout refaire. »', t:'Une refonte complète de votre image et de votre site, sur demande : on en parle au téléphone.', prix:'Sur demande'}};
   const val = n => [...form.querySelectorAll('[name="'+n+'"]:checked')].map(x => x.value).join(', ');
   function calcule(){
@@ -465,8 +464,7 @@ input[type=text],input[type=email],input[type=tel],input[type=url],textarea{bord
     const img = {'Logo et couleurs partout':20,'Juste un logo':10,'Rien':0}[val('image')] || 0;
     const site = {'Oui':10,'Non, pas besoin':5}[val('site')] || 0;
     const score = g + res + pub + img + site, souci = val('souci');
-    const offre = (val('site').includes('voudrais') || souci.includes('site')) ? 'Sur demande'
-      : (souci.includes('poster') || souci.includes('image')) ? 'La Saison FAbuleuse' : 'Le Coup de propre';
+    const offre = (val('site').includes('voudrais') || souci.includes('site')) ? 'Sur demande' : 'La Saison FAbuleuse'; // nom attendu par Make ; le nom affiché est dans OFFRES
     const mot = score < 40 ? 'On part presque de zéro : bonne nouvelle, tout est à gagner.'
       : score < 70 ? 'Vous avez des bases : il reste une belle marge pour vous faire remarquer.'
       : 'Belle présence ! On peut la rendre encore plus forte.';
