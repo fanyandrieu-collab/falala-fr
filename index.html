@@ -909,6 +909,19 @@ body.menu-ouvert{overflow:hidden}
 .tas + .lead2{margin-top:clamp(40px,3.4vw,48px)}
 @media(max-width:700px){.tas{height:var(--h,206px)}.tas li{left:calc(var(--mx)*1%);top:calc(var(--my)*1%)}.tas .etq{--trou:11px;height:29px;padding:0 10px 0 20px;font-size:13.5px}.tas .gros .etq{--trou:13px;height:38px;padding:0 14px 0 25px;font-size:18px}.tas.ouvert li .etq{--trou:9px;padding:0 5px 0 15px}}
 @media(prefers-reduced-motion:reduce){.tas,.tas *{transition:none!important}}
+/* Quelques bonhommes posés sur les cartes */
+.bon{position:absolute;right:22px;bottom:calc(100% - 5px);width:auto;height:var(--b,84px);pointer-events:none;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+:hover>.bon{transform:rotate(-5deg) translateY(-3px)}
+.frise li,.card,.diag-cta{position:relative}
+.savoir .frise .bon{--b:86px;right:16px;bottom:auto;top:-24px}
+.offres .card{overflow:visible}.offres .card::before{border-radius:21px 21px 0 0}
+.offres .cards.tiers{margin-top:clamp(92px,8vw,116px);row-gap:84px}
+.diag-cta .bon{--b:clamp(58px,6.4vw,92px);right:34px}
+@media(max-width:900px){.diag .wrap{row-gap:92px}.diag-cta .bon{--b:80px}}
+.faq .wrap{position:relative}.faq .bon{--b:clamp(190px,19vw,270px);right:clamp(24px,7vw,110px);bottom:0}
+@media(max-width:1100px){.faq .bon{--b:84px;right:28px;bottom:auto;top:-6px}}
+@media(max-width:700px){.offres .card .bon{--b:76px}.savoir .frise .bon{--b:78px;top:-18px}.faq .bon{--b:70px;top:-58px}}
+@media(prefers-reduced-motion:reduce){.bon{transition:none}:hover>.bon{transform:none}}
 .farandole{overflow:hidden;margin-top:clamp(18px,2vw,30px);padding-top:14px}
 .farandole>div{display:flex;width:max-content;animation:farandole 70s linear infinite}
 .farandole span{display:flex;align-items:flex-end}
@@ -1043,7 +1056,7 @@ body.menu-ouvert{overflow:hidden}
           <h2 class="big">Une vraie personne, <br><span class="w">zéro jargon</span></h2>
           <h3 aria-label="Moi, c'est Fanny">Moi, c'est <span class="fa-nom">FA</span>nny</h3>
           <p>Pas d'agence, pas de grosse équipe. Derrière FALALA, il y a une seule personne : moi. J'ai créé FALALA pour que ce que vous faites se voie, que vous teniez un étal de primeur ou le service culturel d'une commune. Et sans y passer vos soirées.</p>
-          <p>Chaque étape est simple et rapide : des outils malins font le travail répétitif, et moi, je veille à ce que tout soit juste, clair et à votre image.</p>
+          <p>Les temps changent, et la façon de se faire connaître aussi. Pas besoin de tout comprendre : je suis là pour donner un coup de baguette magique.</p>
         </div>
       </article>
     </div>
@@ -1055,8 +1068,8 @@ body.menu-ouvert{overflow:hidden}
         <p class="parcours-intro">J'ai toujours fait la même chose&nbsp;: rendre un lieu beau, et faire en sorte qu'on le voie.</p>
         <ol class="frise">
           <li style="--c:var(--soleil)"><span class="lieu">Les lieux</span><p>Relooking, décors, scénographie : j'écris l'histoire d'un lieu en entier. Son identité se ressent dans la déco, mais aussi dans la façon de le vivre.</p></li>
-          <li style="--c:var(--rose)"><span class="lieu">L'image</span><p>Logo, couleurs, affiches, cartes : je dessine une image qui vous ressemble, la même de la vitrine au téléphone.</p></li>
-          <li style="--c:var(--lilas)"><span class="lieu">Les réseaux</span><p>Des publications qui racontent votre commerce, au bon moment, sans que vous ayez à chercher quoi dire.</p></li>
+          <li style="--c:var(--rose)"><span class="lieu">L'image</span><img class="bon" src="personnages/lucien.webp" alt="" width="326" height="443" loading="lazy" decoding="async"><p>Logo, couleurs, affiches, cartes : je dessine une image qui vous ressemble, la même de la vitrine au téléphone.</p></li>
+          <li style="--c:var(--lilas)"><span class="lieu">Les réseaux</span><img class="bon" src="personnages/simone.webp" alt="" width="314" height="452" loading="lazy" decoding="async"><p>Des publications qui racontent votre commerce, au bon moment, sans que vous ayez à chercher quoi dire.</p></li>
           <li style="--c:#5CC49B"><span class="lieu">Bretagne</span><p>Depuis le Covid, je gère la communication du Malvern et du Marcellin : des milliers d'abonnés, une très bonne visibilité, et beaucoup de tâches automatisées pour gagner du temps et de l'argent.</p></li>
         </ol>
         <div class="pourquoi"><b>Pourquoi FALALA</b><p>En tenant nos propres lieux, j'ai vu des commerçants voisins, des amis, galérer. Pas pour gagner le concours de la meilleure note Google : juste pour être vus, pour exister. Nous, on avait les outils. Eux non. FALALA, c'est pour leur donner les mêmes.</p></div>
@@ -1085,9 +1098,9 @@ body.menu-ouvert{overflow:hidden}
     <div class="wrap">
       <h2 class="big">Un problème&nbsp;?<br><span class="w">Une solution.</span></h2>
       <div class="cards tiers">
-        <article class="card " style="--bg:var(--soleil);--pat:conic-gradient(var(--encre) 25%,var(--blanc) 0 50%,var(--encre) 0 75%,var(--blanc) 0) 0 0/16px 16px"><p class="pb">«&nbsp;On ne me trouve pas&nbsp;»</p><p class="resume">Quand on vous cherche sur Google, Instagram ou Facebook, on trouve les bons horaires, le bon numéro et les bonnes images. Partout pareil.</p><p class="remplace">Fini les clients qui trouvent porte close à cause d'horaires faux.</p></article>
-        <article class="card dk" style="--bg:var(--rouge);--pat:repeating-linear-gradient(-45deg,var(--encre) 0 8px,var(--blanc) 8px 16px)"><p class="pb">«&nbsp;Je n'ai pas le temps&nbsp;»</p><p class="resume">Votre style, dessiné pour vous par une vraie graphiste. Puis chaque mois&nbsp;: des publications prêtes, une nouvelle sur Google, une réponse à chaque avis, et vos vrais chiffres.</p><p class="remplace">Fini le dimanche soir à chercher quoi publier.</p></article>
-        <article class="card dk prem" style="--bg:var(--encre);--pat:radial-gradient(circle,var(--encre) 0 4px,transparent 4.5px) 0 0/16px 16px,var(--fluo-citron)"><p class="pb">«&nbsp;Je veux tout remettre à zéro&nbsp;»</p><p class="resume">Votre image dessinée (logo, couleurs), un site relié à Google et à vos réseaux, puis un suivi qui tourne chaque mois.</p><p class="remplace">Un site qui vit avec vos réseaux, au lieu d'un site qui ne bouge plus.</p></article>
+        <article class="card " style="--bg:var(--soleil);--pat:conic-gradient(var(--encre) 25%,var(--blanc) 0 50%,var(--encre) 0 75%,var(--blanc) 0) 0 0/16px 16px"><img class="bon" src="personnages/marcel.webp" alt="" width="335" height="453" loading="lazy" decoding="async"><p class="pb">«&nbsp;On ne me trouve pas&nbsp;»</p><p class="resume">Quand on vous cherche sur Google, Instagram ou Facebook, on trouve les bons horaires, le bon numéro et les bonnes images. Partout pareil.</p><p class="remplace">Fini les clients qui trouvent porte close à cause d'horaires faux.</p></article>
+        <article class="card dk" style="--bg:var(--rouge);--pat:repeating-linear-gradient(-45deg,var(--encre) 0 8px,var(--blanc) 8px 16px)"><img class="bon" src="personnages/colette.webp" alt="" width="334" height="457" loading="lazy" decoding="async"><p class="pb">«&nbsp;Je n'ai pas le temps&nbsp;»</p><p class="resume">Votre style, dessiné pour vous par une vraie graphiste. Puis chaque mois&nbsp;: des publications prêtes, une nouvelle sur Google, une réponse à chaque avis, et vos vrais chiffres.</p><p class="remplace">Fini le dimanche soir à chercher quoi publier.</p></article>
+        <article class="card dk prem" style="--bg:var(--encre);--pat:radial-gradient(circle,var(--encre) 0 4px,transparent 4.5px) 0 0/16px 16px,var(--fluo-citron)"><img class="bon" src="personnages/albert.webp" alt="" width="331" height="395" loading="lazy" decoding="async"><p class="pb">«&nbsp;Je veux tout remettre à zéro&nbsp;»</p><p class="resume">Votre image dessinée (logo, couleurs), un site relié à Google et à vos réseaux, puis un suivi qui tourne chaque mois.</p><p class="remplace">Un site qui vit avec vos réseaux, au lieu d'un site qui ne bouge plus.</p></article>
       </div>
       <aside class="deja" aria-label="Vous avez déjà payé pour être vu">
         <h3 class="deja-t">Vous avez déjà payé pour être vu, et ça n'a pas servi&nbsp;?</h3>
@@ -1115,7 +1128,7 @@ body.menu-ouvert{overflow:hidden}
 
 <section class="bloc faq" id="questions" data-way="0.97,0.1 0.97,0.9">
     <div class="wrap">
-      <h2 class="big">Vos questions</h2>
+      <img class="bon" src="personnages/henri.webp" alt="" width="310" height="415" loading="lazy" decoding="async"><h2 class="big">Vos questions</h2>
       <details><summary>Je n'y connais rien. C'est grave&nbsp;?</summary><p>Pas du tout. C'est mon métier, pas le vôtre. J'explique tout simplement.</p></details>
       <details><summary>Ça me prend combien de temps&nbsp;?</summary><p>Un échange au départ, et quelques photos prises au téléphone. Ensuite, je vous propose, vous dites oui ou non.</p></details>
       <details><summary>Et votre image, votre logo&nbsp;?</summary><p>Oui. Je suis graphiste&nbsp;: je lis votre commerce comme une histoire, puis je lui donne une image claire et la même partout, de la vitrine à Google.</p></details>
@@ -1135,7 +1148,7 @@ body.menu-ouvert{overflow:hidden}
         <p>Racontez-moi votre commerce en quelques lignes, je vous réponds.</p>
         <ul class="rassure"><li>Sans engagement</li><li>Sans jargon</li></ul>
       </div>
-      <div class="diag-cta">
+      <div class="diag-cta"><img class="bon" src="personnages/ginette.webp" alt="" width="281" height="457" loading="lazy" decoding="async">
         <p class="dc-t">Dites-moi simplement&nbsp;:</p>
         <ul><li>Ce que vous faites, et où</li><li>Ce qui vous manque aujourd'hui</li><li>Ce que vous aimeriez qu'on voie de vous</li></ul>
         <a class="btn envoi" href="mailto:contact@falala.fr">J'écris à Fanny <span aria-hidden="true">→</span></a>
