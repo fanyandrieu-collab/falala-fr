@@ -899,6 +899,10 @@ body.menu-ouvert{overflow:hidden}
 .visages h2.big,.visages .face h3{text-transform:none}
 .visages{--bloc:var(--rose);--fleur:var(--soleil);background:var(--bloc)}
 .visages .face .ini svg{color:var(--fleur)!important}
+.visages .face.solo{margin-top:0}
+.visages h2.big{font-size:clamp(21px,2.6vw,36px)!important;margin:0}
+.visages .face h3{font-size:clamp(21px,2.6vw,36px);line-height:1.2;margin:6px 0 14px}
+.fa-nom{display:inline-block;background:var(--rouge);color:var(--blanc);padding:.04em .16em 0;margin-right:.05em;transform:rotate(-4deg)}
 </style>
 </head>
 <body>
@@ -1007,11 +1011,11 @@ body.menu-ouvert{overflow:hidden}
   
   <section class="visages" id="visages" data-way="0.975,0.1 0.975,0.9">
     <div class="wrap">
-      <h2 class="big">Une vraie personne, <br><span class="w">zéro jargon</span></h2>
       <article class="face solo">
         <div class="ini" style="color:var(--encre)"><svg style="color:var(--soleil)" aria-hidden="true"><use href="#s-flower"/></svg><img src="fanny.jpg" alt="Fanny, fondatrice de FALALA" width="480" height="480" loading="lazy"></div>
         <div>
-          <h3>Moi, c'est Fanny</h3>
+          <h2 class="big">Une vraie personne, <br><span class="w">zéro jargon</span></h2>
+          <h3 aria-label="Moi, c'est Fanny">Moi, c'est <span class="fa-nom">FA</span>nny</h3>
           <p>Pas d'agence, pas de grosse équipe. Derrière FALALA, il y a une seule personne : moi. J'ai créé FALALA pour que les petits commerces soient vus, sans y passer leurs soirées.</p>
           <p>J'ai pensé chaque étape pour qu'elle soit simple et rapide : des outils malins font le travail répétitif, et moi je veille à ce que tout soit juste, clair et à votre image.</p>
         </div>
