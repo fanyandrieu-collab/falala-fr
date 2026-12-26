@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mes projets · FALALA</title>
+<meta name="description" content="Identités visuelles, affiches et scénographies : les projets de Fanny, graphiste et créatrice de FALALA.">
+<link rel="canonical" href="https://falala.fr/galerie.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://falala.fr/galerie.html">
+<meta property="og:title" content="Mes projets · FALALA">
+<meta property="og:description" content="Identités visuelles, affiches et scénographies.">
+<meta property="og:image" content="https://falala.fr/image-partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#12201A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@700;900&display=swap">
+<script>try{const t=localStorage.getItem('fab-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/* ---------- base commune avec l'accueil ---------- */
+:root{
+  color-scheme: dark;
+  --nuit:#12201A; --nuit-2:#1B2D24; --papier:#EEE8E2; --encre:#101010; --blanc:#FFFFFF;
+  --rouge:#D7362C; --lilas:#C6A4F4; --indigo:#4A37E3; --orange:#FF6A2B; --soleil:#FFC21A; --vert:#1EA672; --rose:#F5A6BC; --fluo-rose:#FF3D9A; --fluo-citron:#DCFF2E;
+  --f-display:'Unbounded','Arial Black',system-ui,sans-serif;
+  --f-cond:'Unbounded','Arial Black',sans-serif;
+  --f-body:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bg:var(--nuit); --fg:var(--papier); --surface:var(--nuit-2); --clair:var(--papier); --stairs:var(--papier); --accent-txt:var(--lilas); --accent-2:var(--soleil); --fg-doux:#cfc9c2;
+  --gut:max(30px, env(safe-area-inset-left, 0px));
+  --gut-r:max(30px, env(safe-area-inset-right, 0px));
+}
+@media (min-width:700px){:root{--gut:max(48px, env(safe-area-inset-left, 0px));--gut-r:max(48px, env(safe-area-inset-right, 0px))}
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){ color-scheme:light; --bg:#F3EEE8; --fg:#12201A; --surface:#FFFFFF; --clair:#FFFFFF; --stairs:#F3EEE8; --accent-txt:#4A37E3; --accent-2:#D7362C; --fg-doux:#4d4a45; } }
+:root[data-theme="light"]{ color-scheme:light; --bg:#F3EEE8; --fg:#12201A; --surface:#FFFFFF; --clair:#FFFFFF; --stairs:#F3EEE8; --accent-txt:#4A37E3; --accent-2:#D7362C; --fg-doux:#4d4a45; }
+:root[data-theme="dark"]{ color-scheme:dark; --bg:#12201A; --fg:#EEE8E2; --surface:#1B2D24; --clair:#EEE8E2; --stairs:#EEE8E2; --accent-txt:#C6A4F4; --accent-2:#FFC21A; --fg-doux:#cfc9c2; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:18px;line-height:1.55;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opacity:.13;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--soleil);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1304px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut-r)}
+/* ---------- logo autocollant ---------- */
+.logo{display:inline-flex;align-items:center;text-decoration:none;font-family:var(--f-display);font-weight:900;text-transform:uppercase;line-height:1;font-size:var(--ls,22px);letter-spacing:-.01em;color:var(--fg)}
+.logo .fa{display:inline-block;background:var(--rouge);color:var(--blanc);padding:.14em .2em .1em;transform:rotate(-4deg);margin-right:.06em}
+.logo .bu{display:inline-block}
+.logo .star{width:.62em;height:.62em;margin-left:.14em;color:var(--soleil);align-self:flex-start;margin-top:-.05em}
+.tagline{margin:0;font-family:var(--f-cond);font-weight:400;font-size:24px;line-height:1.2;text-transform:uppercase;letter-spacing:.01em}
+.tagline mark{background:var(--lilas);color:var(--encre);padding:.04em .25em;margin:0 .1em}
+footer .logo{color:var(--blanc)}
+footer .logo .fa{background:var(--encre)}
+
+/* ---------- en-tête ---------- */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+header nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:500}
+header nav a{text-decoration:none}
+header nav a:hover{color:var(--soleil)}
+.btn{display:inline-flex;align-items:center;gap:.5em;background:var(--soleil);color:var(--encre);text-decoration:none;font-weight:700;font-size:16px;padding:14px 24px;border-radius:999px;border:0;cursor:pointer;font-family:var(--f-body);transition:transform .2s,box-shadow .2s;box-shadow:0 0 0 0 var(--rouge)}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 0 var(--rouge)}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 2px var(--fg)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--fg),4px 4px 0 0 var(--lilas)}
+.btn.small{padding:10px 18px;font-size:14px}
+@media (max-width:860px){header nav a:not(.btn){display:none}}
+.mode{width:42px;height:42px;flex:none;border-radius:50%;border:2px solid var(--fg);background:transparent;color:var(--fg);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .3s}
+.mode svg{width:20px;height:20px}
+.mode:hover{transform:rotate(45deg)}
+header .btn.small{white-space:nowrap}
+header .m-show{display:none}
+@media (max-width:440px){header nav{gap:7px}header .btn.small{font-size:13px;padding:9px 12px}header .m-hide{display:none}header .m-show{display:inline}.logo{font-size:16px!important}.mode{width:34px;height:34px}header.top .wrap{padding-left:16px;padding-right:16px}}
+
+.big{font-family:var(--f-cond);font-weight:400;font-size:clamp(46px,8.6vw,132px);line-height:.92;text-transform:uppercase;margin:0;text-wrap:balance}
+.big .w{font-family:var(--f-display);font-weight:900;font-size:.72em}
+.nav-offres{font:700 15px var(--f-body);color:var(--fg);text-decoration:none;padding:0 6px;white-space:nowrap}
+.nav-offres:hover,.nav-offres[aria-current]{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:600px){.nav-offres{display:none}}
+#menu .m-liste{list-style:none;margin:0 auto;padding:28px 0 20px;display:grid;gap:4px;max-width:720px}
+#menu .m-liste a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--papier) 18%,transparent);text-decoration:none;color:inherit}
+#menu .m-liste b{font-family:var(--f-display);font-weight:900;font-size:clamp(22px,3vw,32px);line-height:1.1}
+#menu .m-liste .q{font-size:15px;opacity:.8;text-align:right}
+.menu-btn{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 16px 0 14px;border-radius:999px;border:2px solid var(--fg);background:transparent;color:var(--fg);font:700 15px var(--f-body);cursor:pointer}
+.menu-btn i{display:grid;gap:4px}.menu-btn i b{display:block;width:16px;height:2px;background:currentColor;border-radius:2px}
+.menu-btn:hover{background:var(--fg);color:var(--bg)}
+@media (max-width:440px){.menu-btn{height:34px;padding:0 10px;gap:0}.menu-btn span{display:none}header #mode{display:none}}
+#menu{position:fixed;inset:0;z-index:200;background:var(--nuit);color:var(--papier);overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#menu.open{opacity:1;visibility:visible}
+body.menu-ouvert{overflow:hidden}
+#menu .m-top{display:flex;align-items:center;justify-content:space-between;padding-block:14px}
+#menu .m-close{width:42px;height:42px;border-radius:50%;border:2px solid var(--papier);background:transparent;color:var(--papier);font-size:22px;line-height:1;cursor:pointer}
+#menu .m-close:hover{background:var(--papier);color:var(--nuit)}
+#menu li a:hover b{color:var(--soleil)}
+.mt{position:relative;overflow:hidden;aspect-ratio:1;background:var(--blanc)}
+.mt svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mt-rayures{background:repeating-linear-gradient(90deg,var(--encre) 0 12px,var(--blanc) 12px 24px)}
+.mt-lignes{background:repeating-linear-gradient(0deg,var(--encre) 0 10px,var(--blanc) 10px 20px)}
+.mt-diag{background:repeating-linear-gradient(-45deg,var(--encre) 0 10px,var(--blanc) 10px 20px)}
+.mt-damier{background:conic-gradient(var(--encre) 25%,var(--blanc) 0 50%,var(--encre) 0 75%,var(--blanc) 0) 0 0/28px 28px}
+.mt-losanges{background-color:var(--blanc);background-image:linear-gradient(135deg,var(--encre) 25%,transparent 25%),linear-gradient(225deg,var(--encre) 25%,transparent 25%),linear-gradient(315deg,var(--encre) 25%,transparent 25%),linear-gradient(45deg,var(--encre) 25%,transparent 25%);background-size:30px 30px;background-position:-15px 0,-15px 0,0 0,0 0}
+.mt-pois{background:radial-gradient(circle,var(--encre) 0 7px,transparent 7.5px) 0 0/26px 26px,var(--fluo-citron)}
+.mt-confettis{background:radial-gradient(circle,var(--rouge) 0 8px,transparent 8.5px) 0 0/48px 48px,radial-gradient(circle,var(--indigo) 0 8px,transparent 8.5px) 24px 24px/48px 48px,radial-gradient(circle,var(--soleil) 0 8px,transparent 8.5px) 24px 0/48px 48px,var(--vert)}
+.mt-cible{background:repeating-radial-gradient(circle at 50% 50%,var(--rouge) 0 12px,var(--blanc) 12px 20px,var(--soleil) 20px 32px,var(--encre) 32px 40px,var(--indigo) 40px 52px,var(--fluo-rose) 52px 60px)}
+.mt-arc{background:radial-gradient(circle at 0 100%,var(--soleil) 0 18%,var(--blanc) 0 27%,var(--vert) 0 40%,var(--orange) 0 53%,var(--rouge) 0 66%,var(--indigo) 0 79%,var(--lilas) 0)}
+.mt-bandes{background:linear-gradient(90deg,var(--lilas) 0 16.6%,var(--rouge) 0 33.3%,var(--vert) 0 50%,var(--soleil) 0 66.6%,var(--orange) 0 83.3%,var(--fluo-rose) 0)}
+.mt-oeil{background:var(--soleil)}
+.mt-fanions{background:var(--blanc)}
+.mt-blob{background:var(--indigo)}
+.mt-etoile{background:var(--encre)}
+.diag-cta{background:var(--blanc);color:var(--encre);border:2px solid var(--encre);border-radius:24px;box-shadow:4px 4px 0 var(--encre);padding:clamp(22px,3vw,36px);display:grid;gap:14px;align-content:start}
+.diag-cta .dc-t{margin:0;font-family:var(--f-display);font-weight:900;font-size:clamp(20px,2vw,26px);line-height:1.15}
+.diag-cta ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:17px}
+.diag-cta .btn{justify-self:start}
+.diag-cta .dc-m{margin:0;font-size:15px}
+.diag{position:relative;overflow:hidden;background:var(--soleil);color:var(--encre);padding-block:clamp(64px,7vw,100px)}
+.diag .wrap{position:relative;z-index:45;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.diag .l{min-width:0}
+.diag .l .big{font-size:clamp(56px,8vw,120px);line-height:.86}
+.diag .l .big .w{display:block;line-height:1}
+.diag .l p{font-size:21px;margin:24px 0 0;max-width:26em}
+.btn.envoi{justify-content:center;font-size:20px;padding:20px 28px;background:var(--rouge);color:var(--blanc);border:2px solid var(--encre);box-shadow:3px 3px 0 var(--encre)}
+.btn.envoi:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--encre)}
+footer{background:var(--rouge);color:var(--blanc);padding-block:72px calc(56px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;align-items:flex-end}
+footer p{margin:0}
+footer .note{font-size:13px;opacity:.85}
+body{margin:0}img{max-width:100%}
+@media (max-width:560px){#menu .m-liste .q{display:none}}
+@media (max-width:860px) and (min-width:601px){header nav a.nav-offres{display:inline}}
+
+/* ---------- galerie ---------- */
+section{scroll-margin-top:130px}
+.g-hero{position:relative;overflow:hidden;padding-block:56px 34px}.g-hero .wrap{position:relative;z-index:2}
+.g-hero h1{font-family:var(--f-display);font-weight:900;font-size:clamp(38px,9.4vw,142px);line-height:.98;text-transform:uppercase;letter-spacing:-.02em;margin:0}
+.g-hero h1 .blk{display:inline-block;background:var(--rouge);color:var(--blanc);padding:.05em .14em 0;transform:rotate(-3deg)}
+.g-hero p{margin:26px 0 0;font-size:clamp(18px,1.8vw,23px);line-height:1.45;max-width:34em}
+.g-hero .deco{position:absolute;pointer-events:none;z-index:1}
+.d1{right:max(24px,calc(50vw - 620px));top:44px;width:min(17vw,210px);height:min(17vw,210px);transform:rotate(8deg)}
+.d2{right:max(200px,calc(50vw - 400px));bottom:26px;width:min(8vw,92px);height:min(8vw,92px);color:var(--lilas)}
+.filtres{position:sticky;top:calc(71px + env(safe-area-inset-top,0px));z-index:48;background:var(--bg);border-block:2px solid var(--fg)}
+.filtres .wrap{display:flex;gap:10px;padding-block:12px;overflow-x:auto;scrollbar-width:none}
+.filtres .wrap::-webkit-scrollbar{display:none}
+.filtres button{flex:none;font:700 16px/1 var(--f-body);padding:12px 18px;border-radius:999px;border:2px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer}
+.filtres button:hover{background:color-mix(in srgb,var(--fg) 12%,transparent)}
+.filtres button[aria-pressed=true]{background:var(--c);color:var(--encre);border-color:var(--encre);box-shadow:3px 3px 0 var(--fg)}
+.filtres button[data-f=scenographie][aria-pressed=true]{color:var(--blanc)}
+.bloc-g{padding-block:clamp(56px,7vw,96px)}
+.bloc-g[hidden]{display:none}
+.bloc-g .big{font-size:clamp(28px,4.6vw,66px)}
+.bloc-g .intro{margin:20px 0 0;font-size:clamp(17px,1.6vw,21px);max-width:36em}
+.v{display:block;padding:0;border:2px solid var(--encre);border-radius:16px;overflow:hidden;background:var(--encre);box-shadow:4px 4px 0 var(--encre);cursor:zoom-in;transition:transform .2s,box-shadow .2s;min-width:0}
+.v img{display:block;width:100%;height:100%;object-fit:cover}
+.v:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:8px 8px 0 var(--encre)}
+/* dossiers : pliés, une vignette ; ouverts, toute la largeur */
+.grille{display:grid;grid-auto-flow:dense;gap:26px 20px;margin-top:clamp(28px,3.4vw,46px)}
+.dos{min-width:0}
+.dos summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 10px;align-items:start}
+.dos summary::-webkit-details-marker{display:none}
+.vig{grid-column:1/-1;position:relative;display:block;overflow:hidden;border-radius:14px;border:1.5px solid var(--encre);background:var(--c)}
+.plus{position:absolute;right:12px;bottom:12px;width:54px;height:54px;border-radius:50%;background:var(--soleil);border:2.5px solid var(--encre);box-shadow:3px 3px 0 var(--encre);transition:transform .25s}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:24px;height:5px;border-radius:2px;background:var(--encre);transform:translate(-50%,-50%)}
+.plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.dos summary:hover .plus{transform:rotate(90deg) scale(1.08)}
+.vig img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.dos summary:hover .vig img{transform:scale(1.04)}
+.nom b{display:block;font-family:var(--f-display);font-weight:700;font-size:16px;line-height:1.25;overflow-wrap:break-word}
+.nom small{display:block;font-size:14.5px;line-height:1.35;opacity:.8;margin-top:3px}
+.pm{display:none;width:36px;height:36px;border:2px solid currentColor;border-radius:50%;position:relative;transform:rotate(45deg)}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2.5px;background:currentColor;transform:translate(-50%,-50%)}
+.pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.dos.dos[open]{grid-column:1/-1;border:1.5px solid var(--encre);border-radius:18px;background:var(--fond,var(--blanc));color:var(--encre);padding:18px 22px 24px;scroll-margin-top:150px}
+.dos[open] .vig{display:none}.dos[open] .pm{display:block}.dos[open] .nom b{font-size:19px}
+.mot{margin:10px 0 0;font-size:16.5px;line-height:1.45;max-width:42em}
+.rang{display:flex;gap:14px;margin-top:18px;align-items:flex-start}
+.rang .v{flex:var(--r) 1 0;border:0;border-radius:8px;box-shadow:none}.rang .v:hover{transform:translateY(-4px);box-shadow:0 8px 18px rgba(16,16,16,.28)}
+.rang .v img{height:auto}
+/* identités : un mockup par marque */
+#identites{background:var(--lilas);color:var(--encre)}
+#identites .grille{grid-template-columns:repeat(3,minmax(0,1fr))}
+.id .vig{aspect-ratio:4/3}
+.id .rang .v img{height:100%}
+/* affiches : une mosaïque par famille de couleur, le dernier carreau ouvre */
+#affiches{background:var(--bg);color:var(--fg)}
+#affiches .grille{grid-template-columns:repeat(6,minmax(0,1fr))}
+.af{grid-column:span 2}.af:nth-child(-n+2){grid-column:span 3}
+.af .vig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;border:0}
+.af .vig img{aspect-ratio:5/7;border-radius:6px}.af summary .nom{display:none}.af[open] summary .nom{display:block}
+.ouvre{display:grid;place-content:center;justify-items:center;gap:14px;color:var(--encre)}.af.nuit .ouvre{color:var(--papier)}
+.ouvre .plus{position:relative;right:auto;bottom:auto;width:clamp(56px,5.6vw,84px);height:clamp(56px,5.6vw,84px)}.ouvre .plus::before,.ouvre .plus::after{width:44%;height:7px}
+.ouvre em{font:700 clamp(13px,1.15vw,17px)/1.1 var(--f-body);text-align:center}
+.af[open]{--fond:var(--c)}.af.nuit[open]{color:var(--papier)}
+/* scénographie : la nuit, dans les deux modes */
+#scenographie{background:var(--nuit);color:var(--papier)}
+#scenographie .big .w{color:var(--soleil)}
+#scenographie .grille{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sc .vig{aspect-ratio:3/2;border-color:transparent}.sc.gr{grid-column:span 2}.sc.gr .vig{aspect-ratio:16/9}
+.dos.sc[open]{--fond:var(--nuit-2);color:var(--papier);border-color:var(--c)}.dos.sc[open] .pm{color:var(--c)}
+.sc .rang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.sc .rang.r2,.sc .rang.r4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sc .rang .v{aspect-ratio:16/9}.sc .rang .v img{height:100%}
+/* agrandissement */
+.zoom{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;background:rgba(10,16,13,.95);color:var(--papier);overflow:hidden}
+.zoom[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.zoom .z-img{min-height:0;display:grid;place-items:center;padding:22px clamp(12px,7vw,96px) 8px}
+.zoom img{display:block;max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:8px}
+.zoom .z-bas{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));text-align:center}
+.zoom p{margin:0;line-height:1.3;min-width:0}.zoom p b{display:block;font-family:var(--f-display);font-weight:900;font-size:17px}.zoom p span{font-size:15px}
+.zoom button{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--encre);background:var(--soleil);color:var(--encre);font:900 21px/1 var(--f-body);cursor:pointer}
+.zoom .z-x{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top,0px));background:var(--rouge);color:var(--blanc);z-index:2}
+@media (max-width:1000px){#affiches .grille,#scenographie .grille{grid-template-columns:repeat(2,minmax(0,1fr))}.af,.af:nth-child(-n+2){grid-column:auto}.af:first-child{grid-column:1/-1}}
+@media (max-width:760px){
+  .g-hero{padding-block:34px 28px}.d2{display:none}.d1{top:auto;bottom:22px;right:16px;width:84px;height:84px}.g-hero p{padding-right:76px}
+  .filtres{top:calc(63px + env(safe-area-inset-top,0px))}.filtres button{font-size:15px;padding:11px 15px}
+  .grille{gap:22px 14px}#identites .grille,#affiches .grille{grid-template-columns:minmax(0,1fr)}.id .nom b{font-size:17px}
+  .sc .plus{width:40px;height:40px;right:8px;bottom:8px}.sc .plus::before,.sc .plus::after{width:18px;height:4px}
+  .nom b{font-size:14px}.nom small{font-size:13.5px}
+  .dos[open]{padding:16px 14px 18px}.dos[open] .nom b{font-size:17px}
+  .rang{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sc .rang,.sc .rang.r2,.sc .rang.r4{grid-template-columns:minmax(0,1fr)}
+  .diag .wrap{grid-template-columns:minmax(0,1fr)}
+  .zoom .z-img{padding:74px 10px 8px}
+}
+@media (prefers-reduced-motion:reduce){.v,.v:hover{transition:none;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="s-burst" viewBox="0 0 100 100"><polygon fill="currentColor" points="50.0,1.0 57.6,16.9 71.3,5.9 71.2,23.4 88.3,19.4 80.6,35.2 97.8,39.1 84.0,50.0 97.8,60.9 80.6,64.8 88.3,80.6 71.2,76.6 71.3,94.1 57.6,83.1 50.0,99.0 42.4,83.1 28.7,94.1 28.8,76.6 11.7,80.6 19.4,64.8 2.2,60.9 16.0,50.0 2.2,39.1 19.4,35.2 11.7,19.4 28.8,23.4 28.7,5.9 42.4,16.9"/></symbol>
+    <symbol id="s-eye" viewBox="0 0 100 100"><path fill="var(--c1,currentColor)" d="M2 50 Q50 -6 98 50 Q50 106 2 50Z"/><circle cx="50" cy="50" r="22" fill="var(--c2,#4A37E3)"/><circle cx="50" cy="50" r="10" fill="#101010"/><circle cx="57" cy="43" r="5" fill="#fff"/></symbol>
+    <symbol id="s-arc" viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="24" d="M22 0 V54 A28 28 0 0 0 78 54 V0"/></symbol>
+    <symbol id="s-squig" viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" d="M6 62 L22 38 L38 62 L54 38 L70 62 L86 38"/></symbol>
+    <symbol id="s-spark" viewBox="0 0 100 100"><path fill="currentColor" d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0Z"/></symbol>
+    <symbol id="s-cross" viewBox="0 0 100 100"><path fill="currentColor" d="M38 6h24v32h32v24H62v32H38V62H6V38h32z" transform="rotate(45 50 50)"/></symbol>
+    <symbol id="s-arrow" viewBox="0 0 140 100"><path fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" d="M8 50 H124 M92 18 L126 50 L92 82"/></symbol>
+    <symbol id="s-sun" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="50" cy="50" r="22"/><g stroke="currentColor" stroke-width="9" stroke-linecap="round"><path d="M50 4v14M50 82v14M4 50h14M82 50h14M17.5 17.5l10 10M72.5 72.5l10 10M17.5 82.5l10-10M72.5 27.5l10-10"/></g></g></symbol>
+    <symbol id="s-flower" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="50" cy="27" r="24"/><circle cx="50" cy="73" r="24"/><circle cx="27" cy="50" r="24"/><circle cx="73" cy="50" r="24"/></g></symbol>
+    <symbol id="s-moon" viewBox="0 0 100 100"><path fill="currentColor" d="M64 6 A46 46 0 1 0 94 70 A36 36 0 1 1 64 6Z"/></symbol>
+    <symbol id="s-star5" viewBox="0 0 100 100"><polygon fill="currentColor" points="50,4 61.8,36 96,37.6 69.1,58.6 78.5,91.4 50,72.4 21.5,91.4 30.9,58.6 4,37.6 38.2,36"/></symbol>
+    <symbol id="s-mascot" viewBox="0 0 100 100"><polygon fill="#FFC21A" stroke="#101010" stroke-width="3.5" stroke-linejoin="round" points="50.0,2.0 57.8,21.0 74.0,8.4 71.2,28.8 91.6,26.0 79.0,42.2 98.0,50.0 79.0,57.8 91.6,74.0 71.2,71.2 74.0,91.6 57.8,79.0 50.0,98.0 42.2,79.0 26.0,91.6 28.8,71.2 8.4,74.0 21.0,57.8 2.0,50.0 21.0,42.2 8.4,26.0 28.8,28.8 26.0,8.4 42.2,21.0"/><circle cx="50" cy="50" r="22" fill="#fff" stroke="#101010" stroke-width="3.5"/><circle cx="50" cy="50" r="12" fill="#D7362C"/><circle cx="50" cy="50" r="5.5" fill="#101010"/><circle cx="55" cy="45" r="3" fill="#fff"/></symbol>
+  </defs>
+</svg>
+
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="FALALA, accueil" style="--ls:23px">
+      <span class="fa">FA</span><span class="bu">LALA</span><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star5"/></svg>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a class="nav-offres" href="index.html#visages">Qui suis-je</a>
+      <a class="nav-offres" href="galerie.html" aria-current="page">Mes projets</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Menu</span></button>
+      <button class="mode" id="mode" type="button" aria-label="Passer en mode clair"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg></button>
+      <a class="btn small" href="#contact">Me contacter</a>
+    </nav>
+  </div>
+</header>
+
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="wrap m-top">
+    <a class="logo" href="index.html" aria-label="FALALA, accueil" style="--ls:23px;color:var(--papier)"><span class="fa">FA</span><span class="bu">LALA</span><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star5"/></svg></a>
+    <button class="m-close" id="menu-close" type="button" aria-label="Fermer le menu">✕</button>
+  </div>
+  <div class="wrap">
+    <ul class="m-liste">
+      <li><a href="index.html#visages"><b>Qui suis-je</b><span class="q">Moi, c’est Fanny</span></a></li>
+      <li><a href="index.html#parcours"><b>Mon parcours</b><span class="q">De la scénographie aux réseaux</span></a></li>
+      <li><a href="galerie.html"><b>Mes projets</b><span class="q">Identités, affiches, décors</span></a></li>
+      <li><a href="index.html#offres"><b>Ce que je fais</b><span class="q">Un problème, une solution</span></a></li>
+      <li><a href="index.html#questions"><b>Vos questions</b><span class="q">Temps, image, visuels</span></a></li>
+      <li><a href="index.html#diagnostic"><b>Me contacter</b><span class="q">contact@falala.fr</span></a></li>
+    </ul>
+  </div>
+  
+</div>
+
+
+<main id="top">
+  <section class="g-hero">
+    <svg class="deco d1" aria-hidden="true"><use href="#s-mascot"/></svg><svg class="deco d2" aria-hidden="true"><use href="#s-flower"/></svg>
+    <div class="wrap">
+      <h1>Mes<br><span class="blk">projets</span></h1>
+      <p>Des logos, des affiches, des décors. Pour des lieux où l’on mange, où l’on danse, et pour des commerçants qui veulent qu’on les voie. Touchez un dossier pour l’ouvrir.</p>
+    </div>
+  </section>
+
+  <div class="filtres" role="group" aria-label="Choisir un type de projet">
+    <div class="wrap">
+      <button type="button" data-f="tout" aria-pressed="true" style="--c:var(--rose)">Tout</button>
+      <button type="button" data-f="identites" aria-pressed="false" style="--c:var(--lilas)">Identités visuelles</button>
+      <button type="button" data-f="affiches" aria-pressed="false" style="--c:var(--soleil)">Affiches</button>
+      <button type="button" data-f="scenographie" aria-pressed="false" style="--c:var(--rouge)">Scénographie</button>
+    </div>
+  </div>
+
+  <section class="bloc-g" id="identites">
+    <div class="wrap">
+      <h2 class="big">Identités<br><span class="w">visuelles</span></h2>
+      <p class="intro">Un logo, des couleurs, et la même image partout : sur le sac, sur l’affiche, sur le téléphone.</p>
+      <div class="grille">
+      <details class="dos id" style="--c:#C98F52">
+        <summary><span class="vig"><img src="galerie/mk_malvern-p.webp" width="720" height="540" alt="" loading="lazy"><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>Le Malvern</b><small>Discothèque, Arzon</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">Un logo rond qui se reconnaît de loin : sur un sac, un T-shirt, une photo de profil. Et un feed où chaque soirée a son affiche.</p><div class="rang r3"><button class="v " type="button" style="--r:1.333" data-g="mk_malvern" data-t="Le Malvern, sac, profil et feed" data-s="Mise en situation"><img src="galerie/mk_malvern-p.webp" width="720" height="540" alt="Le Malvern, sac, profil et feed, Mise en situation" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.500" data-g="mk_malvern_sac" data-t="Le Malvern, sac et autocollant" data-s="Mise en situation"><img src="galerie/mk_malvern_sac-p.webp" width="720" height="480" alt="Le Malvern, sac et autocollant, Mise en situation" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.500" data-g="mk_malvern_tee" data-t="Le Malvern, T-shirts" data-s="Mise en situation"><img src="galerie/mk_malvern_tee-p.webp" width="720" height="480" alt="Le Malvern, T-shirts, Mise en situation" loading=lazy decoding="async"></button></div></div>
+      </details>
+      <details class="dos id" style="--c:#1B5A8C">
+        <summary><span class="vig"><img src="galerie/mk_ucaa-p.webp" width="720" height="540" alt="" loading="lazy"><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>UCAA</b><small>Commerçants et artisans d’Arzon</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">Un logo tout rond, un motif qui rappelle les vagues, et des objets à emporter partout.</p><div class="rang r3"><button class="v " type="button" style="--r:1.333" data-g="mk_ucaa" data-t="UCAA, sac, profil et feed" data-s="Mise en situation"><img src="galerie/mk_ucaa-p.webp" width="720" height="540" alt="UCAA, sac, profil et feed, Mise en situation" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.500" data-g="mk_ucaa_cles" data-t="UCAA, porte-clés" data-s="Mise en situation"><img src="galerie/mk_ucaa_cles-p.webp" width="720" height="480" alt="UCAA, porte-clés, Mise en situation" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.500" data-g="mk_ucaa_stick" data-t="UCAA, autocollants" data-s="Mise en situation"><img src="galerie/mk_ucaa_stick-p.webp" width="720" height="480" alt="UCAA, autocollants, Mise en situation" loading=lazy decoding="async"></button></div></div>
+      </details>
+      <details class="dos id" style="--c:#FFDE00">
+        <summary><span class="vig"><img src="galerie/mk_marcellin-p.webp" width="720" height="540" alt="" loading="lazy"><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>Le Marcellin</b><small>Bar de nuit, port du Crouesty</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">Des lettres qui dansent et des couleurs franches, de l’affiche au dessous de verre.</p><div class="rang r3"><button class="v " type="button" style="--r:1.333" data-g="mk_marcellin" data-t="Le Marcellin, affiche, profil et feed" data-s="Mise en situation"><img src="galerie/mk_marcellin-p.webp" width="720" height="540" alt="Le Marcellin, affiche, profil et feed, Mise en situation" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.333" data-g="mk_marcellin_rue" data-t="Le Marcellin, l’affiche dans la rue" data-s="Mise en situation"><img src="galerie/mk_marcellin_rue-p.webp" width="720" height="540" alt="Le Marcellin, l’affiche dans la rue, Mise en situation" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.500" data-g="mk_marcellin_bock" data-t="Le Marcellin, dessous de verre" data-s="Mise en situation"><img src="galerie/mk_marcellin_bock-p.webp" width="720" height="480" alt="Le Marcellin, dessous de verre, Mise en situation" loading=lazy decoding="async"></button></div></div>
+      </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc-g" id="affiches">
+    <div class="wrap">
+      <h2 class="big">Affiches</h2>
+      <p class="intro">Rangées par couleur. Le gros + les ouvre toutes en grand.</p>
+      <div class="grille">
+      <details class="dos af" style="--c:#F5A6BC">
+        <summary aria-label="Voir les 6 affiches : Été 2026, Été 2025, Les Défilés du Crouesty, Les 30 ans du Marcellin, Teen’s Party, MAMA"><span class="vig"><img src="galerie/m15-p.webp" width="720" height="891" alt="" loading="lazy"><img src="galerie/m2-p.webp" width="720" height="1014" alt="" loading="lazy"><img src="galerie/u3-p.webp" width="720" height="900" alt="" loading="lazy"><img src="galerie/b6-p.webp" width="720" height="1019" alt="" loading="lazy"><img src="galerie/m9-p.webp" width="720" height="1019" alt="" loading="lazy"><span class="ouvre" aria-hidden="true"><i class="plus"></i><em>6 affiches</em></span></span><span class="nom"><b>6 affiches</b><small>Touchez pour agrandir</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><div class="rang r6"><button class="v " type="button" style="--r:0.808" data-g="m15" data-t="Été 2026" data-s="Le Malvern"><img src="galerie/m15-p.webp" width="720" height="891" alt="Été 2026, Le Malvern" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.710" data-g="m2" data-t="Été 2025" data-s="Le Malvern"><img src="galerie/m2-p.webp" width="720" height="1014" alt="Été 2025, Le Malvern" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.800" data-g="u3" data-t="Les Défilés du Crouesty" data-s="UCAA"><img src="galerie/u3-p.webp" width="720" height="900" alt="Les Défilés du Crouesty, UCAA" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.707" data-g="b6" data-t="Les 30 ans du Marcellin" data-s="Le Marcellin"><img src="galerie/b6-p.webp" width="720" height="1019" alt="Les 30 ans du Marcellin, Le Marcellin" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.707" data-g="m9" data-t="Teen’s Party" data-s="Le Malvern"><img src="galerie/m9-p.webp" width="720" height="1019" alt="Teen’s Party, Le Malvern" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.714" data-g="m5" data-t="MAMA" data-s="Soirée au Malvern"><img src="galerie/m5-p.webp" width="720" height="1009" alt="MAMA, Soirée au Malvern" loading=lazy decoding="async"></button></div></div>
+      </details>
+      <details class="dos af" style="--c:#FFC21A">
+        <summary aria-label="Voir les 6 affiches : La fiesta, Les Après-midis dansants, Nouvel an 2024, Spring Braises, Les 33 ans du Malvern, La saison 2024"><span class="vig"><img src="galerie/b2-p.webp" width="720" height="1009" alt="" loading="lazy"><img src="galerie/m6-p.webp" width="720" height="1009" alt="" loading="lazy"><img src="galerie/b8-p.webp" width="720" height="1019" alt="" loading="lazy"><img src="galerie/s1-p.webp" width="619" height="1100" alt="" loading="lazy"><img src="galerie/m4-p.webp" width="720" height="1019" alt="" loading="lazy"><span class="ouvre" aria-hidden="true"><i class="plus"></i><em>6 affiches</em></span></span><span class="nom"><b>6 affiches</b><small>Touchez pour agrandir</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><div class="rang r6"><button class="v " type="button" style="--r:0.714" data-g="b2" data-t="La fiesta" data-s="Le Marcellin"><img src="galerie/b2-p.webp" width="720" height="1009" alt="La fiesta, Le Marcellin" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.714" data-g="m6" data-t="Les Après-midis dansants" data-s="Le Malvern"><img src="galerie/m6-p.webp" width="720" height="1009" alt="Les Après-midis dansants, Le Malvern" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.707" data-g="b8" data-t="Nouvel an 2024" data-s="Le Marcellin"><img src="galerie/b8-p.webp" width="720" height="1019" alt="Nouvel an 2024, Le Marcellin" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.563" data-g="s1" data-t="Spring Braises" data-s="Braises Sonores"><img src="galerie/s1-p.webp" width="619" height="1100" alt="Spring Braises, Braises Sonores" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.707" data-g="m4" data-t="Les 33 ans du Malvern" data-s="Le Malvern"><img src="galerie/m4-p.webp" width="720" height="1019" alt="Les 33 ans du Malvern, Le Malvern" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.800" data-g="p1" data-t="La saison 2024" data-s="Le Petit Port’Na, affiche"><img src="galerie/p1-p.webp" width="720" height="900" alt="La saison 2024, Le Petit Port’Na, affiche" loading=lazy decoding="async"></button></div></div>
+      </details>
+      <details class="dos af" style="--c:#8FC9E8">
+        <summary aria-label="Voir les 5 affiches : Les Lundis du Crouesty, Fun Park, Les Jours Fous, Faites la fête, Unity, édition hiver"><span class="vig"><img src="galerie/u5-p.webp" width="720" height="1018" alt="" loading="lazy"><img src="galerie/m8-p.webp" width="720" height="1008" alt="" loading="lazy"><img src="galerie/u4-p.webp" width="619" height="1100" alt="" loading="lazy"><img src="galerie/b3-p.webp" width="720" height="967" alt="" loading="lazy"><img src="galerie/m14-p.webp" width="720" height="900" alt="" loading="lazy"><span class="ouvre" aria-hidden="true"><i class="plus"></i><em>5 affiches</em></span></span><span class="nom"><b>5 affiches</b><small>Touchez pour agrandir</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><div class="rang r5"><button class="v " type="button" style="--r:0.707" data-g="u5" data-t="Les Lundis du Crouesty" data-s="UCAA"><img src="galerie/u5-p.webp" width="720" height="1018" alt="Les Lundis du Crouesty, UCAA" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.714" data-g="m8" data-t="Fun Park" data-s="Le Malvern"><img src="galerie/m8-p.webp" width="720" height="1008" alt="Fun Park, Le Malvern" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.563" data-g="u4" data-t="Les Jours Fous" data-s="UCAA"><img src="galerie/u4-p.webp" width="619" height="1100" alt="Les Jours Fous, UCAA" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.745" data-g="b3" data-t="Faites la fête" data-s="Le Marcellin"><img src="galerie/b3-p.webp" width="720" height="967" alt="Faites la fête, Le Marcellin" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.800" data-g="m14" data-t="Unity, édition hiver" data-s="Le Malvern"><img src="galerie/m14-p.webp" width="720" height="900" alt="Unity, édition hiver, Le Malvern" loading=lazy decoding="async"></button></div></div>
+      </details>
+      <details class="dos af" style="--c:#C6A4F4">
+        <summary aria-label="Voir les 6 affiches : Les Nuits années 80-90, Halloween, la boom des petits vampires, Le Marché Nocturne, Été 2024, Carnaval d’Arzon, Halloween"><span class="vig"><img src="galerie/b7-p.webp" width="720" height="1018" alt="" loading="lazy"><img src="galerie/m10-p.webp" width="613" height="860" alt="" loading="lazy"><img src="galerie/u2-p.webp" width="720" height="900" alt="" loading="lazy"><img src="galerie/b5-p.webp" width="720" height="989" alt="" loading="lazy"><img src="galerie/m7-p.webp" width="720" height="1017" alt="" loading="lazy"><span class="ouvre" aria-hidden="true"><i class="plus"></i><em>6 affiches</em></span></span><span class="nom"><b>6 affiches</b><small>Touchez pour agrandir</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><div class="rang r6"><button class="v " type="button" style="--r:0.707" data-g="b7" data-t="Les Nuits années 80-90" data-s="Le Marcellin"><img src="galerie/b7-p.webp" width="720" height="1018" alt="Les Nuits années 80-90, Le Marcellin" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.713" data-g="m10" data-t="Halloween, la boom des petits vampires" data-s="Le Malvern"><img src="galerie/m10-p.webp" width="613" height="860" alt="Halloween, la boom des petits vampires, Le Malvern" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.800" data-g="u2" data-t="Le Marché Nocturne" data-s="UCAA"><img src="galerie/u2-p.webp" width="720" height="900" alt="Le Marché Nocturne, UCAA" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.728" data-g="b5" data-t="Été 2024" data-s="Le Marcellin"><img src="galerie/b5-p.webp" width="720" height="989" alt="Été 2024, Le Marcellin" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.708" data-g="m7" data-t="Carnaval d’Arzon" data-s="Le Malvern"><img src="galerie/m7-p.webp" width="720" height="1017" alt="Carnaval d’Arzon, Le Malvern" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.707" data-g="m11" data-t="Halloween" data-s="Le Malvern"><img src="galerie/m11-p.webp" width="720" height="1019" alt="Halloween, Le Malvern" loading=lazy decoding="async"></button></div></div>
+      </details>
+      <details class="dos af nuit" style="--c:#2A2A2A">
+        <summary aria-label="Voir les 6 affiches : Réveillon 2027, Tous les samedis, Les 30 ans du Malvern, La Fête, Summer 2022, L’Apéro du Malvern"><span class="vig"><img src="galerie/b1-p.webp" width="720" height="960" alt="" loading="lazy"><img src="galerie/m1-p.webp" width="720" height="1018" alt="" loading="lazy"><img src="galerie/m3-p.webp" width="720" height="1017" alt="" loading="lazy"><img src="galerie/b4-p.webp" width="720" height="1008" alt="" loading="lazy"><img src="galerie/m12-p.webp" width="720" height="1008" alt="" loading="lazy"><span class="ouvre" aria-hidden="true"><i class="plus"></i><em>6 affiches</em></span></span><span class="nom"><b>6 affiches</b><small>Touchez pour agrandir</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><div class="rang r6"><button class="v " type="button" style="--r:0.750" data-g="b1" data-t="Réveillon 2027" data-s="Le Marcellin"><img src="galerie/b1-p.webp" width="720" height="960" alt="Réveillon 2027, Le Marcellin" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.707" data-g="m1" data-t="Tous les samedis" data-s="Le Malvern"><img src="galerie/m1-p.webp" width="720" height="1018" alt="Tous les samedis, Le Malvern" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.708" data-g="m3" data-t="Les 30 ans du Malvern" data-s="Le Malvern"><img src="galerie/m3-p.webp" width="720" height="1017" alt="Les 30 ans du Malvern, Le Malvern" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.714" data-g="b4" data-t="La Fête" data-s="Le Marcellin"><img src="galerie/b4-p.webp" width="720" height="1008" alt="La Fête, Le Marcellin" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.714" data-g="m12" data-t="Summer 2022" data-s="Le Malvern"><img src="galerie/m12-p.webp" width="720" height="1008" alt="Summer 2022, Le Malvern" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.716" data-g="m13" data-t="L’Apéro du Malvern" data-s="Le Malvern"><img src="galerie/m13-p.webp" width="720" height="1005" alt="L’Apéro du Malvern, Le Malvern" loading=lazy decoding="async"></button></div></div>
+      </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc-g" id="scenographie">
+    <div class="wrap">
+      <h2 class="big"><span class="w">Scénographie</span></h2>
+      <p class="intro">Avant de poser un clou, je dessine le lieu en 3D : on s’y promène, on change d’avis, puis on construit.</p>
+      <div class="grille">
+      <details class="dos sc gr" style="--c:var(--rose)">
+        <summary><span class="vig"><img src="galerie/magnum2-p.webp" width="720" height="405" alt="" loading="lazy"><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>Magnum</b><small>6 images</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">Des soirées pour la marque de glaces : l’une rose et survoltée, l’autre dorée comme un palace.</p><div class="rang r6"><button class="v " type="button" style="--r:1.778" data-g="magnum2" data-t="Magnum" data-s="Décor dessiné en 3D"><img src="galerie/magnum2-p.webp" width="720" height="405" alt="Magnum, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.778" data-g="magnum1" data-t="Magnum" data-s="Décor dessiné en 3D"><img src="galerie/magnum1-p.webp" width="720" height="405" alt="Magnum, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.778" data-g="magnum3" data-t="Magnum" data-s="Décor dessiné en 3D"><img src="galerie/magnum3-p.webp" width="720" height="405" alt="Magnum, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="magnum5" data-t="Magnum" data-s="Décor dessiné en 3D"><img src="galerie/magnum5-p.webp" width="720" height="360" alt="Magnum, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.778" data-g="magnum4" data-t="Magnum" data-s="Décor dessiné en 3D"><img src="galerie/magnum4-p.webp" width="720" height="405" alt="Magnum, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="magnum6" data-t="Magnum" data-s="Décor dessiné en 3D"><img src="galerie/magnum6-p.webp" width="720" height="360" alt="Magnum, Décor dessiné en 3D" loading=lazy decoding="async"></button></div></div>
+      </details>
+      <details class="dos sc gr" style="--c:var(--vert)">
+        <summary><span class="vig"><img src="galerie/gae1-p.webp" width="720" height="405" alt="" loading="lazy"><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>Green Auto Expo</b><small>6 images</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">Un salon de voitures propres : stands en bois clair, murs végétaux, et un modèle par taille de stand.</p><div class="rang r6"><button class="v " type="button" style="--r:1.778" data-g="gae1" data-t="Green Auto Expo" data-s="Stands dessinés en 3D"><img src="galerie/gae1-p.webp" width="720" height="405" alt="Green Auto Expo, Stands dessinés en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.778" data-g="gae2" data-t="Green Auto Expo" data-s="Stands dessinés en 3D"><img src="galerie/gae2-p.webp" width="720" height="405" alt="Green Auto Expo, Stands dessinés en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.778" data-g="gae3" data-t="Green Auto Expo" data-s="Stands dessinés en 3D"><img src="galerie/gae3-p.webp" width="720" height="405" alt="Green Auto Expo, Stands dessinés en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.778" data-g="gae5" data-t="Green Auto Expo" data-s="Stands dessinés en 3D"><img src="galerie/gae5-p.webp" width="720" height="405" alt="Green Auto Expo, Stands dessinés en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.778" data-g="gae4" data-t="Green Auto Expo" data-s="Stands dessinés en 3D"><img src="galerie/gae4-p.webp" width="720" height="405" alt="Green Auto Expo, Stands dessinés en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.778" data-g="gae6" data-t="Green Auto Expo" data-s="Stands dessinés en 3D"><img src="galerie/gae6-p.webp" width="720" height="405" alt="Green Auto Expo, Stands dessinés en 3D" loading=lazy decoding="async"></button></div></div>
+      </details>
+      <details class="dos sc" style="--c:var(--orange)">
+        <summary><span class="vig"><img src="galerie/trop1-p.webp" width="720" height="360" alt="" loading="lazy"><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>Restaurant tropical</b><small>6 images</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">Palmiers, velours et grandes lettres lumineuses.</p><div class="rang r6"><button class="v " type="button" style="--r:2.000" data-g="trop1" data-t="Restaurant tropical" data-s="Décor dessiné en 3D"><img src="galerie/trop1-p.webp" width="720" height="360" alt="Restaurant tropical, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="trop2" data-t="Restaurant tropical" data-s="Décor dessiné en 3D"><img src="galerie/trop2-p.webp" width="720" height="360" alt="Restaurant tropical, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="trop3" data-t="Restaurant tropical" data-s="Décor dessiné en 3D"><img src="galerie/trop3-p.webp" width="720" height="360" alt="Restaurant tropical, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="trop4" data-t="Restaurant tropical" data-s="Décor dessiné en 3D"><img src="galerie/trop4-p.webp" width="720" height="360" alt="Restaurant tropical, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="trop5" data-t="Restaurant tropical" data-s="Décor dessiné en 3D"><img src="galerie/trop5-p.webp" width="720" height="360" alt="Restaurant tropical, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="trop6" data-t="Restaurant tropical" data-s="Décor dessiné en 3D"><img src="galerie/trop6-p.webp" width="720" height="360" alt="Restaurant tropical, Décor dessiné en 3D" loading=lazy decoding="async"></button></div></div>
+      </details>
+      <details class="dos sc" style="--c:var(--vert)">
+        <summary><span class="vig"><img src="galerie/vege1-p.webp" width="720" height="360" alt="" loading="lazy"><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>Restaurant végétal</b><small>4 images</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">Des plantes au plafond, du bois, et des chaises jaune citron.</p><div class="rang r4"><button class="v " type="button" style="--r:2.000" data-g="vege1" data-t="Restaurant végétal" data-s="Décor dessiné en 3D"><img src="galerie/vege1-p.webp" width="720" height="360" alt="Restaurant végétal, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="vege2" data-t="Restaurant végétal" data-s="Décor dessiné en 3D"><img src="galerie/vege2-p.webp" width="720" height="360" alt="Restaurant végétal, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="vege3" data-t="Restaurant végétal" data-s="Décor dessiné en 3D"><img src="galerie/vege3-p.webp" width="720" height="360" alt="Restaurant végétal, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="vege4" data-t="Restaurant végétal" data-s="Décor dessiné en 3D"><img src="galerie/vege4-p.webp" width="720" height="360" alt="Restaurant végétal, Décor dessiné en 3D" loading=lazy decoding="async"></button></div></div>
+      </details>
+      <details class="dos sc" style="--c:var(--rouge)">
+        <summary><span class="vig"><img src="galerie/brass1-p.webp" width="720" height="360" alt="" loading="lazy"><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>Brasserie</b><small>4 images</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">Un comptoir en bois, des banquettes en cuir et de vieilles façades de bistrot.</p><div class="rang r4"><button class="v " type="button" style="--r:2.000" data-g="brass1" data-t="Brasserie" data-s="Décor dessiné en 3D"><img src="galerie/brass1-p.webp" width="720" height="360" alt="Brasserie, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="brass2" data-t="Brasserie" data-s="Décor dessiné en 3D"><img src="galerie/brass2-p.webp" width="720" height="360" alt="Brasserie, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="brass3" data-t="Brasserie" data-s="Décor dessiné en 3D"><img src="galerie/brass3-p.webp" width="720" height="360" alt="Brasserie, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="brass4" data-t="Brasserie" data-s="Décor dessiné en 3D"><img src="galerie/brass4-p.webp" width="720" height="360" alt="Brasserie, Décor dessiné en 3D" loading=lazy decoding="async"></button></div></div>
+      </details>
+      <details class="dos sc" style="--c:var(--orange)">
+        <summary><span class="vig"><img src="galerie/resto1-p.webp" width="720" height="360" alt="" loading="lazy"><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>Restaurant et jardin</b><small>4 images</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">Du bar au jardin, une seule ambiance : bordeaux, bois et lumière basse.</p><div class="rang r4"><button class="v " type="button" style="--r:2.000" data-g="resto1" data-t="Restaurant et jardin" data-s="Décor dessiné en 3D"><img src="galerie/resto1-p.webp" width="720" height="360" alt="Restaurant et jardin, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="resto2" data-t="Restaurant et jardin" data-s="Décor dessiné en 3D"><img src="galerie/resto2-p.webp" width="720" height="360" alt="Restaurant et jardin, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="resto3" data-t="Restaurant et jardin" data-s="Décor dessiné en 3D"><img src="galerie/resto3-p.webp" width="720" height="360" alt="Restaurant et jardin, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="resto4" data-t="Restaurant et jardin" data-s="Décor dessiné en 3D"><img src="galerie/resto4-p.webp" width="720" height="360" alt="Restaurant et jardin, Décor dessiné en 3D" loading=lazy decoding="async"></button></div></div>
+      </details>
+      <details class="dos sc" style="--c:var(--rose)">
+        <summary><span class="vig"><img src="galerie/merveilles1-p.webp" width="720" height="360" alt="" loading="lazy"><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>Pays des merveilles</b><small>4 images</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">Cartes suspendues, chat souriant, gâteau géant : une fête entière racontée par son décor.</p><div class="rang r4"><button class="v " type="button" style="--r:2.000" data-g="merveilles1" data-t="Pays des merveilles" data-s="Décor dessiné en 3D"><img src="galerie/merveilles1-p.webp" width="720" height="360" alt="Pays des merveilles, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="merveilles2" data-t="Pays des merveilles" data-s="Décor dessiné en 3D"><img src="galerie/merveilles2-p.webp" width="720" height="360" alt="Pays des merveilles, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="merveilles3" data-t="Pays des merveilles" data-s="Décor dessiné en 3D"><img src="galerie/merveilles3-p.webp" width="720" height="360" alt="Pays des merveilles, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="merveilles4" data-t="Pays des merveilles" data-s="Décor dessiné en 3D"><img src="galerie/merveilles4-p.webp" width="720" height="360" alt="Pays des merveilles, Décor dessiné en 3D" loading=lazy decoding="async"></button></div></div>
+      </details>
+      <details class="dos sc" style="--c:var(--soleil)">
+        <summary><span class="vig"><img src="galerie/the1-p.webp" width="720" height="360" alt="" loading="lazy"><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>Salon de thé</b><small>4 images</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">Une vitrine ronde comme un bijou, puis des alcôves pour s’installer.</p><div class="rang r4"><button class="v " type="button" style="--r:2.000" data-g="the1" data-t="Salon de thé" data-s="Décor dessiné en 3D"><img src="galerie/the1-p.webp" width="720" height="360" alt="Salon de thé, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="the2" data-t="Salon de thé" data-s="Décor dessiné en 3D"><img src="galerie/the2-p.webp" width="720" height="360" alt="Salon de thé, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="the3" data-t="Salon de thé" data-s="Décor dessiné en 3D"><img src="galerie/the3-p.webp" width="720" height="360" alt="Salon de thé, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="the4" data-t="Salon de thé" data-s="Décor dessiné en 3D"><img src="galerie/the4-p.webp" width="720" height="360" alt="Salon de thé, Décor dessiné en 3D" loading=lazy decoding="async"></button></div></div>
+      </details>
+      <details class="dos sc" style="--c:var(--lilas)">
+        <summary><span class="vig"><img src="galerie/ongles1-p.webp" width="720" height="360" alt="" loading="lazy"><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>Bar à ongles</b><small>2 images</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">Prune, moutarde et noir, pour un salon qui ne ressemble pas aux autres.</p><div class="rang r2"><button class="v " type="button" style="--r:2.000" data-g="ongles1" data-t="Bar à ongles" data-s="Décor dessiné en 3D"><img src="galerie/ongles1-p.webp" width="720" height="360" alt="Bar à ongles, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="ongles2" data-t="Bar à ongles" data-s="Décor dessiné en 3D"><img src="galerie/ongles2-p.webp" width="720" height="360" alt="Bar à ongles, Décor dessiné en 3D" loading=lazy decoding="async"></button></div></div>
+      </details>
+      <details class="dos sc" style="--c:var(--rose)">
+        <summary><span class="vig"><img src="galerie/soiree1-p.webp" width="720" height="360" alt="" loading="lazy"><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>Soirée sous les arbres</b><small>2 images</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">Une entrée végétale, puis un salon posé dans la nuit.</p><div class="rang r2"><button class="v " type="button" style="--r:2.000" data-g="soiree1" data-t="Soirée sous les arbres" data-s="Décor dessiné en 3D"><img src="galerie/soiree1-p.webp" width="720" height="360" alt="Soirée sous les arbres, Décor dessiné en 3D" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:2.000" data-g="soiree2" data-t="Soirée sous les arbres" data-s="Décor dessiné en 3D"><img src="galerie/soiree2-p.webp" width="720" height="360" alt="Soirée sous les arbres, Décor dessiné en 3D" loading=lazy decoding="async"></button></div></div>
+      </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="diag" id="contact">
+    <div class="wrap">
+      <div class="l"><h2 class="big">Et le <span class="w">vôtre&nbsp;?</span></h2><p>Un logo, une affiche, un lieu à transformer : racontez-moi votre projet en quelques lignes.</p></div>
+      <div class="diag-cta"><p class="dc-t">Le prochain projet de cette page, c’est peut-être vous.</p><a class="btn envoi" href="mailto:contact@falala.fr">J'écris à Fanny <span aria-hidden="true">→</span></a><p class="dc-m"><a href="mailto:contact@falala.fr">contact@falala.fr</a></p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="display:grid;gap:22px">
+      <a class="logo" href="index.html" aria-label="FALALA, haut de page" style="--ls:42px">
+        <span class="fa">FA</span><span class="bu">LALA</span><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star5"/></svg>
+      </a>
+      <p class="tagline"><mark>Vous êtes FAbuleux</mark>, et ça se voit</p>
+    </div>
+    <div style="display:grid;gap:6px;text-align:right">
+      <p>falala.fr</p>
+      <p class="note">© 2026 FALALA</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="zoom" id="zoom" aria-label="Image agrandie">
+  <button class="z-x" type="button" data-z="x" aria-label="Fermer">✕</button>
+  <div class="z-img"><img alt=""></div>
+  <div class="z-bas"><button type="button" data-z="-1" aria-label="Image précédente">←</button><p aria-live="polite"><b></b><span></span></p><button type="button" data-z="1" aria-label="Image suivante">→</button></div>
+</dialog>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* clair / sombre, même réglage que l'accueil */
+  const root = document.documentElement, mode = $('#mode');
+  const sombre = () => root.dataset.theme ? root.dataset.theme === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches;
+  const nomme = () => mode.setAttribute('aria-label', sombre() ? 'Passer en mode clair' : 'Passer en mode sombre');
+  nomme();
+  mode.addEventListener('click', () => { root.dataset.theme = sombre() ? 'light' : 'dark'; try { localStorage.setItem('fab-theme', root.dataset.theme); } catch (e) {} nomme(); });
+
+  /* menu */
+  const m = $('#menu'), b = $('#menu-btn');
+  const ferme = () => { m.classList.remove('open'); document.body.classList.remove('menu-ouvert'); b.setAttribute('aria-expanded', 'false'); setTimeout(() => { if (!m.classList.contains('open')) m.hidden = true; }, 260); };
+  b.addEventListener('click', () => { m.hidden = false; requestAnimationFrame(() => m.classList.add('open')); document.body.classList.add('menu-ouvert'); b.setAttribute('aria-expanded', 'true'); $('#menu-close').focus(); });
+  $('#menu-close').addEventListener('click', () => { ferme(); b.focus(); });
+  $$('a', m).forEach(a => a.addEventListener('click', ferme));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('open')) { ferme(); b.focus(); } });
+
+  /* un seul dossier ouvert par rubrique */
+  const doss = $$('.dos');
+  doss.forEach(d => d.firstElementChild.addEventListener('click', e => {
+    e.preventDefault(); const ouvre = !d.open;
+    $$('.dos[open]', d.parentElement).forEach(o => o.open = false);
+    d.open = ouvre; d.scrollIntoView({block: ouvre ? 'start' : 'nearest', behavior: 'instant'});
+  }));
+
+  /* filtres */
+  const secs = $$('.bloc-g'), fs = $$('.filtres button');
+  const filtre = (f, bouge) => {
+    fs.forEach(x => x.setAttribute('aria-pressed', x.dataset.f === f));
+    secs.forEach(s => s.hidden = f !== 'tout' && s.id !== f);
+    if (bouge) { const y = $('.g-hero').getBoundingClientRect().bottom + scrollY - $('header.top').offsetHeight; if (scrollY > y) scrollTo({top: y, behavior: 'instant'}); }
+  };
+  fs.forEach(x => x.addEventListener('click', () => { filtre(x.dataset.f, true); x.scrollIntoView({inline: 'center', block: 'nearest'}); }));
+
+  /* agrandir */
+  const z = $('#zoom'), zi = $('.z-img img', z); let liste = [], i = 0;
+  const montre = () => { const v = liste[i]; zi.src = 'galerie/' + v.dataset.g + '.webp'; zi.alt = v.dataset.t; $('p b', z).textContent = v.dataset.t; $('p span', z).textContent = v.dataset.s; };
+  const va = d => { i = (i + d + liste.length) % liste.length; montre(); };
+  $$('.v').forEach(v => v.addEventListener('click', () => {
+    liste = $$('.v', v.closest('.dos'));
+    i = liste.indexOf(v); montre(); z.showModal(); document.body.classList.add('menu-ouvert');
+  }));
+  z.addEventListener('click', e => { const d = e.target.closest('[data-z]'); if (d ? d.dataset.z === 'x' : e.target !== zi && !e.target.closest('.z-bas')) z.close(); else if (d) va(+d.dataset.z); });
+  z.addEventListener('keydown', e => { if (e.key === 'ArrowRight') va(1); if (e.key === 'ArrowLeft') va(-1); });
+  z.addEventListener('close', () => { document.body.classList.remove('menu-ouvert'); liste[i].focus({preventScroll: false}); });
+  let x0 = null;
+  z.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, {passive: true});
+  z.addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) va(d < 0 ? 1 : -1); x0 = null; });
+})();
+</script>
+</body>
+</html>
