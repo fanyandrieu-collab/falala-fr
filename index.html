@@ -586,8 +586,9 @@ header .m-show{display:none}
 .parcours-intro{font-family:var(--f-display);font-weight:900;font-size:clamp(20px,2.2vw,28px);line-height:1.2;margin:24px 0 0}
 .frise{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px}
 .frise li{display:grid;grid-template-columns:160px minmax(0,1fr);gap:18px;align-items:start;background:var(--surface);border:2px solid var(--encre);border-radius:20px;padding:18px 20px;box-shadow:3px 3px 0 var(--encre)}
-.frise .lieu{justify-self:start;position:relative;font-weight:500;font-size:23px;line-height:1.2;letter-spacing:-.01em;padding:9px 20px 10px 34px;color:var(--encre);transform:rotate(-2deg);filter:drop-shadow(0 1px 1px rgb(18 32 26/.14)) drop-shadow(0 5px 9px rgb(18 32 26/.13))}
-.frise .lieu::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);border-radius:8px;-webkit-mask:radial-gradient(circle at 17px 50%,#0000 2.8px,#000 3.4px);mask:radial-gradient(circle at 17px 50%,#0000 2.8px,#000 3.4px)}
+/* Projets présentés comme dans le portfolio : un titre qui dit l'idée, une phrase, des images légendées */
+.frise .lieu,.planche .lieu,.m-txt .lieu{justify-self:start;position:relative;font-weight:500;font-size:23px;line-height:1.2;letter-spacing:-.01em;padding:9px 20px 10px 34px;color:var(--encre);transform:rotate(-2deg);filter:drop-shadow(0 1px 1px rgb(18 32 26/.14)) drop-shadow(0 5px 9px rgb(18 32 26/.13))}
+.frise .lieu::before,.planche .lieu::before,.m-txt .lieu::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);border-radius:8px;-webkit-mask:radial-gradient(circle at 17px 50%,#0000 2.8px,#000 3.4px);mask:radial-gradient(circle at 17px 50%,#0000 2.8px,#000 3.4px)}
 .frise li:nth-child(even) .lieu{transform:rotate(1.5deg)}
 .frise p{margin:0;font-size:17px}
 .pourquoi{margin-top:18px;background:var(--encre);color:var(--blanc);border-radius:22px;padding:22px 24px;display:grid;gap:8px}
@@ -928,6 +929,53 @@ body.menu-ouvert{overflow:hidden}
 @media(max-width:700px){.offres .card .bon{--b:76px}.savoir .frise .bon{--b:78px;top:-18px}.faq .bon{--b:70px;top:-58px}}
 @media(prefers-reduced-motion:reduce){.bon{transition:none}:hover>.bon{transform:none}}
 @media(max-width:480px){.hero .frame span{white-space:nowrap;font-size:min(13px,3.2vw)!important;padding-inline:12px}}
+.planche .lieu,.m-txt .lieu{display:inline-block;isolation:isolate}
+.planches{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1fr);gap:56px clamp(32px,5vw,72px);margin:56px 0 44px}
+.planche h3{font-family:var(--f-display);font-weight:900;font-size:clamp(23px,2.3vw,32px);line-height:1.12;margin:18px 0 0;text-wrap:balance}
+.projets-ap .planche p{font-size:18px;margin-top:12px}
+.figs{display:flex;align-items:flex-end;gap:14px;margin-top:26px}
+.figs figure,.m-figs figure{margin:0;min-width:0}
+.figs figure{flex:1 1 0}
+.figs img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 8px 20px rgb(18 32 26/.18)}
+.figs figcaption,.m-figs figcaption{font-size:15px;line-height:1.3;margin-top:10px}
+@media(max-width:860px){.planches{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.planche .lieu{white-space:nowrap}.figs{gap:10px}.figs figcaption{font-size:14px;white-space:nowrap}}
+/* Cartes et menus */
+.menus{background:#12201A;color:#EEE8E2;padding-block:clamp(56px,7vw,96px);overflow:hidden}
+.m-haut{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(32px,5vw,72px);align-items:center}
+.m-txt .big .w{white-space:nowrap}
+.m-txt .big{font-size:clamp(33px,3.3vw,48px);margin-top:20px}
+.m-txt .big .w{display:block;font-size:1em;line-height:1.05;margin-top:.12em}
+.m-txt p{font-size:20px;line-height:1.45;margin:22px 0 28px;max-width:28em}
+.d-cadre{--v:min(232px,17.4vw);perspective:1800px}
+.depliant{display:grid;grid-template-columns:repeat(3,var(--v));width:calc(var(--v)*3);margin-inline:auto;transform-style:preserve-3d}
+.volet{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.volet img{display:block;width:100%;height:auto}
+.volet.v-m{box-shadow:0 14px 34px rgb(0 0 0/.35)}
+.volet .face-in,.volet .face-dos{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.volet .face-dos{position:absolute;inset:0;transform:rotateY(180deg)}
+.volet.v-g{transform-origin:100% 50%;transform:translateZ(2px) rotateY(180deg);transition-delay:0s}
+.volet.v-r{transform-origin:0 50%;transform:translateZ(1px) rotateY(-180deg);transition-delay:.18s}
+.depliant.ouvert .volet.v-g{transform:rotateY(14deg)}
+.depliant.ouvert .volet.v-r{transform:rotateY(-14deg)}
+.d-pied{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;margin:26px 0 0;font-size:16px}
+.m-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:clamp(48px,6vw,80px)}
+.m-figs figure>img,.duo>div{width:100%;height:auto;aspect-ratio:1;border-radius:10px;display:block;object-fit:cover}
+.duo>div{background:#F3DDB8;display:flex;justify-content:center;align-items:center;gap:6%}
+.duo img{height:88%;width:auto;box-shadow:0 8px 18px rgb(18 32 26/.3)}
+.duo img:first-child{transform:rotate(-3deg)}.duo img:last-child{transform:rotate(2deg)}
+@media(max-width:900px){.m-txt .big{font-size:clamp(33px,9vw,60px)}.m-haut{grid-template-columns:minmax(0,1fr)}.d-cadre{--v:min(232px,28vw)}}
+@media(max-width:700px){
+.m-txt p{font-size:17px}
+.d-cadre{--v:232px;margin-inline:calc(var(--gut)*-1) calc(var(--gut-r)*-1);overflow:hidden;padding-block:12px 24px;scrollbar-width:none}
+.d-cadre.libre{overflow-x:auto}
+.depliant{margin-left:calc(50vw - var(--v)*1.5)}
+.d-cadre.libre .depliant{margin-left:20px;padding-right:20px;box-sizing:content-box}
+.depliant.ouvert .volet.v-g,.depliant.ouvert .volet.v-r{transform:none}
+.m-figs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:calc(var(--gut)*-1) calc(var(--gut-r)*-1);padding-inline:var(--gut) var(--gut-r);scroll-padding-inline:var(--gut)}
+.m-figs figure{flex:0 0 78%;scroll-snap-align:start}
+}
+@media(prefers-reduced-motion:reduce){.volet{transition:none}}
 /* L'encart des dossiers, sur toute la largeur */
 .cards.tiers .card.large{grid-column:1/-1}
 @media(min-width:861px){.cards.tiers .card.large{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:48px;row-gap:12px;align-items:start}.card.large::before{grid-column:1/-1}.card.large .pb{grid-row:2/5}.card.large .resume,.card.large .remplace,.card.large .ecrire{grid-column:2;justify-self:start}}
@@ -1039,7 +1087,7 @@ body.menu-ouvert{overflow:hidden}
         <span class="ln"><span class="fa-blk">FA</span>buleux</span>
       </h1>
       <div class="tas" id="tas">
-        <ul aria-label="Ce que je fais"><li class="gros" style="--x:31;--y:16;--r:-4deg;--c:#FFC21A"><span class="etq">Visibilité</span></li><li class="petit" style="--x:11;--y:27;--r:-13deg;--c:#FFBF9C"><span class="etq">Affiches</span></li><li class="petit" style="--x:87;--y:25;--r:9deg;--c:#A5DCC3"><span class="etq">Page et avis Google</span></li><li class="gros" style="--x:68.5;--y:15;--r:3.5deg;--c:#F5A6BC"><span class="etq">Infographie</span></li><li class="petit" style="--x:6;--y:56;--r:9deg;--c:#DCC8F9"><span class="etq">Scénographie</span></li><li class="gros" style="--x:34;--y:47;--r:2deg;--c:#4A37E3;--t:#fff"><span class="etq">Charte graphique</span></li><li class="gros" style="--x:76.5;--y:45;--r:-7deg;--c:#FF8A52"><span class="etq">Logo</span></li><li class="petit" style="--x:50;--y:-3;--r:-4deg;--c:#FFDD7A"><span class="etq">Vidéos</span></li><li class="gros" style="--x:26;--y:81;--r:-3deg;--c:#C6A4F4"><span class="etq">Réseaux sociaux</span></li><li class="petit" style="--x:97;--y:57;--r:-9deg;--c:#F4ABA3"><span class="etq">Dossiers</span></li><li class="gros" style="--x:75.5;--y:79;--r:3deg;--c:#5CC49B"><span class="etq">Site internet</span></li><li class="petit" style="--x:84;--y:100;--r:-7deg;--c:#F9C6D3"><span class="etq">Décors</span></li><li class="petit" style="--x:20;--y:101;--r:5deg;--c:#B9B1F7"><span class="etq">Outils sur mesure</span></li></ul>
+        <ul aria-label="Ce que je fais"><li class="gros" style="--x:31;--y:16;--r:-4deg;--c:#FFC21A"><span class="etq">Visibilité</span></li><li class="petit" style="--x:11;--y:27;--r:-13deg;--c:#FFBF9C"><span class="etq">Affiches et menus</span></li><li class="petit" style="--x:87;--y:25;--r:9deg;--c:#A5DCC3"><span class="etq">Page et avis Google</span></li><li class="gros" style="--x:68.5;--y:15;--r:3.5deg;--c:#F5A6BC"><span class="etq">Infographie</span></li><li class="petit" style="--x:6;--y:56;--r:9deg;--c:#DCC8F9"><span class="etq">Scénographie</span></li><li class="gros" style="--x:34;--y:47;--r:2deg;--c:#4A37E3;--t:#fff"><span class="etq">Charte graphique</span></li><li class="gros" style="--x:76.5;--y:45;--r:-7deg;--c:#FF8A52"><span class="etq">Logo</span></li><li class="petit" style="--x:50;--y:-3;--r:-4deg;--c:#FFDD7A"><span class="etq">Vidéos</span></li><li class="gros" style="--x:26;--y:81;--r:-3deg;--c:#C6A4F4"><span class="etq">Réseaux sociaux</span></li><li class="petit" style="--x:97;--y:57;--r:-9deg;--c:#F4ABA3"><span class="etq">Dossiers</span></li><li class="gros" style="--x:75.5;--y:79;--r:3deg;--c:#5CC49B"><span class="etq">Site internet</span></li><li class="petit" style="--x:84;--y:100;--r:-7deg;--c:#F9C6D3"><span class="etq">Décors</span></li><li class="petit" style="--x:20;--y:101;--r:5deg;--c:#B9B1F7"><span class="etq">Outils sur mesure</span></li></ul>
         <button type="button" aria-expanded="false" aria-label="Étaler les étiquettes de ce que je fais"><span class="bag" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="manche" d="M5.5 26.5 17 15"/><path class="bout" d="M14.2 17.8 17 15"/><path class="et" d="M21.5 3.5l1.9 5 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1-5.1-1.9 5.1-1.9z"/><path class="et e2" d="M9 5.5l.8 2.2 2.2.8-2.2.8L9 11.5l-.8-2.2-2.2-.8 2.2-.8z"/><path class="et e3" d="M26 19.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="mot">Un coup de baguette&nbsp;?</span></span></button>
       </div>
       <p class="lead2">Vos clients vous cherchent…<br><em>et ne vous trouvent pas&nbsp;?</em></p>
@@ -1104,7 +1152,37 @@ body.menu-ouvert{overflow:hidden}
       <h2 class="big">Mes <span class="w">projets</span></h2>
       <p>Identités visuelles, affiches, décors en 3D : venez voir ce que je dessine.</p>
       <a class="pj" href="galerie.html" aria-label="Voir tous mes projets"><img src="galerie/u2-p.webp" width="720" height="900" alt="Affiche Le Marché Nocturne" loading="lazy"><img src="galerie/b2-p.webp" width="720" height="1009" alt="Affiche du Marcellin" loading="lazy"><img src="galerie/p1-p.webp" width="720" height="900" alt="Affiche du Petit Port’Na" loading="lazy"><img src="galerie/m15-p.webp" width="720" height="891" alt="Affiche du Malvern, été 2026" loading="lazy"><img src="galerie/b1-p.webp" width="720" height="960" alt="Affiche Réveillon 2027" loading="lazy"></a>
+      <div class="planches">
+        <article class="planche" style="--c:#FFBF9C"><span class="lieu">Commerçants d'Arzon</span><h3>Une image, trois formats</h3><p>La scène est redessinée pour chaque support. Le titre garde sa place, et tout se lit, même sur un téléphone.</p><div class="figs"><figure><img src="galerie/nocturne-a3.webp" width="560" height="792" alt="Affiche A3 du Marché Nocturne" loading="lazy" decoding="async"><figcaption>Affiche</figcaption></figure><figure><img src="galerie/u2-p.webp" width="720" height="900" alt="Publication du Marché Nocturne" loading="lazy" decoding="async"><figcaption>Publication</figcaption></figure><figure><img src="galerie/nocturne-story.webp" width="480" height="852" alt="Story du Marché Nocturne" loading="lazy" decoding="async"><figcaption>Story</figcaption></figure></div></article>
+        <article class="planche" style="--c:var(--lilas)"><span class="lieu">Le Malvern</span><h3>Un lieu, quatre ambiances</h3><p>Le nom reste au centre. Autour, les lettres, les couleurs et la matière changent avec la saison.</p><div class="figs"><figure><img src="galerie/m1-p.webp" width="720" height="1018" alt="Affiche du Malvern, tous les samedis" loading="lazy" decoding="async"><figcaption>Samedis</figcaption></figure><figure><img src="galerie/m2-p.webp" width="720" height="1014" alt="Affiche du Malvern, été 2025" loading="lazy" decoding="async"><figcaption>Été 2025</figcaption></figure><figure><img src="galerie/m3-p.webp" width="720" height="1017" alt="Affiche des 30 ans du Malvern" loading="lazy" decoding="async"><figcaption>30 ans</figcaption></figure><figure><img src="galerie/m12-p.webp" width="720" height="1008" alt="Affiche du Malvern, été 2022" loading="lazy" decoding="async"><figcaption>Été 2022</figcaption></figure></div></article>
+      </div>
       <a class="btn" href="galerie.html">Voir la galerie <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="menus" id="menus">
+    <div class="wrap">
+      <div class="m-haut">
+        <div class="m-txt" style="--c:var(--soleil)">
+          <span class="lieu">Cartes et menus</span>
+          <h2 class="big">Une carte qui <span class="w">donne faim</span></h2>
+          <p>Vous avez un restaurant, un bar, un food truck&nbsp;? Je dessine votre carte pour qu'on s'y retrouve vite, et qu'on ait envie de tout goûter. À plier, à feuilleter ou à poser sur la table.</p>
+          <a class="btn" href="mailto:contact@falala.fr?subject=J%27ai%20une%20carte%20%C3%A0%20refaire&amp;body=Bonjour%20Fanny%2C%0D%0A%0D%0AJ%27ai%20une%20carte%20ou%20un%20menu%20%C3%A0%20dessiner.%0D%0A%0D%0AMon%20restaurant%20et%20ma%20commune%20%3A%20%0D%0ALe%20format%2C%20si%20vous%20avez%20une%20id%C3%A9e%20%3A%20%0D%0APour%20quelle%20date%20%3A%20%0D%0AMon%20t%C3%A9l%C3%A9phone%20%3A%20%0D%0A%0D%0AMerci%20%21">J'ai une carte à refaire <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="m-depli">
+          <div class="d-cadre"><div class="depliant" id="depliant">
+            <div class="volet v-g"><div class="face-in"><img src="galerie/carte-ty-1.webp" width="620" height="1310" alt="Dépliant Ty Bowl ouvert, les formules" loading="lazy" decoding="async"></div><div class="face-dos"><img src="galerie/carte-ty-0.webp" width="620" height="1310" alt="Dépliant Ty Bowl fermé, la couverture" loading="lazy" decoding="async"></div></div>
+            <div class="volet v-m"><img src="galerie/carte-ty-2.webp" width="620" height="1310" alt="Dépliant Ty Bowl ouvert, les pokés signature" loading="lazy" decoding="async"></div>
+            <div class="volet v-r"><div class="face-in"><img src="galerie/carte-ty-3.webp" width="620" height="1310" alt="Dépliant Ty Bowl ouvert, les pokés vegan et sur mesure" loading="lazy" decoding="async"></div><div class="face-dos"><img src="galerie/carte-ty-4.webp" width="620" height="1310" alt="" loading="lazy" decoding="async"></div></div>
+          </div></div>
+          <p class="d-pied"><button type="button" class="btn" aria-expanded="false" aria-controls="depliant">Déplier la carte</button><span>Ty Bowl, au port du Crouesty, 2025</span></p>
+        </div>
+      </div>
+      <div class="m-figs">
+        <figure class="duo"><div><img src="galerie/carte-marcellin-2.webp" width="560" height="1551" alt="Dos de la carte des cocktails du Marcellin" loading="lazy" decoding="async"><img src="galerie/carte-marcellin-1.webp" width="560" height="1551" alt="Carte des cocktails du Marcellin : signatures et mocktails" loading="lazy" decoding="async"></div><figcaption>Le Marcellin, les cocktails de l'été 2026</figcaption></figure>
+        <figure><img src="galerie/carte-atlantic.webp" width="800" height="800" alt="Menu Atlantic Beach, couverture et pages intérieures" loading="lazy" decoding="async"><figcaption>Atlantic Beach, un menu à feuilleter</figcaption></figure>
+        <figure><img src="galerie/carte-maisonb.webp" width="800" height="800" alt="Carte du bar Maison B, ouverte et fermée" loading="lazy" decoding="async"><figcaption>Maison B, la carte du bar</figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -1454,4 +1532,9 @@ body.menu-ouvert{overflow:hidden}
 })();
 </script>
 <script src="diag-popup.js" defer></script>
+<script>
+/* Le dépliant s'ouvre et se referme */
+(function(){var d=document.getElementById('depliant');if(!d)return;var c=d.parentNode,b=c.parentNode.querySelector('button'),m=matchMedia('(max-width:700px)');
+b.addEventListener('click',function(){var o=!d.classList.contains('ouvert');d.classList.toggle('ouvert',o);c.classList.toggle('libre',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Replier la carte':'Déplier la carte';if(o&&m.matches){c.scrollLeft=0;c.tabIndex=0}else{c.scrollLeft=0;c.removeAttribute('tabindex')}})})();
+</script>
 </body></html>
