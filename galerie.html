@@ -184,6 +184,7 @@ section{scroll-margin-top:130px}
 #identites .grille{grid-template-columns:repeat(3,minmax(0,1fr))}
 .id .vig{aspect-ratio:4/3}
 .id .rang .v img{height:100%}
+.id .rang.r6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.id .rang.r6 .v{aspect-ratio:5/4}
 /* affiches : une mosaïque par famille de couleur, le dernier carreau ouvre */
 #affiches{background:var(--bg);color:var(--fg)}
 #affiches .grille{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -219,7 +220,7 @@ section{scroll-margin-top:130px}
   .sc .plus{width:40px;height:40px;right:8px;bottom:8px}.sc .plus::before,.sc .plus::after{width:18px;height:4px}
   .nom b{font-size:14px}.nom small{font-size:13.5px}
   .dos[open]{padding:16px 14px 18px}.dos[open] .nom b{font-size:17px}
-  .rang{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sc .rang,.sc .rang.r2,.sc .rang.r4{grid-template-columns:minmax(0,1fr)}
+  .rang,.id .rang.r6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sc .rang,.sc .rang.r2,.sc .rang.r4{grid-template-columns:minmax(0,1fr)}
   .diag .wrap{grid-template-columns:minmax(0,1fr)}
   .zoom .z-img{padding:74px 10px 8px}
 }
@@ -304,7 +305,7 @@ section{scroll-margin-top:130px}
       <div class="grille">
       <details class="dos id" style="--c:#C98F52">
         <summary><span class="vig"><img src="galerie/mk_malvern-p.webp" width="720" height="540" alt="" loading="lazy"><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>Le Malvern</b><small>Discothèque, Arzon</small></span><i class="pm" aria-hidden="true"></i></summary>
-        <div class="corps"><p class="mot">Un logo rond qui se reconnaît de loin : sur un sac, un T-shirt, une photo de profil. Et un feed où chaque soirée a son affiche.</p><div class="rang r3"><button class="v " type="button" style="--r:1.333" data-g="mk_malvern" data-t="Le Malvern, sac, profil et feed" data-s="Mise en situation"><img src="galerie/mk_malvern-p.webp" width="720" height="540" alt="Le Malvern, sac, profil et feed, Mise en situation" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.500" data-g="mk_malvern_sac" data-t="Le Malvern, sac et autocollant" data-s="Mise en situation"><img src="galerie/mk_malvern_sac-p.webp" width="720" height="480" alt="Le Malvern, sac et autocollant, Mise en situation" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.500" data-g="mk_malvern_tee" data-t="Le Malvern, T-shirts" data-s="Mise en situation"><img src="galerie/mk_malvern_tee-p.webp" width="720" height="480" alt="Le Malvern, T-shirts, Mise en situation" loading=lazy decoding="async"></button></div></div>
+        <div class="corps"><p class="mot">Un logo rond qui se reconnaît de loin, une collection de sweats, et un feed où chaque soirée a son affiche.</p><div class="rang r6"><button class="v " type="button" style="--r:1.333" data-g="mk_malvern" data-t="Le Malvern, sweat, profil et feed" data-s="Mise en situation"><img src="galerie/mk_malvern-p.webp" width="720" height="540" alt="Le Malvern, sweat, profil et feed, Mise en situation" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.000" data-g="mk_malvern_dance" data-t="Le Malvern, sweat Dance" data-s="Collection de la boutique"><img src="galerie/mk_malvern_dance-p.webp" width="720" height="720" alt="Le Malvern, sweat Dance, Collection de la boutique" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.000" data-g="mk_malvern_rose" data-t="Le Malvern, sweat rose" data-s="Collection de la boutique"><img src="galerie/mk_malvern_rose-p.webp" width="720" height="720" alt="Le Malvern, sweat rose, Collection de la boutique" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.000" data-g="mk_malvern_jaune" data-t="Le Malvern, sweat jaune" data-s="Collection de la boutique"><img src="galerie/mk_malvern_jaune-p.webp" width="720" height="720" alt="Le Malvern, sweat jaune, Collection de la boutique" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.500" data-g="mk_malvern_sac" data-t="Le Malvern, sac et autocollant" data-s="Mise en situation"><img src="galerie/mk_malvern_sac-p.webp" width="720" height="480" alt="Le Malvern, sac et autocollant, Mise en situation" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.500" data-g="mk_malvern_tee" data-t="Le Malvern, T-shirts" data-s="Mise en situation"><img src="galerie/mk_malvern_tee-p.webp" width="720" height="480" alt="Le Malvern, T-shirts, Mise en situation" loading=lazy decoding="async"></button></div></div>
       </details>
       <details class="dos id" style="--c:#1B5A8C">
         <summary><span class="vig"><img src="galerie/mk_ucaa-p.webp" width="720" height="540" alt="" loading="lazy"><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>UCAA</b><small>Commerçants et artisans d’Arzon</small></span><i class="pm" aria-hidden="true"></i></summary>
