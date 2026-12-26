@@ -586,7 +586,9 @@ header .m-show{display:none}
 .parcours-intro{font-family:var(--f-display);font-weight:900;font-size:clamp(20px,2.2vw,28px);line-height:1.2;margin:24px 0 0}
 .frise{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px}
 .frise li{display:grid;grid-template-columns:160px minmax(0,1fr);gap:18px;align-items:start;background:var(--surface);border:2px solid var(--encre);border-radius:20px;padding:18px 20px;box-shadow:3px 3px 0 var(--encre)}
-.frise .lieu{justify-self:start;font-family:var(--f-cond);text-transform:uppercase;font-size:22px;letter-spacing:.04em;padding:2px 14px;border-radius:999px;border:2px solid var(--encre);background:var(--c);color:var(--encre)}
+.frise .lieu{justify-self:start;position:relative;font-weight:500;font-size:23px;line-height:1.2;letter-spacing:-.01em;padding:9px 20px 10px 34px;color:var(--encre);transform:rotate(-2deg);filter:drop-shadow(0 1px 1px rgb(18 32 26/.14)) drop-shadow(0 5px 9px rgb(18 32 26/.13))}
+.frise .lieu::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);border-radius:8px;-webkit-mask:radial-gradient(circle at 17px 50%,#0000 2.8px,#000 3.4px);mask:radial-gradient(circle at 17px 50%,#0000 2.8px,#000 3.4px)}
+.frise li:nth-child(even) .lieu{transform:rotate(1.5deg)}
 .frise p{margin:0;font-size:17px}
 .pourquoi{margin-top:18px;background:var(--encre);color:var(--blanc);border-radius:22px;padding:22px 24px;display:grid;gap:8px}
 .pourquoi b{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:20px;color:var(--soleil)}
@@ -1055,7 +1057,7 @@ body.menu-ouvert{overflow:hidden}
           <li style="--c:var(--soleil)"><span class="lieu">Les lieux</span><p>Relooking, décors, scénographie : j'écris l'histoire d'un lieu en entier. Son identité se ressent dans la déco, mais aussi dans la façon de le vivre.</p></li>
           <li style="--c:var(--rose)"><span class="lieu">L'image</span><p>Logo, couleurs, affiches, cartes : je dessine une image qui vous ressemble, la même de la vitrine au téléphone.</p></li>
           <li style="--c:var(--lilas)"><span class="lieu">Les réseaux</span><p>Des publications qui racontent votre commerce, au bon moment, sans que vous ayez à chercher quoi dire.</p></li>
-          <li style="--c:var(--vert)"><span class="lieu">Bretagne</span><p>Depuis le Covid, je gère la communication du Malvern et du Marcellin : des milliers d'abonnés, une très bonne visibilité, et beaucoup de tâches automatisées pour gagner du temps et de l'argent.</p></li>
+          <li style="--c:#5CC49B"><span class="lieu">Bretagne</span><p>Depuis le Covid, je gère la communication du Malvern et du Marcellin : des milliers d'abonnés, une très bonne visibilité, et beaucoup de tâches automatisées pour gagner du temps et de l'argent.</p></li>
         </ol>
         <div class="pourquoi"><b>Pourquoi FALALA</b><p>En tenant nos propres lieux, j'ai vu des commerçants voisins, des amis, galérer. Pas pour gagner le concours de la meilleure note Google : juste pour être vus, pour exister. Nous, on avait les outils. Eux non. FALALA, c'est pour leur donner les mêmes.</p></div>
         
