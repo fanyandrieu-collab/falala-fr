@@ -887,6 +887,10 @@ body.menu-ouvert{overflow:hidden}
 .hero .lead2{text-wrap:balance}
 @media(max-width:389px){.hero .frame span{font-size:11.5px!important;padding:5px 11px!important}}
 @media(max-width:700px){.hero .poster.slogan{--h:min(46px,calc((100vw - 60px) / 7.3))}}
+.metiers{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:clamp(18px,2vw,28px) auto 0;padding:0}
+.metiers li{background:var(--blanc);color:var(--encre);border:2px solid var(--encre);border-radius:999px;padding:5px 16px;font-weight:700;font-size:clamp(14.5px,1.35vw,19px);line-height:1.35;white-space:nowrap}
+@media(min-width:701px) and (max-width:1000px){.metiers{max-width:600px}}
+@media(max-width:700px){.metiers{gap:6px}.metiers li{padding:4px 11px}}
 .farandole{overflow:hidden;margin-top:clamp(18px,2vw,30px);padding-top:14px}
 .farandole>div{display:flex;width:max-content;animation:farandole 70s linear infinite}
 .farandole span{display:flex;align-items:flex-end}
@@ -989,6 +993,7 @@ body.menu-ouvert{overflow:hidden}
         <span class="ln">Vous êtes</span>
         <span class="ln"><span class="fa-blk">FA</span>buleux</span>
       </h1>
+      <ul class="metiers" aria-label="Ce que je fais"><li>Logo</li><li>Site internet</li><li>Réseaux sociaux</li><li>Page Google</li><li>Affiches</li><li>Décors</li><li>Outils sur mesure</li></ul>
       <p class="lead2">Vos clients vous cherchent…<br><em>et ne vous trouvent pas&nbsp;?</em></p>
       <div class="hero-foot">
         <p><b>Insta, Facebook, Google… ça vous fait mal au crâne&nbsp;? Fanny gère pour vous.</b><br>Commerçants et artisans, avec ou sans vitrine.</p>
