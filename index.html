@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>FALALA · Vous êtes FAbuleux</title>
-<meta name="description" content="Visibilité des commerçants, artisans et TPE : Google, Instagram, les avis. Diagnostic gratuit en 3 minutes.">
+<meta name="description" content="Visibilité des commerçants, artisans et TPE : Google, Instagram, les avis. Moi, c'est Fanny, et je m'en occupe pour vous.">
 <link rel="canonical" href="https://falala.fr/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://falala.fr/">
 <meta property="og:title" content="FALALA · Vous êtes FAbuleux">
-<meta property="og:description" content="Vos clients vous cherchent. On s'assure qu'ils vous trouvent. Diagnostic gratuit en 3 minutes.">
+<meta property="og:description" content="Vos clients vous cherchent. On s'assure qu'ils vous trouvent.">
 <meta property="og:image" content="https://falala.fr/image-partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -283,6 +283,7 @@
 .cmp td.c0.no{color:var(--rouge)!important}
 .cm li.no{color:var(--rouge);font-weight:700;list-style:none}
 .cm li.no::before{content:"✗ ";font-weight:900}
+.visages .parcours{margin-top:40px}.offres .deja{margin-top:28px}.hero-foot .act{padding-right:0!important}.visages .parcours,.visages .face.solo{max-width:none}.visages .face.solo p{max-width:44em}.visages .frise li{grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}@media(min-width:861px){.visages .frise{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}@media(max-width:380px){.visages h2.big{font-size:9.4vw}}.tiers .card .resume{font-size:17px}.tiers .card .remplace{font-size:15px;margin-top:auto;padding-top:8px}
 </style>
 <style>
 /* Affiche typographique : les mots font la mise en page, des formes remplacent des lettres,
@@ -891,11 +892,11 @@ body.menu-ouvert{overflow:hidden}
       <span class="fa">FA</span><span class="bu">LALA</span><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star5"/></svg>
     </a>
     <nav aria-label="Navigation principale">
-      <a class="nav-offres" href="#offres">Les offres</a>
+      <a class="nav-offres" href="#visages">Qui suis-je</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Menu</span></button>
       <button class="mode" id="son" type="button" aria-pressed="true" aria-label="Couper le son de la bille"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><g class="ondes" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></g><path class="barre" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"/></svg></button>
       <button class="mode" id="mode" type="button" aria-label="Passer en mode clair"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg></button>
-      <a class="btn small" href="diagnostic.html"><span class="m-hide">Mon diagnostic gratuit</span><span class="m-show">Diagnostic gratuit</span></a>
+      <a class="btn small" href="#diagnostic">Me contacter</a>
     </nav>
   </div>
 </header>
@@ -907,24 +908,14 @@ body.menu-ouvert{overflow:hidden}
   </div>
   <div class="wrap">
     <ul class="m-liste">
-      <li class="m-sep">Les offres</li>
-      <li><a href="#offres"><b>Les offres en détail</b><span class="q">Les 2 offres, expliquées sur cette page</span></a></li>
-      <li><a href="#choisir"><b>Comparer les offres</b><span class="q">Le tableau, ligne par ligne</span></a></li>
-      <li><a href="#petit-guide"><b>Le Petit Guide</b><span class="q">29 € · pour démarrer seul·e</span></a></li>
-      <li><a href="#forfait"><b>Le Nouveau Départ</b><span class="q">Sur devis</span></a></li>
-      <li class="m-sep">Sur mesure</li>
-      <li><a href="vitrine-a-la-demande.html"><b>Votre vitrine digitale</b><span class="q">Ajoutez ce qu'il vous faut, voyez le prix</span></a></li>
-      <li><a href="sur-mesure.html"><b>Votre temps</b><span class="q">Le site, et le temps gagné</span></a></li>
-      <li class="m-sep">Vous</li>
       <li><a href="#visages"><b>Qui suis-je</b><span class="q">Moi, c’est Fanny</span></a></li>
-      <li><a href="#questions"><b>Vos questions</b><span class="q">Engagement, délais, temps</span></a></li>
-      <li><a href="mailto:contact@falala.fr"><b>Me contacter</b><span class="q">contact@falala.fr</span></a></li>
+      <li><a href="#parcours"><b>Mon parcours</b><span class="q">De Paris à la Bretagne</span></a></li>
+      <li><a href="#offres"><b>Ce que je fais</b><span class="q">Un problème, une solution</span></a></li>
+      <li><a href="#questions"><b>Vos questions</b><span class="q">Temps, image, visuels</span></a></li>
+      <li><a href="#diagnostic"><b>Me contacter</b><span class="q">contact@falala.fr</span></a></li>
     </ul>
   </div>
-  <div class="wrap m-cta">
-    <p>Vous ne savez pas par où commencer&nbsp;? Le diagnostic est gratuit.</p>
-    <a class="btn" href="diagnostic.html">Mon diagnostic gratuit</a>
-  </div>
+  
 </div>
 
 <main id="top">
@@ -946,8 +937,7 @@ body.menu-ouvert{overflow:hidden}
       <div class="hero-foot">
         <p><b>Insta, Facebook, Google… ça vous fait mal au crâne&nbsp;? Fanny gère pour vous.</b><br>Commerçants et artisans, avec ou sans vitrine.</p>
         <div class="act">
-          <a class="btn" href="diagnostic.html">Mon diagnostic gratuit</a>
-          <div class="badge" aria-hidden="true"><svg><use href="#s-burst"/></svg><b><span>3</span>min</b></div>
+          <a class="btn" href="#diagnostic">Me contacter</a>
         </div>
       </div>
     </div>
@@ -962,57 +952,6 @@ body.menu-ouvert{overflow:hidden}
   
 
   
-  <section class="offres" id="offres">
-    <div class="wrap">
-      <h2 class="big">Un problème&nbsp;?<br><span class="w">Une solution.</span></h2>
-      <div class="cards tiers">
-        <article id="offre-google" class="card" style="--bg:var(--soleil);--pat:conic-gradient(var(--encre) 25%,var(--blanc) 0 50%,var(--encre) 0 75%,var(--blanc) 0) 0 0/16px 16px"><p class="pb">«&nbsp;On ne me trouve pas&nbsp;»</p><h3 class="nom">Le Coup de propre</h3><div class="px2"><span class="px">129&nbsp;€ <small>une fois</small></span><span class="puis-mois vide">sans abonnement</span></div><p class="resume">Quand on vous cherche sur Google, Instagram ou Facebook, on trouve les bons horaires, le bon numéro et les bonnes images. Partout pareil, en 48&nbsp;h. Le Petit Guide vous est offert.</p><p class="remplace">Fini les clients qui trouvent porte close à cause d'horaires faux.</p><details class="cd"><summary><span class="cd-o">En détail ↓</span><span class="cd-f">Replier ↑</span></summary><div class="cd-c"><div class="cd-b"><span class="cd-i" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#s-star5"/></svg></span><div><p class="cd-h">Je reçois</p><p>Votre commerce aussi beau en ligne qu'en vrai&nbsp;: vos pages remises au propre, avec les bonnes infos, votre logo et vos bannières partout. Prêt en 48&nbsp;h.</p><p class="cd-chips"><span>Google</span><span>Instagram</span><span>Facebook</span><span>Bons horaires</span><span>Les bonnes images</span><span>3 publications Google</span><span>Lien pour les avis</span><span>Petit Guide offert</span></p></div></div><div class="cd-b"><span class="cd-i" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#s-moon"/></svg></span><div><p class="cd-h">Ça remplace</p><p>Les soirées à chercher comment faire tout seul, et les clients qui trouvent porte close à cause d'horaires faux.</p></div></div><div class="cd-b"><span class="cd-i" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#s-sun"/></svg></span><div><p class="cd-h">Le prix, en clair</p><div class="cd-px"><p class="cd-ail"><small>Ailleurs</small><b>Pub presse</b><span>vue 1 semaine, puis jetée</span></p><p class="cd-ici"><small>Ici</small><b>129&nbsp;€</b><span>une fois, et ça reste</span></p></div><p class="cd-n">Vous, vous remplissez un formulaire de 10&nbsp;minutes. C'est tout.</p></div></div><div class="cd-b"><span class="cd-i" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#s-eye"/></svg></span><div><p class="cd-h">Par exemple</p><p>Un plombier&nbsp;: ses clients voient enfin les bons horaires, ses photos de chantier, et l'appellent en un clic.</p></div></div><p class="cd-plus"><a href="offres.html#coup-de-propre">Tout le détail sur la page des offres →</a></p></div></details><div class="card-pied"><a class="btn small" href="https://buy.stripe.com/7sY6oJ5T55Yf9iGd2vcMM01" rel="noopener">Je commande</a></div></article>
-        <article id="offre-suivi" class="card dk" style="--bg:var(--rouge);--pat:repeating-linear-gradient(-45deg,var(--encre) 0 8px,var(--blanc) 8px 16px)"><p class="pb">«&nbsp;Je n'ai pas le temps&nbsp;»</p><h3 class="nom">La Saison FAbuleuse</h3><div class="px2"><span class="px">390&nbsp;€ <small>une fois</small></span><span class="puis-mois vide">sans abonnement</span></div><p class="mini-hist">La mise en place : la marque au propre, et le guide pour écrire l'histoire.</p><div class="px2"><span class="px">129&nbsp;€ <small>/ mois</small></span><span class="puis-mois vide">suivi mensuel</span></div><p class="mini-hist">Du mois 2 au mois 6. Engagement de 6 mois, puis mois par mois.</p><p class="resume">Votre style, dessiné pour vous par une vraie graphiste. Puis chaque mois&nbsp;: 8&nbsp;publications prêtes, une nouvelle sur Google, une réponse à chaque avis, et vos vrais chiffres.</p><p class="remplace">Fini le dimanche soir à chercher quoi publier.</p><details class="cd"><summary><span class="cd-o">En détail ↓</span><span class="cd-f">Replier ↑</span></summary><div class="cd-c"><div class="cd-b"><span class="cd-i" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#s-star5"/></svg></span><div><p class="cd-h">Je reçois</p><p>À partir de votre logo, on crée une charte pour vous, par une vraie graphiste. Puis chaque mois, tout est prêt pour vous.</p><p class="cd-chips"><span>Une charte à vos couleurs</span><span>10 modèles</span><span>Le programme du trimestre</span><span>8 publications / mois</span><span>1 nouvelle Google / mois</span><span>Réponses aux avis</span><span>Vos chiffres du mois</span></p></div></div><div class="cd-b"><span class="cd-i" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#s-moon"/></svg></span><div><p class="cd-h">Ça remplace</p><p>Le «&nbsp;qu'est-ce que je poste&nbsp;?&nbsp;» du dimanche soir, et les publications faites à la va-vite.</p></div></div><div class="cd-b"><span class="cd-i" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#s-sun"/></svg></span><div><p class="cd-h">Le prix, en clair</p><div class="cd-px"><p class="cd-ail"><small>Ailleurs</small><b>≈&nbsp;800&nbsp;€</b><span>un shooting, une fois</span></p><p class="cd-ici"><small>Ici</small><b>≈&nbsp;4&nbsp;€/jour</b><span>des publications chaque mois</span></p></div><p class="cd-n">390&nbsp;€ le premier mois, pour mettre la marque au propre, puis 129&nbsp;€/mois du mois 2 au mois 6, engagement de 6 mois.</p></div></div><div class="cd-b"><span class="cd-i" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#s-eye"/></svg></span><div><p class="cd-h">Par exemple</p><p>Un masseur&nbsp;: en janvier, ses publications «&nbsp;après les fêtes&nbsp;» sont prêtes, et il voit combien de gens ont cherché la route vers son cabinet.</p></div></div><p class="cd-plus"><a href="offres.html#saison-fabuleuse">Tout le détail sur la page des offres →</a></p></div></details><div class="card-pied"><a class="btn small" href="diagnostic.html" data-offre="accomp">Je choisis</a></div></article>
-        <article id="forfait" class="card dk prem" style="--bg:var(--encre);--pat:radial-gradient(circle,var(--encre) 0 4px,transparent 4.5px) 0 0/16px 16px,var(--fluo-citron)"><p class="pb">«&nbsp;Je veux tout remettre à zéro&nbsp;»</p><h3 class="nom">Le Nouveau Départ</h3><div class="px2"><span class="px">Sur devis</span><span class="puis-mois vide">refonte complète</span></div><p class="mini-hist">Image, site et suivi, faits sur mesure après un échange.</p><p class="resume">Votre image dessinée (logo, couleurs), un site d'une page relié à Google et à vos réseaux, 8&nbsp;publications par mois et un post Google, puis un suivi qui tourne chaque mois.</p><p class="remplace">Un site qui vit avec vos réseaux, au lieu d'un site qui ne bouge plus.</p><p class="note">Tout compris, après un échange. Ensuite, le suivi mensuel est au choix.</p><details class="cd"><summary><span class="cd-o">En détail ↓</span><span class="cd-f">Replier ↑</span></summary><div class="cd-c"><div class="cd-b"><span class="cd-i" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#s-star5"/></svg></span><div><p class="cd-h">Je reçois</p><p>Tout repart à neuf, et tout est relié&nbsp;: votre image, votre site, Google et vos réseaux.</p><p class="cd-chips"><span>Logo et couleurs</span><span>Site d'une page</span><span>8 publications / mois</span><span>1 nouvelle Google / mois</span><span>Tout le Coup de propre</span><span>Suivi mensuel dès le mois 2</span></p></div></div><div class="cd-b"><span class="cd-i" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#s-moon"/></svg></span><div><p class="cd-h">Ça remplace</p><p>Le site qui ne bouge plus, et le graphiste, le photographe et le journal qui ne se parlent pas.</p></div></div><div class="cd-b"><span class="cd-i" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#s-sun"/></svg></span><div><p class="cd-h">Le prix, en clair</p><div class="cd-px"><p class="cd-ail"><small>Ailleurs</small><b>≈&nbsp;4&nbsp;000&nbsp;€</b><span>un site seul</span></p><p class="cd-ici"><small>Ici</small><b>Sur devis</b><span>image + site + suivi mensuel</span></p></div><p class="cd-n">Sur devis, après un échange.</p></div></div><div class="cd-b"><span class="cd-i" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#s-eye"/></svg></span><div><p class="cd-h">Par exemple</p><p>Une épicerie qui ouvre&nbsp;: en 4 semaines, logo, vitrine, site et premières publications sont prêts pour le premier jour.</p></div></div><p class="cd-plus"><a href="offres.html#nouveau-depart">Tout le détail sur la page des offres →</a></p></div></details><div class="card-pied"><a class="btn small" href="mailto:contact@falala.fr">Me contacter</a></div></article>
-        
-      </div>
-      <p class="sous-cartes">Chaque offre reprend tout ce qu'il y a dans la précédente, et en ajoute. Vous hésitez&nbsp;? Le <a href="diagnostic.html">diagnostic gratuit</a> vous dit en 3&nbsp;minutes celle qui vous va. Ou lisez <a href="offres.html">les offres en détail</a>.</p>
-      <aside class="guide" id="petit-guide" aria-label="Le Petit Guide FAbuleux, 29 €">
-        <img class="guide-cov" src="guide-couverture.jpg" width="360" height="510" alt="Couverture du Petit Guide FAbuleux" loading="lazy">
-        <div class="guide-txt">
-          <p class="guide-k">Pour démarrer seul·e</p>
-          <h3 class="guide-t">Le Petit Guide FAbuleux</h3>
-          <p class="guide-p">Quoi faire, et dans quel ordre, pour qu'on vous trouve. 15&nbsp;minutes par semaine.</p>
-        </div>
-        <div class="guide-cta">
-          <p class="guide-px">29&nbsp;€</p>
-          <a class="btn" href="https://buy.stripe.com/14A5kF6X9aev0Ma7IbcMM03" rel="noopener">J'achète le guide</a>
-        </div>
-        <p class="guide-d">PDF de 12&nbsp;pages. Offert avec le Coup de propre.</p>
-      </aside>
-      <aside class="deja" aria-label="Vous avez déjà payé pour être vu">
-        <h3 class="deja-t">Vous avez déjà payé pour être vu, et ça n'a pas servi&nbsp;?</h3>
-        <ul class="deja-l">
-          <li><b>La pub dans le journal</b><span>Lue une semaine, puis jetée. Votre page Google, elle, est vue tous les jours, et vous voyez combien de gens vous appellent.</span></li>
-          <li><b>Le site qui ne bouge plus</b><span>Fait une fois, jamais mis à jour, oublié par Google. Chez nous, le site est relié à Google et à vos réseaux&nbsp;: ce que vous publiez le fait vivre.</span></li>
-          <li><b>Les photos qui dorment</b><span>Des photos rangées dans un dossier, ou qu'on n'aime pas. Ici, vos photos, même celles du téléphone, servent chaque mois sur Google, Instagram et Facebook.</span></li>
-        </ul>
-        <p class="deja-f">On relie tout, et ça continue de travailler pour vous. Avec des visuels dessinés pour votre commerce.</p>
-      </aside>
-      <div class="liens-offres"><details class="depli depli-bar" id="choisir" open><summary><span>Comparer les 2 offres côte à côte<small>Le tableau, ligne par ligne</small></span><span class="ouvrir">Voir le détail ↓</span></summary><div class="depli-c"><div class="replier-haut"><button class="replier" type="button" data-replier>▲ Replier</button></div><p class="cmp-intro">Deux offres, et une refonte sur devis. Chaque offre reprend ce qu'il y a avant, et en ajoute.</p>
-      <div class="cmp-wrap"><table class="cmp"><thead><tr><th></th><th class="c0"><small>« On me voit »</small>Le Coup de propre<span>129 € une fois</span></th><th class="c1"><small>« On me reconnaît »</small>La Saison FAbuleuse<span>390 € une fois, sans abonnement</span></th></tr></thead><tbody><tr class="grp"><th scope="rowgroup"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-eye"/></svg>Être vu</th><td class="c0"></td><td class="c1"></td></tr><tr><th scope="row">Votre page Google remise au propre <span style="font-weight:400">(horaires, fêtes, description, photos)</span></th><td class="c0 ok"><span class="tick" aria-label="Oui">✓</span></td><td class="c1 ok"><span class="tick" aria-label="Oui">✓</span></td></tr><tr><th scope="row">Instagram au propre <span style="font-weight:400">(photo, petit texte du haut, lien, les 3 ronds sous le profil)</span></th><td class="c0 ok"><span class="tick" aria-label="Oui">✓</span></td><td class="c1 ok"><span class="tick" aria-label="Oui">✓</span></td></tr><tr><th scope="row">Facebook au propre <span style="font-weight:400">(photo, couverture, « À propos », bouton Appeler)</span></th><td class="c0 ok"><span class="tick" aria-label="Oui">✓</span></td><td class="c1 ok"><span class="tick" aria-label="Oui">✓</span></td></tr><tr><th scope="row">Mêmes nom, adresse, horaires, téléphone partout</th><td class="c0 ok"><span class="tick" aria-label="Oui">✓</span></td><td class="c1 ok"><span class="tick" aria-label="Oui">✓</span></td></tr><tr><th scope="row">Page créée si elle n&#x27;existe pas</th><td class="c0 ok"><span class="tick" aria-label="Oui">✓</span></td><td class="c1 ok"><span class="tick" aria-label="Oui">✓</span></td></tr><tr class="grp"><th scope="rowgroup"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-star5"/></svg>Être reconnu</th><td class="c0"></td><td class="c1"></td></tr><tr><th scope="row">Votre style <span style="font-weight:400">(couleurs, polices, façon de parler)</span></th><td class="c0 no">Possible, sur devis</td><td class="c1"><span class="tick" aria-hidden="true">✓</span> Version simple, à partir de votre logo</td></tr><tr><th scope="row">Modèles de publications à vos couleurs</th><td class="c0 no">Possible, sur devis</td><td class="c1"><span class="tick" aria-hidden="true">✓</span> 10 modèles</td></tr><tr><th scope="row">Site internet</th><td class="c0 no">Possible, sur devis</td><td class="c1 no">Non (sur devis)</td></tr><tr class="grp"><th scope="rowgroup"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-flower"/></svg>Être suivi chaque mois</th><td class="c0"></td><td class="c1"></td></tr><tr><th scope="row">Le programme&nbsp;: un but + le calendrier de votre commerce</th><td class="c0 no">Possible, sur devis</td><td class="c1 ok"><span class="tick" aria-label="Oui">✓</span></td></tr><tr><th scope="row">Un thème par mois, lié à la saison</th><td class="c0 no">Possible, sur devis</td><td class="c1 ok"><span class="tick" aria-label="Oui">✓</span></td></tr><tr><th scope="row">Publications prêtes chaque mois</th><td class="c0 no">Aucune : c'est une remise au propre</td><td class="c1"><span class="tick" aria-hidden="true">✓</span> 8 par mois</td></tr><tr><th scope="row">Une nouvelle sur votre page Google</th><td class="c0 no">Possible, sur devis</td><td class="c1"><span class="tick" aria-hidden="true">✓</span> 1 par mois</td></tr><tr><th scope="row">Avis Google</th><td class="c0">5 réponses types + un lien pour demander des avis</td><td class="c1"><span class="tick" aria-hidden="true">✓</span> Une réponse à chaque nouvel avis</td></tr><tr><th scope="row">Vos vrais chiffres <span style="font-weight:400">(appels, demandes de route, clics, avis)</span></th><td class="c0 no">Possible, sur devis</td><td class="c1"><span class="tick" aria-hidden="true">✓</span> Chaque mois</td></tr><tr class="grp"><th scope="rowgroup"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-sun"/></svg>L&#x27;argent</th><td class="c0"></td><td class="c1"></td></tr><tr><th scope="row">Prix</th><td class="c0">129 € une fois, Petit Guide offert</td><td class="c1">390 € une fois, puis 129 €/mois du mois 2 au mois 6</td></tr><tr><th scope="row">Comment ça se paie</th><td class="c0">À la commande</td><td class="c1">À la commande, en 3 fois sur demande. Coup de propre déduit s&#x27;il date du mois</td></tr><tr><th scope="row">Ensuite</th><td class="c0">Rien d'autre à payer</td><td class="c1">129 €/mois du mois 2 au mois 6, engagement de 6 mois, puis mois par mois</td></tr><tr class="grp"><th scope="rowgroup"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-moon"/></svg>Le temps</th><td class="c0"></td><td class="c1"></td></tr><tr><th scope="row">Délai</th><td class="c0">48 h ouvrées</td><td class="c1">Environ 2 semaines, puis chaque mois</td></tr><tr><th scope="row">Ce que vous faites</th><td class="c0">Un formulaire de 10 min, les accès, quelques photos</td><td class="c1">Pareil + un appel de 30 min, puis vous publiez (ou envoyez une photo)</td></tr></tbody></table></div>
-      <div class="cmp-m"><article class="cm c0"><small>« On me voit »</small><h3>Le Coup de propre</h3><p class="cm-px">129 € une fois</p><h4>Être vu</h4><ul><li class="">Votre page Google remise au propre</li><li class="">Une affiche d'avis à poser sur place</li><li class="">Instagram au propre</li><li class="">Facebook au propre</li><li class="">Mêmes nom, adresse, horaires, téléphone partout</li><li class="">Page créée si elle n'existe pas</li></ul><h4>Après la remise au propre</h4><ul><li class="">Avis Google&nbsp;: 5 réponses types + un lien pour demander des avis</li></ul><h4>L&#x27;argent</h4><ul><li class="">Prix&nbsp;: 129 € une fois</li><li class="">Comment ça se paie&nbsp;: À la commande</li><li class="">Ensuite&nbsp;: rien d'autre à payer</li></ul><h4>Le temps</h4><ul><li class="">Délai&nbsp;: 48 h ouvrées</li><li class="">Ce que vous faites&nbsp;: Un formulaire de 10 min, les accès, quelques photos</li></ul></article><article class="cm c1"><small>« On me reconnaît »</small><h3>La Saison FAbuleuse</h3><p class="cm-px">390 € une fois, puis 129 €/mois du mois 2 au mois 6</p><h4>Être vu</h4><ul><li class="">Votre page Google remise au propre</li><li class="">Instagram au propre</li><li class="">Facebook au propre</li><li class="">Mêmes nom, adresse, horaires, téléphone partout</li><li class="">Page créée si elle n'existe pas</li></ul><h4>Être reconnu</h4><ul><li class="">Votre style&nbsp;: Version simple, à partir de votre logo</li><li class="">Modèles de publications à vos couleurs&nbsp;: 10 modèles</li><li class="no">Site internet&nbsp;: Non (sur devis)</li></ul><h4>Être suivi chaque mois</h4><ul><li class="">Le programme&nbsp;: un but + le calendrier de votre commerce</li><li class="">Un thème par mois, lié à la saison</li><li class="">Publications prêtes chaque mois&nbsp;: 8 par mois</li><li class="">Une nouvelle sur votre page Google&nbsp;: 1 par mois</li><li class="">Avis Google&nbsp;: Une réponse à chaque nouvel avis</li><li class="">Vos vrais chiffres&nbsp;: Chaque mois</li></ul><h4>L&#x27;argent</h4><ul><li class="">Prix&nbsp;: 390 € une fois, puis 129 €/mois du mois 2 au mois 6</li><li class="">Comment ça se paie&nbsp;: À la commande, en 3 fois sur demande. Coup de propre déduit s&#x27;il date du mois</li><li class="">Ensuite&nbsp;: 129 €/mois du mois 2 au mois 6, engagement de 6 mois</li></ul><h4>Le temps</h4><ul><li class="">Délai&nbsp;: Environ 2 semaines, puis chaque mois</li><li class="">Ce que vous faites&nbsp;: Pareil + un appel de 30 min, puis vous publiez (ou envoyez une photo)</li></ul></article></div>
-      <p class="mentions-tva">Le Nouveau Départ (image, site et suivi) : sur devis. Plus loin, sur devis : logo et charte, plan marketing, site internet, outils IA. Options sur devis&nbsp;: animations pour vos stories, vidéos simples, site plus complet, outils sur mesure. Prix nets, TVA non applicable, art. 293 B du CGI. <a href="cgv.html">Conditions générales de vente</a>.</p>
-    <div class="replier-bas"><button class="replier" type="button" data-replier>▲ Replier</button></div></div></details></div>
-      </div>
-  </section>
-
-  
-
-  <section class="collage" data-p="through" aria-label="Univers FALALA" data-way="0.96,0.2 0.04,0.85">
-    <div class="c-rows" aria-hidden="true">
-      <div class="c-row a"><div class="mt mt-rayures"></div><div class="mt mt-cible"></div><div class="mt mt-damier"></div><div class="mt mt-pois"></div><div class="mt mt-oeil"><svg viewBox="0 0 100 100"><path d="M0 100 A50 50 0 0 1 100 100Z" fill="var(--indigo)"/><circle cx="50" cy="58" r="22" fill="var(--blanc)"/><circle cx="50" cy="58" r="11" fill="var(--encre)"/><circle cx="50" cy="22" r="12" fill="var(--fluo-rose)"/></svg></div><div class="mt mt-losanges"></div><div class="mt mt-arc"></div><div class="mt mt-blob"><svg viewBox="0 0 100 100"><path fill="var(--fluo-rose)" d="M50 12c10 0 12 14 22 14s18-6 20 6-12 16-10 26 14 16 6 24-18-2-26 4-6 16-16 14-6-14-14-18-22 2-24-10 12-12 10-22-14-14-4-24 18 2 22-4 4-10 14-10z"/></svg></div><div class="mt mt-fanions"><svg viewBox="0 0 100 100"><path d="M0 0h50L25 50z" fill="var(--rouge)"/><path d="M50 0h50L75 50z" fill="var(--soleil)"/><path d="M0 50h50L25 100z" fill="var(--indigo)"/><path d="M50 50h50L75 100z" fill="var(--vert)"/><circle cx="25" cy="16" r="7" fill="var(--blanc)"/><circle cx="75" cy="16" r="7" fill="var(--encre)"/><circle cx="25" cy="66" r="7" fill="var(--soleil)"/><circle cx="75" cy="66" r="7" fill="var(--blanc)"/></svg></div><div class="mt mt-diag"></div><div class="mt mt-etoile"><svg viewBox="0 0 100 100"><polygon fill="var(--fluo-citron)" points="50.0,6.0 57.8,23.0 74.0,11.4 71.2,29.8 90.6,27.0 79.0,43.2 96.0,50.0 79.0,56.8 90.6,73.0 71.2,70.2 74.0,88.6 57.8,77.0 50.0,94.0 42.2,77.0 26.0,88.6 28.8,70.2 9.4,73.0 21.0,56.8 4.0,50.0 21.0,43.2 9.4,27.0 28.8,29.8 26.0,11.4 42.2,23.0"/></svg></div><div class="mt mt-bandes"></div><div class="mt mt-confettis"></div><div class="mt mt-lignes"></div></div>
-      <div class="c-row b"><div class="mt mt-bandes"></div><div class="mt mt-etoile"><svg viewBox="0 0 100 100"><polygon fill="var(--fluo-citron)" points="50.0,6.0 57.8,23.0 74.0,11.4 71.2,29.8 90.6,27.0 79.0,43.2 96.0,50.0 79.0,56.8 90.6,73.0 71.2,70.2 74.0,88.6 57.8,77.0 50.0,94.0 42.2,77.0 26.0,88.6 28.8,70.2 9.4,73.0 21.0,56.8 4.0,50.0 21.0,43.2 9.4,27.0 28.8,29.8 26.0,11.4 42.2,23.0"/></svg></div><div class="mt mt-diag"></div><div class="mt mt-fanions"><svg viewBox="0 0 100 100"><path d="M0 0h50L25 50z" fill="var(--rouge)"/><path d="M50 0h50L75 50z" fill="var(--soleil)"/><path d="M0 50h50L25 100z" fill="var(--indigo)"/><path d="M50 50h50L75 100z" fill="var(--vert)"/><circle cx="25" cy="16" r="7" fill="var(--blanc)"/><circle cx="75" cy="16" r="7" fill="var(--encre)"/><circle cx="25" cy="66" r="7" fill="var(--soleil)"/><circle cx="75" cy="66" r="7" fill="var(--blanc)"/></svg></div><div class="mt mt-blob"><svg viewBox="0 0 100 100"><path fill="var(--fluo-rose)" d="M50 12c10 0 12 14 22 14s18-6 20 6-12 16-10 26 14 16 6 24-18-2-26 4-6 16-16 14-6-14-14-18-22 2-24-10 12-12 10-22-14-14-4-24 18 2 22-4 4-10 14-10z"/></svg></div><div class="mt mt-arc"></div><div class="mt mt-losanges"></div><div class="mt mt-oeil"><svg viewBox="0 0 100 100"><path d="M0 100 A50 50 0 0 1 100 100Z" fill="var(--indigo)"/><circle cx="50" cy="58" r="22" fill="var(--blanc)"/><circle cx="50" cy="58" r="11" fill="var(--encre)"/><circle cx="50" cy="22" r="12" fill="var(--fluo-rose)"/></svg></div><div class="mt mt-pois"></div><div class="mt mt-damier"></div><div class="mt mt-cible"></div><div class="mt mt-rayures"></div><div class="mt mt-lignes"></div><div class="mt mt-confettis"></div></div>
-    </div>
-  </section>
-
-  
-
   <section class="visages" id="visages" data-way="0.975,0.1 0.975,0.9">
     <div class="wrap">
       <h2 class="big">Une vraie personne,<br><span class="w" style="color:var(--accent-2)">zéro jargon</span></h2>
@@ -1024,7 +963,7 @@ body.menu-ouvert{overflow:hidden}
           <p>J'ai pensé chaque étape pour qu'elle soit simple et rapide : des outils malins font le travail répétitif, et moi je veille à ce que tout soit juste, clair et à votre image.</p>
         </div>
       </article>
-      <details class="plus parcours" id="parcours"><summary>Mon parcours</summary>
+      <div class="parcours" id="parcours">
         <p class="parcours-intro">J'ai toujours fait la même chose : rendre un lieu beau, et faire en sorte qu'on le voie.</p>
         <ol class="frise">
           <li style="--c:var(--soleil)"><span class="lieu">Paris</span><p>Je relooke de petits appartements loués aux voyageurs. Première leçon : une belle image remplit l'agenda.</p></li>
@@ -1033,10 +972,45 @@ body.menu-ouvert{overflow:hidden}
           <li style="--c:var(--vert)"><span class="lieu">Bretagne</span><p>Depuis le Covid, je gère la communication du Malvern et du Marcellin : des milliers d'abonnés, une très bonne visibilité, et beaucoup de tâches automatisées pour gagner du temps et de l'argent.</p></li>
         </ol>
         <div class="pourquoi"><b>Pourquoi FALALA</b><p>En tenant nos propres lieux, j'ai vu des commerçants voisins, des amis, galérer. Pas pour gagner le concours de la meilleure note Google : juste pour être vus, pour exister. Nous, on avait les outils. Eux non. FALALA, c'est pour leur donner les mêmes.</p></div>
-        <div class="replier-bas"><button class="replier" type="button" data-replier>▲ Replier</button></div>
-      </details>
+        
+      </div>
     </div>
   </section>
+
+  <section class="collage" data-p="through" aria-label="Univers FALALA" data-way="0.96,0.2 0.04,0.85">
+    <div class="c-rows" aria-hidden="true">
+      <div class="c-row a"><div class="mt mt-rayures"></div><div class="mt mt-cible"></div><div class="mt mt-damier"></div><div class="mt mt-pois"></div><div class="mt mt-oeil"><svg viewBox="0 0 100 100"><path d="M0 100 A50 50 0 0 1 100 100Z" fill="var(--indigo)"/><circle cx="50" cy="58" r="22" fill="var(--blanc)"/><circle cx="50" cy="58" r="11" fill="var(--encre)"/><circle cx="50" cy="22" r="12" fill="var(--fluo-rose)"/></svg></div><div class="mt mt-losanges"></div><div class="mt mt-arc"></div><div class="mt mt-blob"><svg viewBox="0 0 100 100"><path fill="var(--fluo-rose)" d="M50 12c10 0 12 14 22 14s18-6 20 6-12 16-10 26 14 16 6 24-18-2-26 4-6 16-16 14-6-14-14-18-22 2-24-10 12-12 10-22-14-14-4-24 18 2 22-4 4-10 14-10z"/></svg></div><div class="mt mt-fanions"><svg viewBox="0 0 100 100"><path d="M0 0h50L25 50z" fill="var(--rouge)"/><path d="M50 0h50L75 50z" fill="var(--soleil)"/><path d="M0 50h50L25 100z" fill="var(--indigo)"/><path d="M50 50h50L75 100z" fill="var(--vert)"/><circle cx="25" cy="16" r="7" fill="var(--blanc)"/><circle cx="75" cy="16" r="7" fill="var(--encre)"/><circle cx="25" cy="66" r="7" fill="var(--soleil)"/><circle cx="75" cy="66" r="7" fill="var(--blanc)"/></svg></div><div class="mt mt-diag"></div><div class="mt mt-etoile"><svg viewBox="0 0 100 100"><polygon fill="var(--fluo-citron)" points="50.0,6.0 57.8,23.0 74.0,11.4 71.2,29.8 90.6,27.0 79.0,43.2 96.0,50.0 79.0,56.8 90.6,73.0 71.2,70.2 74.0,88.6 57.8,77.0 50.0,94.0 42.2,77.0 26.0,88.6 28.8,70.2 9.4,73.0 21.0,56.8 4.0,50.0 21.0,43.2 9.4,27.0 28.8,29.8 26.0,11.4 42.2,23.0"/></svg></div><div class="mt mt-bandes"></div><div class="mt mt-confettis"></div><div class="mt mt-lignes"></div></div>
+      <div class="c-row b"><div class="mt mt-bandes"></div><div class="mt mt-etoile"><svg viewBox="0 0 100 100"><polygon fill="var(--fluo-citron)" points="50.0,6.0 57.8,23.0 74.0,11.4 71.2,29.8 90.6,27.0 79.0,43.2 96.0,50.0 79.0,56.8 90.6,73.0 71.2,70.2 74.0,88.6 57.8,77.0 50.0,94.0 42.2,77.0 26.0,88.6 28.8,70.2 9.4,73.0 21.0,56.8 4.0,50.0 21.0,43.2 9.4,27.0 28.8,29.8 26.0,11.4 42.2,23.0"/></svg></div><div class="mt mt-diag"></div><div class="mt mt-fanions"><svg viewBox="0 0 100 100"><path d="M0 0h50L25 50z" fill="var(--rouge)"/><path d="M50 0h50L75 50z" fill="var(--soleil)"/><path d="M0 50h50L25 100z" fill="var(--indigo)"/><path d="M50 50h50L75 100z" fill="var(--vert)"/><circle cx="25" cy="16" r="7" fill="var(--blanc)"/><circle cx="75" cy="16" r="7" fill="var(--encre)"/><circle cx="25" cy="66" r="7" fill="var(--soleil)"/><circle cx="75" cy="66" r="7" fill="var(--blanc)"/></svg></div><div class="mt mt-blob"><svg viewBox="0 0 100 100"><path fill="var(--fluo-rose)" d="M50 12c10 0 12 14 22 14s18-6 20 6-12 16-10 26 14 16 6 24-18-2-26 4-6 16-16 14-6-14-14-18-22 2-24-10 12-12 10-22-14-14-4-24 18 2 22-4 4-10 14-10z"/></svg></div><div class="mt mt-arc"></div><div class="mt mt-losanges"></div><div class="mt mt-oeil"><svg viewBox="0 0 100 100"><path d="M0 100 A50 50 0 0 1 100 100Z" fill="var(--indigo)"/><circle cx="50" cy="58" r="22" fill="var(--blanc)"/><circle cx="50" cy="58" r="11" fill="var(--encre)"/><circle cx="50" cy="22" r="12" fill="var(--fluo-rose)"/></svg></div><div class="mt mt-pois"></div><div class="mt mt-damier"></div><div class="mt mt-cible"></div><div class="mt mt-rayures"></div><div class="mt mt-lignes"></div><div class="mt mt-confettis"></div></div>
+    </div>
+  </section>
+
+  <section class="offres" id="offres">
+    <div class="wrap">
+      <h2 class="big">Un problème&nbsp;?<br><span class="w">Une solution.</span></h2>
+      <div class="cards tiers">
+        <article class="card " style="--bg:var(--soleil);--pat:conic-gradient(var(--encre) 25%,var(--blanc) 0 50%,var(--encre) 0 75%,var(--blanc) 0) 0 0/16px 16px"><p class="pb">«&nbsp;On ne me trouve pas&nbsp;»</p><p class="resume">Quand on vous cherche sur Google, Instagram ou Facebook, on trouve les bons horaires, le bon numéro et les bonnes images. Partout pareil.</p><p class="remplace">Fini les clients qui trouvent porte close à cause d'horaires faux.</p></article>
+        <article class="card dk" style="--bg:var(--rouge);--pat:repeating-linear-gradient(-45deg,var(--encre) 0 8px,var(--blanc) 8px 16px)"><p class="pb">«&nbsp;Je n'ai pas le temps&nbsp;»</p><p class="resume">Votre style, dessiné pour vous par une vraie graphiste. Puis chaque mois&nbsp;: des publications prêtes, une nouvelle sur Google, une réponse à chaque avis, et vos vrais chiffres.</p><p class="remplace">Fini le dimanche soir à chercher quoi publier.</p></article>
+        <article class="card dk prem" style="--bg:var(--encre);--pat:radial-gradient(circle,var(--encre) 0 4px,transparent 4.5px) 0 0/16px 16px,var(--fluo-citron)"><p class="pb">«&nbsp;Je veux tout remettre à zéro&nbsp;»</p><p class="resume">Votre image dessinée (logo, couleurs), un site relié à Google et à vos réseaux, puis un suivi qui tourne chaque mois.</p><p class="remplace">Un site qui vit avec vos réseaux, au lieu d'un site qui ne bouge plus.</p></article>
+      </div>
+      <aside class="deja" aria-label="Vous avez déjà payé pour être vu">
+        <h3 class="deja-t">Vous avez déjà payé pour être vu, et ça n'a pas servi&nbsp;?</h3>
+        <ul class="deja-l">
+          <li><b>La pub dans le journal</b><span>Lue une semaine, puis jetée. Votre page Google, elle, est vue tous les jours, et vous voyez combien de gens vous appellent.</span></li>
+          <li><b>Le site qui ne bouge plus</b><span>Fait une fois, jamais mis à jour, oublié par Google. Ici, le site est relié à Google et à vos réseaux&nbsp;: ce que vous publiez le fait vivre.</span></li>
+          <li><b>Les photos qui dorment</b><span>Des photos rangées dans un dossier, ou qu'on n'aime pas. Ici, vos photos, même celles du téléphone, servent chaque mois sur Google, Instagram et Facebook.</span></li>
+        </ul>
+        <p class="deja-f">On relie tout, et ça continue de travailler pour vous. Avec des visuels dessinés pour votre commerce.</p>
+      </aside>
+      </div>
+  </section>
+
+  
+
+  
+
+  
+
+  
 
   
 
@@ -1045,15 +1019,12 @@ body.menu-ouvert{overflow:hidden}
 <section class="bloc faq" id="questions" data-way="0.97,0.1 0.97,0.9">
     <div class="wrap">
       <h2 class="big">Vos questions</h2>
-      <details><summary>Je n'y connais rien. C'est grave ?</summary><p>Pas du tout. C'est notre métier, pas le vôtre. On explique tout simplement.</p></details>
-      <details><summary>Je dois m'engager ?</summary><p>Le diagnostic est gratuit. Le Coup de propre se paie une fois : 129&nbsp;€. La Saison FAbuleuse : 390&nbsp;€ une fois, puis 129&nbsp;€/mois du mois 2 au mois 6, engagement de 6 mois, puis mois par mois sans engagement. Le Nouveau Départ : sur devis.</p></details>
-      <details><summary>Ça me prend combien de temps ?</summary><p>3 minutes pour le diagnostic, 10 minutes pour le formulaire de départ. Ensuite, vous n'avez plus rien à faire&nbsp;: je vous propose les documents, vous dites oui ou non. Avec la Saison FAbuleuse, vous pouvez aussi m'envoyer une photo par email quand vous voulez&nbsp;: je vous renvoie le post prêt.</p></details>
-      <details><summary>Et votre image, votre logo ?</summary><p>Oui. Le Nouveau Départ, une refonte complète de votre image, se fait sur devis : <a href="mailto:contact@falala.fr">écrivez-moi</a>. Je suis graphiste : je lis votre commerce comme une histoire, puis je lui donne une image claire et la même partout, de la vitrine à Google.</p></details>
-      <details><summary>Je préfère le faire moi-même. C'est possible ?</summary><p>Oui. Le Petit Guide FAbuleux (29&nbsp;€, PDF de 12&nbsp;pages) vous dit quoi faire pour votre fiche Google, vos avis et vos réseaux, en 15&nbsp;minutes par semaine. Et si vous prenez le Coup de propre, le guide vous est offert.</p></details>
-      <details><summary>Et après le Coup de propre ?</summary><p>Rien d'obligatoire. Si vous manquez de temps, passez à la Saison FAbuleuse&nbsp;: votre style choisi une fois, puis vos publications prêtes chaque mois. Si votre image fait amateur, une refonte complète est possible sur demande.</p></details>
+      <details><summary>Je n'y connais rien. C'est grave&nbsp;?</summary><p>Pas du tout. C'est mon métier, pas le vôtre. J'explique tout simplement.</p></details>
+      <details><summary>Ça me prend combien de temps&nbsp;?</summary><p>Un échange au départ, et quelques photos prises au téléphone. Ensuite, je vous propose, vous dites oui ou non.</p></details>
+      <details><summary>Et votre image, votre logo&nbsp;?</summary><p>Oui. Je suis graphiste&nbsp;: je lis votre commerce comme une histoire, puis je lui donne une image claire et la même partout, de la vitrine à Google.</p></details>
       <details><summary>Comment sont faits vos visuels&nbsp;?</summary><p>Votre style, vos couleurs et vos modèles de publications sont dessinés par moi, graphiste, pour votre commerce. Pas d'affiche toute faite qu'on retrouve chez le voisin.</p></details>
-      <details><summary>Vous faites aussi des vidéos ou des animations&nbsp;?</summary><p>Oui, en option&nbsp;: de petites animations pour vos stories, et le montage de vidéos simples à partir de ce que vous filmez. Sur devis.</p></details>
-      <details><summary>Vous faites aussi des outils sur mesure&nbsp;?</summary><p>Oui, en plus des offres&nbsp;: des outils no-code et IA pour vos devis, relances ou prises de rendez-vous. Sur devis, après un diagnostic gratuit.</p></details>
+      <details><summary>Vous faites aussi des vidéos ou des animations&nbsp;?</summary><p>Oui&nbsp;: de petites animations pour vos stories, et le montage de vidéos simples à partir de ce que vous filmez.</p></details>
+      <details><summary>Vous faites aussi des outils sur mesure&nbsp;?</summary><p>Oui&nbsp;: des outils no-code et IA pour vos devis, relances ou prises de rendez-vous.</p></details>
     </div>
   </section>
 
@@ -1064,16 +1035,14 @@ body.menu-ouvert{overflow:hidden}
     <div class="wrap">
       <div class="l">
         <h2 class="big">On en <span class="w">parle&nbsp;?</span></h2>
-        <p>Le plus simple&nbsp;: commencez par le diagnostic. C'est gratuit et sans engagement.</p>
-        <ul class="rassure">
-          <li>Gratuit</li><li>Sans engagement</li><li>3 minutes</li>
-        </ul>
+        <p>Racontez-moi votre commerce en quelques lignes, je vous réponds.</p>
+        <ul class="rassure"><li>Sans engagement</li><li>Sans jargon</li></ul>
       </div>
       <div class="diag-cta">
-        <p class="dc-t">3 minutes de questions, et vous voyez tout de suite&nbsp;:</p>
-        <ul><li>Votre score de visibilité</li><li>L'offre qui vous correspond</li><li>Puis vous choisissez&nbsp;: vous commandez, ou on s'appelle</li></ul>
-        <a class="btn envoi" href="diagnostic.html">Je commence mon diagnostic <span aria-hidden="true">→</span></a>
-        <p class="dc-m">Une question avant&nbsp;? <a href="mailto:contact@falala.fr">contact@falala.fr</a></p>
+        <p class="dc-t">Dites-moi simplement&nbsp;:</p>
+        <ul><li>Ce que vous faites, et où</li><li>Ce qui vous manque aujourd'hui</li><li>Ce que vous aimeriez qu'on voie de vous</li></ul>
+        <a class="btn envoi" href="mailto:contact@falala.fr">J'écris à Fanny <span aria-hidden="true">→</span></a>
+        <p class="dc-m"><a href="mailto:contact@falala.fr">contact@falala.fr</a></p>
       </div>
     </div>
   </section>
@@ -1089,7 +1058,6 @@ body.menu-ouvert{overflow:hidden}
     </div>
     <div style="display:grid;gap:6px;text-align:right">
       <p>falala.fr</p>
-      <p class="note"><a href="cgv.html" style="color:inherit">Conditions générales de vente</a></p>
       <p class="note">© 2026 FALALA</p>
     </div>
   </div>
