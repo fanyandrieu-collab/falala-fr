@@ -887,10 +887,32 @@ body.menu-ouvert{overflow:hidden}
 .hero .lead2{text-wrap:balance}
 @media(max-width:389px){.hero .frame span{font-size:11.5px!important;padding:5px 11px!important}}
 @media(max-width:700px){.hero .poster.slogan{--h:min(46px,calc((100vw - 60px) / 7.3))}}
-.metiers{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:clamp(18px,2vw,28px) auto 0;padding:0}
-.metiers li{background:var(--blanc);color:var(--encre);border:2px solid var(--encre);border-radius:999px;padding:5px 16px;font-weight:700;font-size:clamp(14.5px,1.35vw,19px);line-height:1.35;white-space:nowrap}
-@media(min-width:701px) and (max-width:1000px){.metiers{max-width:600px}}
-@media(max-width:700px){.metiers{gap:6px}.metiers li{padding:4px 11px}}
+/* Le tas d'étiquettes : empilé, puis étalé en nid d'abeille au clic */
+.tas{position:relative;width:min(100%,660px);height:var(--h,184px);margin:clamp(20px,2.2vw,30px) auto 0;transition:height .5s cubic-bezier(.3,1,.4,1)}
+.tas ul{list-style:none;margin:0;padding:0}
+.tas li{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:0;height:0;z-index:1;color:var(--encre);transform:rotate(var(--r));transition:left .55s cubic-bezier(.3,1.25,.5,1),top .55s cubic-bezier(.3,1.25,.5,1),transform .45s;transition-delay:calc(var(--i,0)*18ms)}
+.tas li.gros{z-index:2}
+.tas .etq,.tas .hexa{position:absolute;left:0;top:0;transform:translate(-50%,-50%);transition:opacity .25s,transform .45s}
+.tas .etq{background:var(--c);border:2px solid var(--encre);border-radius:10px;padding:5px 13px;white-space:nowrap;font-weight:700;font-size:16px;line-height:1.3;box-shadow:2px 2px 0 var(--encre)}
+.tas .gros .etq{font-family:var(--f-display);font-size:23px;padding:7px 17px}
+.tas .hexa{width:var(--hx,120px);height:calc(var(--hx,120px)*1.15);display:grid;place-items:center;opacity:0;transform:translate(-50%,-50%) scale(.4)}
+.tas .hexa svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tas .hexa path{fill:var(--c);stroke:var(--encre);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.tas .hexa b{position:relative;max-width:88%;text-align:center;font-weight:700;font-size:calc(var(--hx,120px)*.135);line-height:1.15}
+.tas button{position:absolute;inset:-6px;z-index:5;width:auto;background:none;border:0;padding:0;cursor:pointer;border-radius:20px}
+.tas button:focus-visible{outline:3px solid var(--indigo);outline-offset:4px}
+.tas button i{position:absolute;right:50%;bottom:-24px;width:34px;height:34px;margin-right:-17px;border-radius:50%;background:var(--encre);transition:transform .4s}
+.tas button i::before,.tas button i::after{content:"";position:absolute;left:10px;top:15.5px;width:14px;height:3px;border-radius:2px;background:var(--blanc)}
+.tas button i::after{transform:rotate(90deg)}
+.tas:not(.ouvert):hover li{transform:rotate(calc(var(--r)*1.7))}
+.tas.ouvert li{left:var(--ox);top:var(--oy);transform:none}
+.tas.ouvert .etq{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+.tas.ouvert .hexa{opacity:1;transform:translate(-50%,-50%)}
+.tas.ouvert button i{transform:rotate(45deg)}
+.tas + .lead2{margin-top:clamp(40px,3.4vw,48px)}
+@media(max-width:700px){.tas{height:var(--h,206px)}.tas li{left:calc(var(--mx)*1%);top:calc(var(--my)*1%)}.tas .gros .etq{font-size:16.5px;padding:6px 12px}.tas .etq{font-size:13.5px;padding:4px 9px}}
+@media(max-width:389px){.tas .gros .etq{font-size:15px;padding:5px 10px}.tas .etq{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.tas,.tas *{transition:none!important}}
 .farandole{overflow:hidden;margin-top:clamp(18px,2vw,30px);padding-top:14px}
 .farandole>div{display:flex;width:max-content;animation:farandole 70s linear infinite}
 .farandole span{display:flex;align-items:flex-end}
@@ -993,7 +1015,10 @@ body.menu-ouvert{overflow:hidden}
         <span class="ln">Vous êtes</span>
         <span class="ln"><span class="fa-blk">FA</span>buleux</span>
       </h1>
-      <ul class="metiers" aria-label="Ce que je fais"><li>Logo</li><li>Site internet</li><li>Réseaux sociaux</li><li>Page Google</li><li>Affiches</li><li>Décors</li><li>Outils sur mesure</li></ul>
+      <div class="tas" id="tas">
+        <ul aria-label="Ce que je fais"><li class="gros" style="--x:31;--y:20;--r:-4deg;--mx:27;--my:17;--c:var(--soleil)"><span class="etq">Visibilité</span><span class="hexa" aria-hidden="true"><svg viewBox="0 0 100 115" aria-hidden="true"><path d="M50 3 97 30V85L50 112 3 85V30Z"/></svg><b>Visibilité</b></span></li><li class="petit" style="--x:15;--y:33;--r:-9deg;--mx:9;--my:30;--c:var(--blanc)"><span class="etq">Affiches</span><span class="hexa" aria-hidden="true"><svg viewBox="0 0 100 115" aria-hidden="true"><path d="M50 3 97 30V85L50 112 3 85V30Z"/></svg><b>Affiches</b></span></li><li class="petit" style="--x:82;--y:30;--r:8deg;--mx:84;--my:31;--c:var(--blanc)"><span class="etq">Page Google</span><span class="hexa" aria-hidden="true"><svg viewBox="0 0 100 115" aria-hidden="true"><path d="M50 3 97 30V85L50 112 3 85V30Z"/></svg><b>Page Google</b></span></li><li class="gros" style="--x:61;--y:18;--r:3deg;--mx:69;--my:15;--c:var(--rose)"><span class="etq">Infographie</span><span class="hexa" aria-hidden="true"><svg viewBox="0 0 100 115" aria-hidden="true"><path d="M50 3 97 30V85L50 112 3 85V30Z"/></svg><b>Info&shy;graphie</b></span></li><li class="petit" style="--x:18;--y:63;--r:6deg;--mx:16;--my:57;--c:var(--blanc)"><span class="etq">Scénographie</span><span class="hexa" aria-hidden="true"><svg viewBox="0 0 100 115" aria-hidden="true"><path d="M50 3 97 30V85L50 112 3 85V30Z"/></svg><b>Scéno&shy;graphie</b></span></li><li class="gros" style="--x:43;--y:49;--r:2deg;--mx:37;--my:42;--c:var(--lilas)"><span class="etq">Charte graphique</span><span class="hexa" aria-hidden="true"><svg viewBox="0 0 100 115" aria-hidden="true"><path d="M50 3 97 30V85L50 112 3 85V30Z"/></svg><b>Charte graphique</b></span></li><li class="gros" style="--x:74;--y:47;--r:-6deg;--mx:85;--my:47;--c:var(--soleil)"><span class="etq">Logo</span><span class="hexa" aria-hidden="true"><svg viewBox="0 0 100 115" aria-hidden="true"><path d="M50 3 97 30V85L50 112 3 85V30Z"/></svg><b>Logo</b></span></li><li class="petit" style="--x:85;--y:60;--r:-7deg;--mx:90;--my:64;--c:var(--blanc)"><span class="etq">Vidéos</span><span class="hexa" aria-hidden="true"><svg viewBox="0 0 100 115" aria-hidden="true"><path d="M50 3 97 30V85L50 112 3 85V30Z"/></svg><b>Vidéos</b></span></li><li class="gros" style="--x:32;--y:79;--r:-3deg;--mx:35;--my:69;--c:var(--rose)"><span class="etq">Réseaux sociaux</span><span class="hexa" aria-hidden="true"><svg viewBox="0 0 100 115" aria-hidden="true"><path d="M50 3 97 30V85L50 112 3 85V30Z"/></svg><b>Réseaux sociaux</b></span></li><li class="petit" style="--x:46;--y:3;--r:-3deg;--mx:48;--my:2;--c:var(--blanc)"><span class="etq">Avis Google</span><span class="hexa" aria-hidden="true"><svg viewBox="0 0 100 115" aria-hidden="true"><path d="M50 3 97 30V85L50 112 3 85V30Z"/></svg><b>Avis Google</b></span></li><li class="gros" style="--x:68;--y:78;--r:3deg;--mx:66;--my:90;--c:var(--lilas)"><span class="etq">Site internet</span><span class="hexa" aria-hidden="true"><svg viewBox="0 0 100 115" aria-hidden="true"><path d="M50 3 97 30V85L50 112 3 85V30Z"/></svg><b>Site internet</b></span></li><li class="petit" style="--x:83;--y:84;--r:6deg;--mx:27;--my:91;--c:var(--blanc)"><span class="etq">Décors</span><span class="hexa" aria-hidden="true"><svg viewBox="0 0 100 115" aria-hidden="true"><path d="M50 3 97 30V85L50 112 3 85V30Z"/></svg><b>Décors</b></span></li><li class="petit" style="--x:13;--y:88;--r:-5deg;--mx:76;--my:71;--c:var(--blanc)"><span class="etq">Outils sur mesure</span><span class="hexa" aria-hidden="true"><svg viewBox="0 0 100 115" aria-hidden="true"><path d="M50 3 97 30V85L50 112 3 85V30Z"/></svg><b>Outils sur mesure</b></span></li></ul>
+        <button type="button" aria-expanded="false" aria-label="Étaler les étiquettes de ce que je fais"><i aria-hidden="true"></i></button>
+      </div>
       <p class="lead2">Vos clients vous cherchent…<br><em>et ne vous trouvent pas&nbsp;?</em></p>
       <div class="hero-foot">
         <p><b>Insta, Facebook, Google… ça vous fait mal au crâne&nbsp;? Fanny gère pour vous.</b><br>Commerçants et artisans, avec ou sans vitrine.</p>
@@ -1363,5 +1388,34 @@ body.menu-ouvert{overflow:hidden}
   })();
 </script>
 
+<script>
+/* Tas d'étiquettes : étale en nid d'abeille (4-5-4 sur grand écran, 3-2-3-2-3 sur téléphone) */
+(() => {
+  const tas = document.getElementById('tas'), bt = tas.querySelector('button'), li = [...tas.querySelectorAll('li')];
+  li.forEach((e, i) => e.style.setProperty('--i', i));
+  const place = () => {
+    const W = tas.clientWidth, petit = innerWidth <= 700, rangs = petit ? [3,2,3,2,3] : [4,5,4], large = Math.max(...rangs);
+    const jeu = 5, hx = Math.min(petit ? 118 : 126, (W - jeu * (large - 1)) / large), hy = hx * 1.15, pas = hy * .75 + jeu;
+    let k = 0;
+    rangs.forEach((n, r) => { for (let c = 0; c < n; c++, k++){
+      li[k].style.setProperty('--ox', (W / 2 + (c - (n - 1) / 2) * (hx + jeu)) + 'px');
+      li[k].style.setProperty('--oy', (hy / 2 + r * pas) + 'px');
+    }});
+    tas.style.setProperty('--hx', hx + 'px');
+    return hy + (rangs.length - 1) * pas + 18;
+  };
+  const etat = o => {
+    const h = place();
+    tas.classList.toggle('ouvert', o);
+    if (o) tas.style.setProperty('--h', h + 'px'); else tas.style.removeProperty('--h');
+    bt.setAttribute('aria-expanded', o);
+    bt.setAttribute('aria-label', o ? 'Ranger les étiquettes' : 'Étaler les étiquettes de ce que je fais');
+  };
+  place();
+  bt.addEventListener('click', () => etat(!tas.classList.contains('ouvert')));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && tas.classList.contains('ouvert')) etat(false); });
+  addEventListener('resize', () => { if (tas.classList.contains('ouvert')) etat(true); else place(); });
+})();
+</script>
 <script src="diag-popup.js" defer></script>
 </body></html>
