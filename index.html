@@ -857,6 +857,20 @@ body.menu-ouvert{overflow:hidden}
 .pj img:nth-child(odd){transform:rotate(-2deg)}.pj img:nth-child(even){transform:rotate(2deg) translateY(8px)}
 .pj:hover img{transform:none}
 @media (max-width:700px){.pj{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pj img:nth-child(n+4){display:none}.projets-ap p{font-size:17px}}
+/* ---------- accueil en couleurs : chaque bloc fixe son fond et son encre (identique en clair et en sombre) ---------- */
+.hero,.faq{--fg:var(--encre);--fg-doux:var(--encre);color:var(--fg);background:var(--bg)}
+.hero{--bg:var(--soleil);--accent-txt:var(--indigo);position:relative;overflow:hidden}
+.hero .frame{color:var(--encre)}
+.hero .btn{background:var(--encre);color:var(--blanc)}
+.visages .face.solo{background:var(--indigo);color:var(--blanc)}
+.visages .face.solo p{color:var(--blanc)}
+.visages .frise li{background:var(--c);color:var(--encre)}
+.visages .frise .lieu{background:var(--blanc)}
+.collage,.projets-ap{--bg:var(--nuit);--fg:var(--papier);background:var(--bg);color:var(--fg)}
+.collage{overflow:hidden}
+.projets-ap h2{color:var(--soleil)}
+.faq{--bg:var(--rose)}
+.faq details{max-width:none;background:var(--blanc);border:2px solid var(--encre);border-radius:16px;padding:16px 20px;margin-top:12px;box-shadow:3px 3px 0 var(--encre)}
 </style>
 </head>
 <body>
@@ -935,7 +949,7 @@ body.menu-ouvert{overflow:hidden}
   <section class="hero" data-p="leave" data-way="0.08,46px 0.9,66px 0.975,0.6 0.975,0.97">
     <svg class="fl fl-burst" style="--d:2.2;--r:160;color:var(--indigo)"><use href="#s-flower"/></svg>
     <svg class="fl fl-flower" style="--d:1.2;--r:-60;color:var(--indigo)"><use href="#s-flower"/></svg>
-    <svg class="fl fl-spark" style="--d:3;--r:90;color:var(--soleil)"><use href="#s-spark"/></svg>
+    <svg class="fl fl-spark" style="--d:3;--r:90;color:var(--rouge)"><use href="#s-spark"/></svg>
     <svg class="fl fl-cross" style="--d:1.6;--r:-120;color:var(--vert)"><use href="#s-cross"/></svg>
     <div class="wrap">
       <p class="frame cap"><span>Visibilité des commerçants, artisans et TPE</span></p>
@@ -966,7 +980,7 @@ body.menu-ouvert{overflow:hidden}
     <div class="wrap">
       <h2 class="big">Une vraie personne,<br><span class="w" style="color:var(--accent-2)">zéro jargon</span></h2>
       <article class="face solo">
-        <div class="ini" style="color:var(--encre)"><svg style="color:var(--lilas)" aria-hidden="true"><use href="#s-flower"/></svg><img src="fanny.jpg" alt="Fanny, fondatrice de FALALA" width="480" height="480" loading="lazy"></div>
+        <div class="ini" style="color:var(--encre)"><svg style="color:var(--soleil)" aria-hidden="true"><use href="#s-flower"/></svg><img src="fanny.jpg" alt="Fanny, fondatrice de FALALA" width="480" height="480" loading="lazy"></div>
         <div>
           <h3>Moi, c'est Fanny</h3>
           <p>Pas d'agence, pas de grosse équipe. Derrière FALALA, il y a une seule personne : moi. J'ai créé FALALA pour que les petits commerces soient vus, sans y passer leurs soirées.</p>
