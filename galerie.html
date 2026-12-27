@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mes projets · FALALA</title>
-<meta name="description" content="Identités visuelles, affiches et scénographies : les projets de Fanny, graphiste et créatrice de FALALA.">
+<title>Logos, affiches, scénographie : mes projets · FALALA</title>
+<meta name="description" content="Logos, identités visuelles, affiches et décors dessinés par Fanny, graphiste à Arzon dans le Morbihan et créatrice de FALALA.">
 <link rel="canonical" href="https://falala.fr/galerie.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://falala.fr/galerie.html">
@@ -17,7 +17,32 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#12201A">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://falala.fr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Mes projets",
+     "item": "https://falala.fr/galerie.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@700;900&display=swap">
 <script>try{const t=localStorage.getItem('fab-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
@@ -128,7 +153,8 @@ body.menu-ouvert{overflow:hidden}
 footer{background:var(--rouge);color:var(--blanc);padding-block:72px calc(56px + env(safe-area-inset-bottom,0px))}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;align-items:flex-end}
 footer p{margin:0}
-footer .note{font-size:13px;opacity:.85}
+footer .note{font-size:13px}
+footer .liens a{color:inherit}
 body{margin:0}img{max-width:100%}
 @media (max-width:560px){#menu .m-liste .q{display:none}}
 @media (max-width:860px) and (min-width:601px){header nav a.nav-offres{display:inline}}
@@ -414,8 +440,9 @@ section{scroll-margin-top:130px}
       <p class="tagline"><mark>Vous êtes FAbuleux</mark>, et ça se voit</p>
     </div>
     <div style="display:grid;gap:6px;text-align:right">
-      <p>falala.fr</p>
-      <p class="note">© 2026 FALALA</p>
+      <p>Fanny, graphiste à Arzon (Morbihan)</p>
+      <p class="liens"><a href="offres.html">Offres et prix</a> · <a href="diagnostic.html">Diagnostic gratuit</a></p>
+      <p class="note liens">© 2026 FALALA · <a href="cgv.html">Conditions générales de vente</a></p>
     </div>
   </div>
 </footer>

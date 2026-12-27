@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>FALALA · Vous êtes FAbuleux</title>
-<meta name="description" content="Visibilité des commerçants, artisans et TPE : Google, Instagram, les avis. Moi, c'est Fanny, et je m'en occupe pour vous.">
+<title>FALALA · Graphiste et visibilité locale à Arzon, Morbihan</title>
+<meta name="description" content="Fanny, graphiste à Arzon (Morbihan), rend visibles commerces, artisans et communes : page Google, réseaux sociaux, logo, affiches, site internet.">
 <link rel="canonical" href="https://falala.fr/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://falala.fr/">
+<meta property="og:site_name" content="FALALA">
+<meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="FALALA · Vous êtes FAbuleux">
 <meta property="og:description" content="Vos clients vous cherchent. On s'assure qu'ils vous trouvent.">
 <meta property="og:image" content="https://falala.fr/image-partage.jpg">
@@ -17,7 +19,70 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#12201A">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ProfessionalService",
+   "@id": "https://falala.fr/#falala",
+   "name": "FALALA",
+   "url": "https://falala.fr/",
+   "logo": "https://falala.fr/icon-512.png",
+   "image": "https://falala.fr/image-partage.jpg",
+   "description": "Visibilité des commerces, artisans et communes : page Google, Instagram et Facebook, logo, affiches, site internet. Par Fanny, graphiste à Arzon, dans le Morbihan.",
+   "email": "contact@falala.fr",
+   "priceRange": "29 € à 2 490 €",
+   "address": {
+    "@type": "PostalAddress",
+    "postalCode": "56640",
+    "addressLocality": "Arzon",
+    "addressRegion": "Bretagne",
+    "addressCountry": "FR"
+   },
+   "areaServed": [
+    {
+     "@type": "AdministrativeArea",
+     "name": "Morbihan"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "Bretagne"
+    }
+   ],
+   "founder": {
+    "@type": "Person",
+    "@id": "https://falala.fr/#fanny",
+    "name": "Fanny Andrieu",
+    "jobTitle": "Graphiste",
+    "image": "https://falala.fr/fanny.jpg"
+   },
+   "knowsAbout": [
+    "Fiche Google",
+    "Référencement local",
+    "Réseaux sociaux",
+    "Identité visuelle",
+    "Affiche",
+    "Site internet",
+    "Scénographie"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://falala.fr/#site",
+   "url": "https://falala.fr/",
+   "name": "FALALA",
+   "alternateName": "falala.fr",
+   "inLanguage": "fr-FR",
+   "publisher": {
+    "@id": "https://falala.fr/#falala"
+   }
+  }
+ ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@700;900&display=swap">
 <style>
 .cmp-wrap{border:2px solid var(--encre);border-radius:20px;overflow:hidden;background:var(--blanc);box-shadow:4px 4px 0 var(--encre)}
@@ -644,7 +709,8 @@ header .m-show{display:none}
 footer{background:var(--rouge);color:var(--blanc);padding-block:72px calc(56px + env(safe-area-inset-bottom,0px))}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;align-items:flex-end}
 footer p{margin:0}
-footer .note{font-size:13px;opacity:.85}
+footer .note{font-size:13px}
+footer .liens a{color:inherit}
 
 /* ---------- le circuit de la bille ---------- */
 #track,#ball,#son{display:none!important} /* bille retirée (Fanny 12/12) */
@@ -994,7 +1060,7 @@ body.menu-ouvert{overflow:hidden}
     <nav aria-label="Navigation principale">
       <a class="nav-offres" href="#visages">Qui suis-je</a>
       <a class="nav-offres" href="galerie.html">Mes projets</a>
-      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Menu</span></button>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Menu</span></button>
       <button class="mode" id="son" type="button" aria-pressed="true" aria-label="Couper le son de la bille"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><g class="ondes" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></g><path class="barre" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"/></svg></button>
       <button class="mode" id="mode" type="button" aria-label="Passer en mode clair"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg></button>
       <a class="btn small" href="#diagnostic">Me contacter</a>
@@ -1180,8 +1246,9 @@ body.menu-ouvert{overflow:hidden}
       <p class="tagline"><mark>Vous êtes FAbuleux</mark>, et ça se voit</p>
     </div>
     <div style="display:grid;gap:6px;text-align:right">
-      <p>falala.fr</p>
-      <p class="note">© 2026 FALALA</p>
+      <p>Fanny, graphiste à Arzon (Morbihan)</p>
+      <p class="liens"><a href="offres.html">Offres et prix</a> · <a href="galerie.html">Mes projets</a> · <a href="diagnostic.html">Diagnostic gratuit</a></p>
+      <p class="note liens">© 2026 FALALA · <a href="cgv.html">Conditions générales de vente</a></p>
     </div>
   </div>
 </footer>
@@ -1204,6 +1271,7 @@ body.menu-ouvert{overflow:hidden}
   const track = document.getElementById('track');
   const ball = document.getElementById('ball');
   const main = document.querySelector('main');
+  const bille = getComputedStyle(track).display !== 'none'; /* bille masquée : on ne calcule plus son circuit */
   const paths = ['rail-shadow','rail-a','rail-b','rail-done'].map(id => document.getElementById(id));
   let secTops = [], lastSec = -1, lut = [], startY = 0, len = 0, cur = 0, target = 0, vel = 0, spin = 0, lastPt = null, cupY = 0;
 
@@ -1222,6 +1290,7 @@ body.menu-ouvert{overflow:hidden}
 
   /* --- le circuit : on relie des points posés dans chaque section --- */
   function buildTrack(){
+    if (!bille) return;
     const W = main.clientWidth, H = main.scrollHeight;
     track.setAttribute('width', W); track.setAttribute('height', H);
     track.setAttribute('viewBox', `0 0 ${W} ${H}`); track.style.height = H + 'px';
@@ -1290,6 +1359,7 @@ body.menu-ouvert{overflow:hidden}
 
   /* --- la bille suit le scroll avec un peu d'inertie --- */
   function scrollTarget(){
+    if (!bille) return;
     // la bille se tient au premier quart de l'écran (elle part doucement du haut)
     const ramp = Math.min(1, scrollY / (innerHeight * .5));
     const mTop = main.getBoundingClientRect().top + scrollY;
@@ -1369,7 +1439,7 @@ body.menu-ouvert{overflow:hidden}
   document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => { buildTrack(); scrollTarget(); }));
   const cds=[...document.querySelectorAll('.cards .cd')]; let cdSync=false;
   cds.forEach(d=>d.addEventListener('toggle',()=>{ if(cdSync||!matchMedia('(min-width:1041px)').matches) return; cdSync=true; cds.forEach(o=>{ if(o!==d) o.open=d.open; }); cdSync=false; }));
-  function start(){ fitWorld(); buildTrack(); scrollTarget(); cur = target; progress(); requestAnimationFrame(frame); }
+  function start(){ fitWorld(); buildTrack(); scrollTarget(); cur = target; progress(); if (bille) requestAnimationFrame(frame); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { buildTrack(); scrollTarget(); });
   addEventListener('load', () => { buildTrack(); scrollTarget(); });
   start();

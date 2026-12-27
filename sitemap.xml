@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://falala.fr/</loc></url>  <url><loc>https://falala.fr/diagnostic.html</loc></url>
-  <url><loc>https://falala.fr/cgv.html</loc></url>
-  <url><loc>https://falala.fr/offres.html</loc></url>
-  <url><loc>https://falala.fr/galerie.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://falala.fr/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://falala.fr/offres.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://falala.fr/galerie.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://falala.fr/diagnostic.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://falala.fr/vitrine-a-la-demande.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://falala.fr/cgv.html</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>
