@@ -43,6 +43,7 @@
     if (u.origin !== location.origin || !/\/diagnostic\.html$/.test(u.pathname)) return;
     e.preventDefault(); ouvre(u.href);
   });
-  addEventListener('message', e => { if (e.origin === location.origin && e.data === 'falala-diag-fermer') ferme(); });
+  // On vérifie que le message vient bien de la fenêtre du diagnostic (marche aussi quand la page est ouverte en file://).
+  addEventListener('message', e => { if (e.data === 'falala-diag-fermer' && ouvert && e.source === ouvert.querySelector('iframe').contentWindow) ferme(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') ferme(); });
 })();

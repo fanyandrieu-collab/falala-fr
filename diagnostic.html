@@ -3,597 +3,481 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Diagnostic gratuit de votre page Google · FALALA</title>
-<meta name="description" content="10 questions, 3 minutes : FALALA regarde votre fiche Google et vos réseaux et vous dit ce qui vous fera le plus de bien. Gratuit, sans engagement.">
+<title>Votre premier bilan gratuit · FALALA</title>
+<meta name="description" content="En deux à trois minutes, voyez ce que vos clients voient de vous. Un premier bilan gratuit, sans email, utile même si vous n'achetez rien.">
 <link rel="canonical" href="https://falala.fr/diagnostic.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FALALA">
 <meta property="og:url" content="https://falala.fr/diagnostic.html">
-<meta property="og:title" content="Diagnostic gratuit de votre page Google">
-<meta property="og:description" content="10 questions, 3 minutes. Gratuit, sans engagement.">
+<meta property="og:title" content="Votre premier bilan gratuit">
+<meta property="og:description" content="Deux à trois minutes, sans email. Utile même si vous n'achetez rien.">
 <meta property="og:image" content="https://falala.fr/image-partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
-    {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Accueil",
-     "item": "https://falala.fr/"
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Diagnostic gratuit",
-     "item": "https://falala.fr/diagnostic.html"
-    }
-   ]
-  }
- ]
-}
-</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@700;900&display=swap">
+<link rel="stylesheet" href="commun.css">
 <style>
-:root{--papier:#EEE8E2;--encre:#101010;--rouge:#D7362C;--jaune:#FFC21A;--soleil:#FFC21A;--vert:#1EA672;--indigo:#4A37E3;--lilas:#C6A4F4;--rose:#F5A6BC;--fluo-rose:#FF3D9A;--citron:#DCFF2E;--orange:#FF6A2B;--blanc:#fff;
---c:var(--soleil);--f-body:'Space Grotesk',system-ui,sans-serif;--f-cond:'Unbounded','Arial Black',sans-serif;--f-display:'Unbounded','Arial Black',sans-serif}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html,body{min-height:100%}
-body{margin:0;background:var(--papier);color:var(--encre);font-family:var(--f-body);font-size:17px;line-height:1.5;overflow-x:clip;
- background-image:radial-gradient(circle,rgba(16,16,16,.13) 1.6px,transparent 2px);background-size:22px 22px}
-html.pop,html.pop body{background:transparent;background-image:none}
-/* formes qui flottent autour */
-.deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.deco svg{position:absolute;animation:flotte 9s ease-in-out infinite;filter:drop-shadow(3px 3px 0 var(--encre))}
-@keyframes flotte{50%{transform:translateY(-14px) rotate(14deg)}}
-html.pop .deco{display:none}
-.boite{position:relative;z-index:1;max-width:680px;margin:28px auto 40px;background:var(--blanc);border:3px solid var(--encre);border-radius:30px;box-shadow:8px 8px 0 var(--encre);overflow:hidden}
-html.pop .boite{margin:0;max-width:none;min-height:100vh;border:0;border-radius:0;box-shadow:none}
-header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;background:var(--c);border-bottom:3px solid var(--encre);transition:background .4s}
-.logo{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-display);font-weight:900;font-size:20px;text-decoration:none;color:var(--encre)}
-.logo b{background:var(--rouge);color:#fff;padding:1px 8px;border-radius:8px;transform:rotate(-6deg);display:inline-block}
-.droite{display:flex;align-items:center;gap:10px}
-.compteur{font-family:var(--f-display);font-size:12px;font-weight:700;background:var(--blanc);border:2px solid var(--encre);border-radius:999px;padding:4px 10px;white-space:nowrap}
-.compteur:empty{display:none}
-.fermer{display:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--encre);background:var(--blanc);font:900 20px/1 var(--f-display);cursor:pointer;box-shadow:2px 2px 0 var(--encre)}
-html.pop .fermer{display:inline-grid;place-items:center}
-.barre{position:relative;margin:18px 36px 0 22px;height:16px;border:2px solid var(--encre);border-radius:999px;background:var(--papier)}
-.barre i{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background:repeating-linear-gradient(-45deg,var(--rouge) 0 8px,var(--orange) 8px 16px);transition:width .45s cubic-bezier(.3,1.4,.5,1)}
-.barre svg{position:absolute;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;left:0;color:var(--soleil);transition:left .45s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(2px 2px 0 var(--encre))}
-main{padding:18px 22px 26px}
-.etape{display:none;animation:entre .4s cubic-bezier(.3,1.3,.5,1)}
-.etape.on{display:block}
-@keyframes entre{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
-h1{font-family:var(--f-cond);font-weight:900;font-size:clamp(32px,7vw,50px);line-height:1.05;margin:6px 0 14px;text-wrap:balance}
-h1 mark{background:var(--soleil);border-radius:12px;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-h2{font-family:var(--f-display);font-weight:900;font-size:clamp(21px,4.4vw,27px);line-height:1.2;margin:6px 0 8px;text-wrap:balance}
-.num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--c);border:2px solid var(--encre);font:900 17px var(--f-display);box-shadow:2px 2px 0 var(--encre);margin-bottom:6px;transition:background .4s}
-.aide{color:#4d4a45;margin:0 0 16px}
-.intro{font-size:18px;margin:0 0 18px}
-.rassure{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 22px;list-style:none}
-.rassure li{border:2px solid var(--encre);border-radius:999px;padding:5px 14px;font-weight:700;font-size:15px}
-.rassure li:nth-child(1){background:var(--citron)}.rassure li:nth-child(2){background:var(--rose)}.rassure li:nth-child(3){background:var(--lilas)}
-.choix{display:grid;gap:10px;margin:0 0 18px}
-.choix label{position:relative;display:flex;align-items:center;gap:12px;background:var(--blanc);border:2px solid var(--encre);border-radius:20px;box-shadow:3px 3px 0 var(--encre);padding:11px 46px 11px 12px;cursor:pointer;font-weight:500;transition:transform .15s,box-shadow .15s,background .2s}
-.choix label:hover{transform:translate(-2px,-2px) rotate(-.4deg);box-shadow:5px 5px 0 var(--encre)}
-.choix input{position:absolute;opacity:0;pointer-events:none}
-.sous{display:block;font-size:14px;color:#4d4a45;font-weight:400}
-.choix .em{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--c) 35%,var(--blanc));border:2px solid var(--encre)}
-.choix label::after{content:"";position:absolute;right:14px;top:50%;width:22px;height:22px;margin-top:-11px;border:2px solid var(--encre);border-radius:50%;background:var(--blanc)}
-.choix label:has(input[type=checkbox])::after{border-radius:7px}
-.choix label:has(input:checked){background:var(--c);animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
-.choix label:has(input:checked)::after{content:"✓";display:grid;place-items:center;font:900 14px/1 var(--f-body);background:var(--encre);color:var(--blanc)}
-.choix label:has(input:checked) .em{background:var(--blanc)}
-.choix label:has(input:focus-visible){outline:3px solid var(--indigo);outline-offset:3px}
-@keyframes pop{40%{transform:scale(1.035) rotate(-1deg)}}
-.champ{display:block;font-weight:700;margin:14px 0 6px}
-.champ small{font-weight:400;color:#4d4a45;display:block}
-input[type=text],input[type=email],input[type=tel],input[type=url],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--encre);background:var(--blanc);border-radius:16px;margin-top:6px}
-input:focus,textarea:focus{outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 70%,transparent)}
-textarea{min-height:80px}
-.lien{display:none;margin:-4px 0 14px}
-.lien.on{display:block;animation:entre .3s ease}
-.nav{display:flex;gap:12px;align-items:center;margin-top:18px}
-.btn{font-family:var(--f-display);font-weight:900;font-size:16px;background:var(--rouge);color:#fff;border:2px solid var(--encre);border-radius:999px;box-shadow:4px 4px 0 var(--encre);padding:15px 24px;min-height:52px;cursor:pointer;flex:1;text-align:center;text-decoration:none;transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--encre)}
-.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--encre)}
-.btn[disabled]{opacity:.6;cursor:wait}
-.retour{background:none;border:none;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 4px;color:var(--encre)}
-.erreur{color:var(--rouge);font-weight:700;margin:8px 0 0;min-height:1.5em}
-.erreur:empty{min-height:0}
-.cache{position:absolute;left:-5000px}
-.fin{text-align:center}
-.note{font-size:14px;color:#4d4a45;margin-top:18px}
-.petit{font-size:14px;font-weight:700;margin:0;color:#4d4a45}
-.medaille{position:relative;width:min(260px,68vw);aspect-ratio:1;margin:8px auto 4px;display:grid;place-items:center}
-.medaille svg{position:absolute;inset:0;width:100%;height:100%;color:var(--soleil);animation:tourne 22s linear infinite;filter:drop-shadow(4px 4px 0 var(--encre))}
-@keyframes tourne{to{transform:rotate(360deg)}}
-.score{position:relative;font-family:var(--f-cond);font-weight:900;font-size:clamp(46px,12vw,60px);line-height:1;letter-spacing:-.02em}
-.score small{font-size:.32em}
-.mot{font-weight:700;font-size:18px;margin:10px auto 18px;max-width:30em;text-wrap:balance}
-.offre{text-align:left;background:var(--lilas);border:2px solid var(--encre);border-radius:24px;box-shadow:4px 4px 0 var(--encre);padding:18px 20px 8px;margin:0 0 20px}
-.offre h2{margin:4px 0 2px}
-.promesse{font-weight:700;margin:0 0 8px}
-.prix{font-weight:700;background:var(--blanc);border:2px solid var(--encre);border-radius:16px;padding:8px 12px}
-.actions{display:grid;gap:12px}
-.btn2{background:var(--blanc);color:var(--encre)}
-.resa{display:grid;gap:10px;text-align:left;scroll-margin-top:90px}
-.resa h3{margin:0;font-size:1.15rem}
-.resa iframe{width:100%;height:620px;border:2px solid var(--encre);border-radius:18px;background:#fff}
-.resa .lien-tel{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;font-size:.9rem;justify-self:center}
-.merci-action{background:var(--vert);color:#fff;font-weight:700;padding:14px;border:2px solid var(--encre);border-radius:18px}
-.confetti{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
-.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:tombe 1.8s ease-in forwards}
-@keyframes tombe{to{transform:translateY(110vh) rotate(720deg)}}
-:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+/* Diagnostic : une question par écran, puis un bilan qui s'imprime. */
+body{overflow-x:clip}
+.diag{max-width:760px;padding-top:22px;padding-bottom:56px}
+h1{font-size:clamp(22px,4.2vw,31px);margin:0 0 8px}
+h2{font-size:clamp(17px,2.4vw,20px);margin:0 0 10px}
+.sur{font-size:13.5px;letter-spacing:.01em}
+.intro{margin:0 0 16px;max-width:58ch}
+.fermer{display:none}
 
-/* aéré + mobile au pouce */
-main{padding:24px 34px 30px}
-h2{margin:8px 0 12px}
-.aide{margin:-4px 0 20px}
-.choix{gap:14px;margin:0 0 22px}
-.choix label{min-height:66px;padding:12px 50px 12px 14px;font-size:17px;line-height:1.3}
-.champ{margin:18px 0 6px}
-input[type=text],input[type=email],input[type=tel],input[type=url],textarea{min-height:52px}
-.nav{margin-top:26px}
-.retour{min-height:48px;padding:10px 12px}
-@media (max-width:600px){
- body{font-size:17px}
- header{position:sticky;top:0;z-index:4;padding:12px 16px}
- .logo{font-size:18px}
- .barre{margin:16px 30px 0 18px;height:14px}
- main{padding:20px 18px 120px}
- h1{font-size:clamp(30px,9vw,38px)}
- h2{font-size:22px}
- .num{display:none}
- .choix{gap:12px}
- .choix label{min-height:64px;box-shadow:3px 3px 0 var(--encre)}
- .choix label:hover{transform:none;box-shadow:3px 3px 0 var(--encre)}
- #nav,.etape[data-etape=accueil] .nav{position:fixed;left:0;right:0;bottom:0;z-index:4;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--blanc) 92%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top:3px solid var(--encre)}
- .btn{min-height:56px;font-size:16px}
- .fin .actions .btn{min-height:58px}
- .offre{transform:none}
- .medaille{width:min(220px,62vw)}
+/* Questions */
+.q{position:relative;padding-top:16px}
+.avance{display:flex;align-items:center;gap:12px;font-size:13.5px;font-weight:700;margin-bottom:14px;padding-right:58px}
+.avance .barre{flex:1;height:8px;border:1.5px solid var(--encre);border-radius:99px;overflow:hidden;background:#fff}
+.avance .barre i{display:block;height:100%;background:var(--rouge);border-radius:99px}
+.guide{position:absolute;right:14px;top:-22px;height:72px;width:auto;pointer-events:none}
+.q h2{font-family:var(--f-body);font-weight:700;font-size:clamp(19px,3vw,23px);line-height:1.25;letter-spacing:0;margin:0 0 6px;outline:0}
+.aide{margin:0 0 12px;font-size:15px}
+.options{display:grid;gap:8px;margin:12px 0 4px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;text-align:left;font:500 16px/1.3 var(--f-body);color:var(--encre);background:#fff;border:1.5px solid var(--encre);border-radius:14px;padding:10px 14px;cursor:pointer}
+.opt small{display:block;font-size:13.5px;font-weight:400;opacity:.8}
+.opt:hover{background:#FFF3CC}
+.opt[aria-pressed="true"]{background:var(--soleil);font-weight:700}
+.opt .coche{flex:none;width:20px;height:20px;border:1.5px solid var(--encre);border-radius:50%;background:#fff;display:grid;place-items:center;font-size:13px;line-height:1}
+.opt.multi .coche{border-radius:6px}
+.opt[aria-pressed="true"] .coche::before{content:"✓";font-weight:700}
+.pied{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.pied .lien{min-height:44px}
+.note-bas{margin:14px 2px 0;font-size:13.5px;max-width:60ch}
+
+/* Bilan */
+.bilan h1:focus{outline:0}
+.outils{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;margin:12px 0 18px}
+.bloc{margin:0 0 16px}
+.sources{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:0;overflow:hidden}
+.sources div{padding:10px 14px;font-size:14px;line-height:1.35;border-left:1.5px solid var(--encre)}
+.sources div:first-child{border-left:0}
+.sources b{display:block;font-size:13px;margin-bottom:2px}
+.marche{background:var(--soleil)}
+.marche ul,.liste{margin:0;padding-left:20px}
+.marche li,.liste li{margin:3px 0}
+.dims{padding:14px clamp(16px,3vw,26px) 4px}
+.titre-dims{margin:0 0 2px}
+.titre-dims .fictif{border-style:solid}
+.dim{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid rgba(16,16,16,.25)}
+.dim:first-of-type{border-top:0}
+.dim b{font-size:16px}
+.dim p{grid-column:1/-1;margin:0;font-size:15px}
+.dim .src{grid-column:1/-1;font-size:12.5px;opacity:.75}
+.etat{display:inline-block;align-self:start;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;border:1.5px solid var(--encre);white-space:nowrap;background:#fff}
+.etat.solide{background:var(--vert)}
+.etat.a_renforcer{background:var(--soleil)}
+.etat.prioritaire{background:var(--rouge);color:#fff}
+.etat.sans_objet,.etat.a_verifier{border-style:dashed}
+.prio{list-style:none;margin:0;padding:0;counter-reset:p}
+.prio>li{counter-increment:p;position:relative;padding:10px 0 6px 40px;border-top:1px solid rgba(16,16,16,.25)}
+.prio>li:first-child{border-top:0;padding-top:2px}
+.prio>li::before{content:counter(p);position:absolute;left:0;top:11px;width:28px;height:28px;border:1.5px solid var(--encre);border-radius:50%;display:grid;place-items:center;font:900 13px var(--f-display);background:#fff}
+.prio>li:first-child::before{top:1px;background:var(--soleil)}
+.prio h3{font:700 16.5px/1.3 var(--f-body);margin:0 0 4px}
+.prio p{margin:4px 0 0;font-size:15px}
+.seul{display:inline-block;font-size:12.5px;font-weight:700;background:var(--vert);border:1.5px solid var(--encre);border-radius:99px;padding:1px 9px;margin:0 0 6px}
+.pli-btn{text-align:left;align-self:flex-start;font:700 14.5px var(--f-body);background:none;border:0;padding:8px 0;min-height:40px;cursor:pointer;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.pli-btn::before{content:"+ ";text-decoration:none;display:inline-block;width:14px}
+.pli-btn[aria-expanded="true"]::before{content:"- "}
+@media screen{.pli.ferme{display:none}}
+.reco{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.reco .carte{display:flex;flex-direction:column;gap:6px}
+.reco .cap{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin:0}
+.reco h3{font:900 clamp(16px,2.2vw,19px)/1.2 var(--f-display);margin:2px 0 0}
+.reco .prix{font-weight:700;font-size:17px;margin:0}
+.reco p{margin:0;font-size:15px}
+.reco .pas{font-size:14.5px;border-left:3px solid var(--soleil);padding-left:10px}
+.geste{background:var(--encre);color:#fff;border-radius:20px;padding:16px clamp(16px,3vw,26px);display:flex;gap:10px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.geste p{margin:0;flex:1 1 280px}
+.geste .cap{display:block;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--soleil)}
+.geste .btn{background:var(--soleil);color:var(--encre);border-color:var(--soleil)}
+.geste .btn:hover{background:#fff;border-color:#fff;color:var(--encre)}
+
+/* Avant / après : toujours un exemple fictif */
+.aa{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.aa figure{margin:0;border:1.5px solid var(--encre);border-radius:14px;padding:10px;background:var(--papier);font-size:13px;line-height:1.35}
+.aa figcaption{font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.aa .apres{background:#fff}
+.fictif{display:inline-block;font-size:12px;font-weight:700;border:1.5px dashed var(--encre);border-radius:99px;padding:1px 9px;margin-left:8px;vertical-align:middle;font-family:var(--f-body);letter-spacing:0;text-transform:none}
+.mini{background:#fff;border:1.5px solid var(--encre);border-radius:10px;padding:8px 10px}
+.mini b{display:block;font-size:14px}
+.mini .gris{color:#777}
+.mini .ok{font-weight:700}
+.mini .bt{display:inline-block;margin-top:6px;margin-right:4px;border:1.5px solid var(--encre);border-radius:99px;padding:1px 9px;font-weight:700;font-size:12px;background:var(--soleil)}
+.tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tuile{aspect-ratio:1;border:1.5px solid var(--encre);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3px;font-size:11px;line-height:1.15;overflow:hidden}
+.tuile b{font-size:12px}
+.tuile small{font-size:10px}
+.mois{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.mois span{border:1.5px solid var(--encre);border-radius:6px;text-align:center;font-size:10.5px;padding:5px 0;background:#fff}
+.mois .fort{background:var(--soleil);font-weight:700}
+.mois .tard{background:var(--rouge);color:#fff;font-weight:700}
+.aa p{margin:8px 0 0}
+
+/* Les trois choix */
+.choix{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 0}
+.choix button{font:700 15.5px/1.25 var(--f-body);text-align:left;background:#fff;color:var(--encre);border:1.5px solid var(--encre);border-radius:16px;padding:12px 14px;min-height:64px;cursor:pointer}
+.choix button small{display:block;font-weight:400;font-size:13.5px;margin-top:2px}
+.choix button:hover{background:#FFF3CC}
+.choix button[aria-expanded="true"]{background:var(--soleil)}
+.panneau{margin-top:12px}
+.panneau form{display:grid;gap:10px;margin-top:10px}
+.panneau label{font-size:14.5px}
+.panneau label span{font-weight:400}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.case{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;line-height:1.4}
+.case input{width:22px;height:22px;flex:none;margin:1px 0 0;padding:0;accent-color:var(--encre)}
+.erreur{color:var(--rouge);font-weight:700;font-size:14.5px;margin:0}
+.propose{font-size:12px;font-weight:700;border:1.5px dashed var(--encre);border-radius:99px;padding:0 8px;white-space:nowrap}
+.simu{border:1.5px dashed var(--encre);border-radius:14px;padding:12px 14px;background:#fff;margin-top:12px;font-size:15px}
+.simu dl{margin:6px 0 0;font-size:13.5px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+.simu dt{font-weight:700}
+.simu dd{margin:0;overflow-wrap:anywhere}
+.apercu-capture{max-width:160px;max-height:160px;border:1.5px solid var(--encre);border-radius:10px;display:block;margin-top:6px}
+.pied-impression{display:none}
+
+@media (max-width:640px){
+  .sources{grid-template-columns:1fr}
+  .sources div{border-left:0;border-top:1.5px solid var(--encre)}
+  .sources div:first-child{border-top:0}
+  .reco,.choix,.deux{grid-template-columns:1fr}
+  .guide{height:60px;top:-18px}
+}
+@media (max-width:460px){
+  .aa{grid-template-columns:1fr}
+  .nav{font-size:13.5px;gap:2px 12px}
 }
 
-/* version légère */
-.boite{border-width:2px;box-shadow:5px 5px 0 var(--encre)}
-header{border-bottom-width:2px;padding:12px 18px}
-.logo{font-size:17px}
-.compteur{font:600 12px var(--f-body);border-width:1.5px;padding:3px 10px}
-.fermer{width:34px;height:34px;border-width:1.5px;box-shadow:none;font:600 16px/1 var(--f-body)}
-.barre{height:8px;border-width:1.5px;margin-top:16px}
-.barre svg{width:24px;height:24px;margin:-12px 0 0 -12px;filter:drop-shadow(1px 1px 0 var(--encre))}
-h1{font-size:clamp(28px,6vw,40px);font-weight:800}
-h2{font-family:var(--f-display);font-weight:700;font-size:clamp(19px,3.8vw,23px);letter-spacing:-.01em}
-.num{width:32px;height:32px;font:700 14px var(--f-display);border-width:1.5px;box-shadow:none}
-.choix{gap:10px}
-.choix label{min-height:58px;border-width:1.5px;border-radius:16px;box-shadow:2px 2px 0 var(--encre);padding:10px 46px 10px 12px;font-size:16px;font-weight:500}
-.choix label:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--encre)}
-.choix .em{width:36px;height:36px;font-size:18px;border:0}
-.choix label::after{width:20px;height:20px;margin-top:-10px;border-width:1.5px}
-.choix label:has(input:checked) .em{background:rgba(255,255,255,.7)}
-.sous{font-size:13px}
-input[type=text],input[type=email],input[type=tel],input[type=url],textarea{border-width:1.5px;border-radius:12px;min-height:48px}
-.champ{font-weight:600}
-.rassure li{border-width:1.5px;font-weight:600;font-size:14px;padding:4px 12px}
-.btn{font-weight:700;font-size:15px;border-width:1.5px;box-shadow:3px 3px 0 var(--encre);min-height:50px;padding:13px 22px}
-.btn:hover{box-shadow:4px 4px 0 var(--encre)}
-.retour{font-weight:600}
-.medaille{width:min(200px,56vw)}
-.medaille svg{filter:drop-shadow(2px 2px 0 var(--encre))}
-.score{font-size:clamp(40px,10vw,52px);font-weight:800}
-.mot{font-size:16px;font-weight:600}
-.offre{border-width:1.5px;box-shadow:3px 3px 0 var(--encre);transform:none;border-radius:20px}
-.prix{border-width:1.5px;font-weight:600;font-size:15px}
-.deco svg{filter:drop-shadow(2px 2px 0 var(--encre));transform:scale(.8)}
-@media (max-width:600px){
- header{padding:10px 14px}
- h1{font-size:clamp(26px,8vw,32px)}
- h2{font-size:20px}
- .choix label{min-height:58px;box-shadow:2px 2px 0 var(--encre)}
- .choix label:hover{box-shadow:2px 2px 0 var(--encre)}
- #nav,.etape[data-etape=accueil] .nav{border-top-width:1.5px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
- .btn{min-height:52px}
- .boite{border-width:0}
+/* Dans la fenêtre flottante ouverte par diag-popup.js */
+html.pop header.top,html.pop footer.bas{display:none}
+html.pop body{background:#fff;background-image:none}
+html.pop .diag{padding-top:52px}
+html.pop .fermer{display:inline-flex;position:fixed;top:8px;right:10px;z-index:30;min-height:38px;padding:6px 14px;font-size:14.5px}
+
+/* Impression : un A4 propre, le bilan seulement */
+@page{size:A4;margin:13mm 14mm 14mm}
+@media print{
+  html,body{background:#fff!important;background-image:none!important}
+  body{font-size:10.4pt;line-height:1.36}
+  .diag{max-width:none;padding:0}
+  #questions,.pas-imprimer,.fermer,#apercu-dit,.pli-btn{display:none!important}
+  h1{font-size:19pt}
+  h2{font-size:12pt;margin-bottom:5pt;break-after:avoid}
+  .bloc{margin-bottom:8pt}
+  .carte{border-radius:10pt;padding:9pt 12pt}
+  .carte{break-inside:auto}
+  .sources,.marche,.reco .carte,.aa,.geste{break-inside:avoid}
+  .dims{padding:9pt 12pt 2pt}
+  .tuiles{max-width:230px}
+  .mois{max-width:300px}
+  .liste li,.marche li{margin:1pt 0}
+  .dim{padding:6pt 0;break-inside:avoid}
+  .dim p,.prio p,.reco p,.sources div{font-size:10pt}
+  .dim b,.prio h3{font-size:10.8pt}
+  .prio>li{padding-top:7pt;padding-bottom:7pt;break-inside:avoid}
+  .reco{grid-template-columns:1fr 1fr}
+  .sources{grid-template-columns:repeat(3,1fr)}
+  .sources div{border-top:0;border-left:1.5px solid var(--encre)}
+  .sources div:first-child{border-left:0}
+  .aa{grid-template-columns:1fr 1fr}
+  .geste{border-radius:10pt;padding:9pt 12pt;break-inside:avoid}
+  .geste .btn{display:none}
+  .pied-impression{display:block;font-size:8.5pt;margin:6pt 0 0;color:#444}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (max-width:520px){.boite{margin:0;border-radius:0;border-width:0 0 3px;box-shadow:none;overflow:visible}}
 </style>
 </head>
 <body>
-<div class="deco" aria-hidden="true">
-  <svg viewBox="0 0 100 100" style="left:3%;top:8%;width:90px;color:var(--fluo-rose)"><use href="#s-star"/></svg>
-  <svg viewBox="0 0 100 100" style="right:4%;top:14%;width:110px;color:var(--lilas);animation-delay:-3s"><use href="#s-flower"/></svg>
-  <svg viewBox="0 0 100 100" style="left:6%;bottom:10%;width:120px;color:var(--citron);animation-delay:-5s"><use href="#s-burst"/></svg>
-  <svg viewBox="0 0 100 100" style="right:7%;bottom:8%;width:80px;color:var(--orange);animation-delay:-2s"><use href="#s-star"/></svg>
-</div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="s-star" viewBox="0 0 100 100"><polygon fill="currentColor" stroke="#101010" stroke-width="4" stroke-linejoin="round" points="50,4 61.8,36 96,37.6 69.1,58.6 78.5,91.4 50,72.4 21.5,91.4 30.9,58.6 4,37.6 38.2,36"/></symbol>
-  <symbol id="s-flower" viewBox="0 0 100 100"><g fill="currentColor" stroke="#101010" stroke-width="4"><circle cx="50" cy="27" r="22"/><circle cx="50" cy="73" r="22"/><circle cx="27" cy="50" r="22"/><circle cx="73" cy="50" r="22"/></g><circle cx="50" cy="50" r="12" fill="#FFC21A" stroke="#101010" stroke-width="4"/></symbol>
-  <symbol id="s-burst" viewBox="0 0 100 100"><polygon fill="currentColor" stroke="#101010" stroke-width="3" stroke-linejoin="round" points="50.0,1.0 57.6,16.9 71.3,5.9 71.2,23.4 88.3,19.4 80.6,35.2 97.8,39.1 84.0,50.0 97.8,60.9 80.6,64.8 88.3,80.6 71.2,76.6 71.3,94.1 57.6,83.1 50.0,99.0 42.4,83.1 28.7,94.1 28.8,76.6 11.7,80.6 19.4,64.8 2.2,60.9 16.0,50.0 2.2,39.1 19.4,35.2 11.7,19.4 28.8,23.4 28.7,5.9 42.4,16.9"/></symbol>
-</svg>
-<div class="boite">
-<header>
-  <a class="logo" href="/" target="_top" aria-label="FALALA, accueil"><b>FA</b>LALA</a>
-  <div class="droite"><span class="compteur" id="compteur" aria-live="polite"></span><button type="button" class="fermer" id="fermer" aria-label="Fermer le diagnostic">✕</button></div>
-</header>
-<div class="barre" aria-hidden="true"><i id="barre"></i><svg viewBox="0 0 100 100" id="barre-etoile"><use href="#s-star"/></svg></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="FALALA, accueil"><b>FA</b>LALA</a>
+  <nav class="nav" aria-label="Menu">
+    <a href="offres.html">Tarifs</a>
+    <a href="galerie.html">Galerie</a>
+    <a href="diagnostic.html" aria-current="page">Bilan gratuit</a>
+  </nav>
+</div></header>
 
-<main>
-<form id="q" name="diagnostic-questionnaire" novalidate>
-  <p class="cache"><label>Ne pas remplir <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+<button type="button" class="btn clair fermer" id="fermer">Fermer</button>
 
-  <!-- 0. Accueil -->
-  <section class="etape on" data-etape="accueil">
-    <h1>Votre diagnostic <mark>gratuit</mark>&nbsp;✨</h1>
-    <p class="intro">10 questions, 3 minutes. À la fin, vous voyez tout de suite votre score de visibilité et l'offre qui vous correspond. Ensuite, vous choisissez&nbsp;: un appel, ou vous commandez.</p>
-    <ul class="rassure"><li>Gratuit</li><li>Sans engagement</li><li>Résultat tout de suite</li></ul>
-    <div class="nav"><button type="button" class="btn suivant">C'est parti →</button></div>
-  </section>
+<main class="wrap diag">
+  <noscript><p class="carte">Ce bilan a besoin de JavaScript. Vous pouvez aussi écrire à contact@falala.fr.</p></noscript>
 
-  <!-- 1 -->
-  <section class="etape" data-q="1">
-    <span class="num" aria-hidden="true">1</span>
-    <h2>Quel est votre métier&nbsp;?</h2>
-    <div class="choix" role="radiogroup">
-      <label><input type="radio" name="metier" value="Commerce de bouche"><span class="em">🥖</span><span>Commerce de bouche<small class="sous">boulangerie, primeur, fromager…</small></span></label>
-      <label><input type="radio" name="metier" value="Artisan du bâtiment"><span class="em">🔧</span><span>Artisan<small class="sous">plombier, électricien, menuisier…</small></span></label>
-      <label><input type="radio" name="metier" value="Beauté et bien-être"><span class="em">💆</span><span>Beauté et bien-être<small class="sous">coiffure, massage, esthétique…</small></span></label>
-      <label><input type="radio" name="metier" value="Restaurant ou bar"><span class="em">🍽️</span>Restaurant ou bar</label>
-      <label><input type="radio" name="metier" value="Autre"><span class="em">✨</span>Autre</label>
+  <section id="questions" aria-live="polite">
+    <div id="accueil">
+      <p class="sur">Gratuit · 2 à 3 minutes · aucun email demandé</p>
+      <h1>Ce que vos clients voient <span>de vous</span></h1>
+      <p class="intro">Quelques questions, puis un premier bilan automatique. Utile même si vous n'achetez rien.</p>
     </div>
-    <div class="lien" data-si="metier=Autre"><label class="champ">Lequel&nbsp;?<input type="text" name="metier_autre" placeholder="Ex. : fleuriste"></label></div>
-  </section>
-
-  <!-- 2 -->
-  <section class="etape" data-q="2">
-    <span class="num" aria-hidden="true">2</span>
-    <h2>Votre commerce s'appelle…</h2>
-    <label class="champ">Nom du commerce<input type="text" name="nom" required autocomplete="organization" placeholder="Boulangerie du Port"></label>
-    <label class="champ">Ville<input type="text" name="ville" required autocomplete="address-level2" placeholder="Vannes"></label>
-  </section>
-
-  <!-- 3 -->
-  <section class="etape" data-q="3">
-    <span class="num" aria-hidden="true">3</span>
-    <h2>Vos clients, vous les recevez où&nbsp;?</h2>
-    <div class="choix">
-      <label><input type="radio" name="lieu" value="Boutique"><span class="em">🏪</span>Dans ma boutique ou mon local</label>
-      <label><input type="radio" name="lieu" value="Chez le client"><span class="em">🚐</span>Je vais chez eux</label>
-      <label><input type="radio" name="lieu" value="Les deux"><span class="em">🔁</span>Les deux</label>
-    </div>
-  </section>
-
-  <!-- 4 -->
-  <section class="etape" data-q="4">
-    <span class="num" aria-hidden="true">4</span>
-    <h2>Votre fiche Google (sur Google Maps)…</h2>
-    <p class="aide">C'est ce qui s'affiche quand on tape le nom de votre commerce.</p>
-    <div class="choix">
-      <label><input type="radio" name="fiche_google" value="À jour"><span class="em">✅</span>Elle est à jour</label>
-      <label><input type="radio" name="fiche_google" value="Jamais touchée"><span class="em">🕸️</span>Elle existe, mais je n'y touche jamais</label>
-      <label><input type="radio" name="fiche_google" value="Je ne sais pas"><span class="em">🤷</span>Je ne sais pas</label>
-      <label><input type="radio" name="fiche_google" value="Pas de fiche"><span class="em">❌</span>Je n'en ai pas</label>
-    </div>
-    <div class="lien" data-si="fiche_google=À jour|Jamais touchée"><label class="champ">Le lien de votre fiche <small>Facultatif. Sur Google Maps : votre commerce › Partager › Copier le lien.</small><input type="text" name="lien_google" inputmode="url" placeholder="https://maps.app.goo.gl/…"></label></div>
-  </section>
-
-  <!-- 5 -->
-  <section class="etape" data-q="5">
-    <span class="num" aria-hidden="true">5</span>
-    <h2>Vous êtes sur quels réseaux&nbsp;?</h2>
-    <p class="aide">Plusieurs réponses possibles.</p>
-    <div class="choix">
-      <label><input type="checkbox" name="reseaux" value="Instagram"><span class="em">📸</span>Instagram</label>
-      <label><input type="checkbox" name="reseaux" value="Facebook"><span class="em">👍</span>Facebook</label>
-      <label><input type="checkbox" name="reseaux" value="Aucun"><span class="em">🙈</span>Aucun</label>
-    </div>
-    <div class="lien" data-si="reseaux=Instagram"><label class="champ">Votre Instagram <small>Facultatif : @nom ou lien</small><input type="text" name="lien_instagram" placeholder="@boulangerieduport"></label></div>
-    <div class="lien" data-si="reseaux=Facebook"><label class="champ">Votre page Facebook <small>Facultatif : lien ou nom de la page</small><input type="text" name="lien_facebook" placeholder="facebook.com/…"></label></div>
-  </section>
-
-  <!-- 6 -->
-  <section class="etape" data-q="6">
-    <span class="num" aria-hidden="true">6</span>
-    <h2>Vous publiez des posts…</h2>
-    <div class="choix">
-      <label><input type="radio" name="publication" value="Jamais"><span class="em">😶</span>Jamais</label>
-      <label><input type="radio" name="publication" value="Quand j'y pense"><span class="em">🌀</span>Quand j'y pense</label>
-      <label><input type="radio" name="publication" value="Chaque semaine"><span class="em">📅</span>Chaque semaine</label>
-    </div>
-  </section>
-
-  <!-- 7 -->
-  <section class="etape" data-q="7">
-    <span class="num" aria-hidden="true">7</span>
-    <h2>Votre image (logo, couleurs)…</h2>
-    <div class="choix">
-      <label><input type="radio" name="image" value="Rien"><span class="em">⬜</span>Je n'ai rien</label>
-      <label><input type="radio" name="image" value="Juste un logo"><span class="em">🔵</span>Juste un logo</label>
-      <label><input type="radio" name="image" value="Logo et couleurs partout"><span class="em">🎨</span>Un logo et les mêmes couleurs partout</label>
-    </div>
-  </section>
-
-  <!-- 8 -->
-  <section class="etape" data-q="8">
-    <span class="num" aria-hidden="true">8</span>
-    <h2>Un site internet&nbsp;?</h2>
-    <div class="choix">
-      <label><input type="radio" name="site" value="Oui"><span class="em">🌐</span>Oui, j'en ai un</label>
-      <label><input type="radio" name="site" value="Non, j'en voudrais un"><span class="em">🙋</span>Non, et j'en voudrais un</label>
-      <label><input type="radio" name="site" value="Non, pas besoin"><span class="em">👌</span>Non, pas besoin</label>
-    </div>
-    <div class="lien" data-si="site=Oui"><label class="champ">L'adresse de votre site <small>Facultatif</small><input type="text" name="lien_site" inputmode="url" placeholder="www.moncommerce.fr"></label></div>
-  </section>
-
-  <!-- 9 -->
-  <section class="etape" data-q="9">
-    <span class="num" aria-hidden="true">9</span>
-    <h2>Ce qui vous pèse&nbsp;?</h2>
-    <p class="aide">Plusieurs réponses possibles.</p>
-    <div class="choix">
-      <label><input type="checkbox" name="souci" value="On ne me trouve pas"><span class="em">🔍</span>On ne me trouve pas sur internet</label>
-      <label><input type="checkbox" name="souci" value="Pas le temps de poster"><span class="em">⏳</span>Je n'ai pas le temps de poster</label>
-      <label><input type="checkbox" name="souci" value="Mon image ne fait pas pro"><span class="em">🎭</span>Mon image ne fait pas pro</label>
-      <label><input type="checkbox" name="souci" value="Pas assez d'avis"><span class="em">⭐</span>Je n'ai pas assez d'avis</label>
-      <label><input type="checkbox" name="souci" value="Il me faut un site"><span class="em">🌐</span>Il me faut un site</label>
-    </div>
-  </section>
-
-  <!-- 10 -->
-  <section class="etape" data-q="10">
-    <span class="num" aria-hidden="true">10</span>
-    <h2>Le temps que vous voulez y passer&nbsp;?</h2>
-    <div class="choix">
-      <label><input type="radio" name="temps" value="Zéro"><span class="em">🛋️</span>Zéro : je veux que ça tourne tout seul</label>
-      <label><input type="radio" name="temps" value="1 h par mois"><span class="em">☕</span>1 h par mois, pas plus</label>
-      <label><input type="radio" name="temps" value="Un peu chaque semaine"><span class="em">💪</span>Un peu chaque semaine, ça me va</label>
-    </div>
-  </section>
-
-  <!-- 11 Coordonnées -->
-  <section class="etape" data-q="11">
-    <span class="num" aria-hidden="true">✉️</span>
-    <h2>Dernière étape&nbsp;: où vous envoyer votre résultat&nbsp;?</h2>
-    <label class="champ">Prénom<input type="text" name="prenom" required autocomplete="given-name" placeholder="Marie"></label>
-    <label class="champ">Email<input type="email" name="email" required autocomplete="email" placeholder="vous@exemple.fr"></label>
-    <label class="champ">Téléphone <small>Facultatif</small><input type="tel" name="telephone" autocomplete="tel" placeholder="06 12 34 56 78"></label>
-    <label class="champ">Un mot de plus&nbsp;? <small>Facultatif</small><textarea name="message" placeholder="Ce que vous voulez améliorer en premier"></textarea></label>
-    <p class="note">Vos réponses servent seulement à votre diagnostic. Elles ne sont ni revendues ni partagées.</p>
-  </section>
-
-  <!-- Fin -->
-  <section class="etape" data-etape="fin">
-    <div class="fin">
-      <p class="petit">Merci <span id="fin-prenom"></span>, voici votre résultat</p>
-      <div class="medaille"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-burst"/></svg><div class="score"><span id="score">0</span><small>/100</small></div></div>
-      <p class="petit">Score indicatif, calculé avec vos réponses.</p>
-      <p id="score-mot" class="mot"></p>
-      <div class="offre">
-        <p class="petit">L'offre qui vous va le mieux</p>
-        <h2 id="offre-nom"></h2>
-        <p id="offre-promesse" class="promesse"></p>
-        <p id="offre-texte"></p>
-        <p id="offre-prix" class="prix"></p>
+    <div class="carte q">
+      <img class="guide" src="personnages/ginette.webp" alt="" width="281" height="457">
+      <div class="avance"><span id="q-pos"></span><span class="barre" aria-hidden="true"><i id="q-barre"></i></span></div>
+      <h2 id="q-titre" tabindex="-1"></h2>
+      <p class="aide" id="q-aide"></p>
+      <div class="options" id="q-options" role="group" aria-labelledby="q-titre"></div>
+      <div class="pied">
+        <button type="button" class="lien" id="q-retour">← Retour</button>
+        <button type="button" class="btn" id="q-suite">Continuer</button>
       </div>
-      <div class="actions" id="actions">
-        <button type="button" class="btn" data-action="commande">Je commande →</button>
-        <button type="button" class="btn btn2" data-action="appel">Je réserve un appel de 15 min</button>
-      </div>
-      <p class="petit">En commandant, vous acceptez les <a href="/cgv.html" target="_blank" rel="noopener">conditions générales de vente</a>.</p>
-      <div id="tel-appel" hidden><label class="champ">Votre téléphone, pour l'appel<input type="tel" id="tel2" autocomplete="tel" placeholder="06 12 34 56 78"></label><button type="button" class="btn" id="tel-ok">Me rappeler →</button></div>
-      <div class="resa" id="resa" hidden>
-        <h3>Choisissez votre créneau</h3>
-        <p class="petit">15 minutes au téléphone, gratuit, pour parler de votre cas. Vous recevez la confirmation par email.</p>
-        <iframe id="resa-agenda" title="Réserver un appel avec Fanny" loading="lazy"></iframe>
-        <button type="button" class="lien-tel" id="resa-tel">Aucun créneau ne vous va&nbsp;? Laissez votre numéro, je vous rappelle.</button>
-      </div>
-      <p class="merci-action" id="merci-action" hidden></p>
-      <p class="note">Vous recevez aussi ce résultat par email.<br><a href="/#offres">Voir toutes les offres</a></p>
     </div>
+    <p class="note-bas">Vos réponses restent dans votre navigateur. Rien n'est envoyé.</p>
   </section>
 
-  <p class="erreur" id="erreur" role="alert"></p>
-  <div class="nav" id="nav" hidden>
-    <button type="button" class="retour" id="prec">← Retour</button>
-    <button type="button" class="btn" id="suiv">Suivant →</button>
-  </div>
-</form>
+  <section id="bilan" class="bilan" hidden></section>
 </main>
-</div>
 
+<footer class="bas"><div class="wrap">
+  <span>FALALA · Fanny Andrieu · Arzon</span>
+  <a href="offres.html">Tarifs</a>
+  <a href="cgv.html">Conditions</a>
+</div></footer>
+
+<script src="falala-gamme.js"></script>
+<script src="diagnostic-moteur.js"></script>
 <script>
-(function(){
-  const HOOK = 'https://hook.eu1.make.com/9sqhhgwaepq5cvn9payau85tssedgkbf';
-  // Range aussi les réponses dans la fiche client, pour ne jamais les redemander.
-  const FICHE = 'https://hook.eu1.make.com/5zoqwqw3vb4xttvtwur6a16yifq677n5';
-  // Lien de la page de réservation Google Agenda de Fanny (vide = ancien fonctionnement : on laisse son numéro)
-  const RESA = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2vgUjCWrwNCH2FTv-AtjBhIHuDhs4Ve031RBfETRQg8OYFrU9L5_Ksr4V7R4-vSe3FlySqWatg';
-  const POP = /[?&]popup=1/.test(location.search) && window.parent !== window;
-  if (POP) document.documentElement.classList.add('pop');
-  const COULEURS = ['#FFC21A','#C6A4F4','#F5A6BC','#DCFF2E','#FF6A2B','#7FD8BE','#FFC21A','#C6A4F4','#F5A6BC','#DCFF2E','#FF6A2B','#FFC21A'];
-  const etoile = document.getElementById('barre-etoile');
-  document.getElementById('fermer').addEventListener('click', () => parent.postMessage('falala-diag-fermer', '*'));
-  addEventListener('keydown', e => { if (POP && e.key === 'Escape') parent.postMessage('falala-diag-fermer', '*'); });
-  function confettis(){
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const box = document.createElement('div'); box.className = 'confetti';
-    const cols = ['#D7362C','#FFC21A','#C6A4F4','#F5A6BC','#DCFF2E','#FF6A2B','#4A37E3'];
-    for (let k = 0; k < 70; k++){ const c = document.createElement('i'); c.style.left = Math.random()*100 + '%'; c.style.background = cols[k % cols.length]; c.style.animationDelay = Math.random()*.6 + 's'; c.style.animationDuration = 1.4 + Math.random()*1.2 + 's'; box.appendChild(c); }
-    document.body.appendChild(box); setTimeout(() => box.remove(), 3400);
-  }
-  const form = document.getElementById('q');
-  const etapes = [...form.querySelectorAll('.etape')];
-  const nav = document.getElementById('nav'), prec = document.getElementById('prec'), suiv = document.getElementById('suiv');
-  const erreur = document.getElementById('erreur'), barre = document.getElementById('barre'), compteur = document.getElementById('compteur');
-  const nbQ = form.querySelectorAll('[data-q]').length;
-  let i = 0;
+(function () {
+  'use strict';
+  var D = window.FALALA_DIAGNOSTIC, G = window.FALALA;
+  var $ = function (id) { return document.getElementById(id); };
+  var h = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var clair = function (t) { return h(D.enClair(t, G)); };
+  var popup = /[?&]popup/.test(location.search);
+  var cible = popup ? ' target="_top"' : '';
 
-  function montre(n){
-    etapes[i].classList.remove('on'); i = n; etapes[i].classList.add('on');
-    const q = +etapes[i].dataset.q || 0, fin = etapes[i].dataset.etape === 'fin';
-    nav.hidden = !q; erreur.textContent = '';
-    suiv.textContent = q === nbQ ? 'Mon résultat →' : 'Suivant →';
-    const pc = fin ? 100 : (q ? (q - 1) / nbQ * 100 : 0);
-    barre.style.width = pc + '%'; etoile.style.left = pc + '%';
-    document.documentElement.style.setProperty('--c', fin ? '#FFC21A' : COULEURS[q] || '#FFC21A');
-    compteur.textContent = q ? (q <= 10 ? 'Question ' + q + ' / 10' : 'Presque fini !') : '';
-    const h = etapes[i].querySelector('h1,h2'); if (h){ h.tabIndex = -1; h.focus({preventScroll:true}); }
-    scrollTo({top:0, behavior:'smooth'});
+  /* ----- État : gardé dans le navigateur, jamais envoyé ----- */
+  var CLE = 'falala-diagnostic-v2', etat = { r: {}, i: 0, fini: false }, capture = null;
+  try { var garde = JSON.parse(sessionStorage.getItem(CLE) || 'null'); if (garde && garde.r) etat = garde; } catch (e) {}
+  function garder() { try { sessionStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} }
+
+  /* ----- Fenêtre flottante ----- */
+  if (popup) document.documentElement.classList.add('pop');
+  function fermer() { try { window.parent.postMessage('falala-diag-fermer', '*'); } catch (e) {} }
+  $('fermer').addEventListener('click', fermer);
+  if (popup && window.parent !== window) document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
+  else $('fermer').remove();
+
+  /* ----- Les questions, une par écran ----- */
+  function question() { var p = D.parcours(etat.r); etat.i = Math.max(0, Math.min(etat.i, p.length - 1)); return { liste: p, q: p[etat.i] }; }
+
+  function montrerQuestion(focus) {
+    var x = question(), q = x.q, r = etat.r, n = x.liste.length;
+    $('bilan').hidden = true; $('questions').hidden = false; etat.fini = false; garder();
+    $('accueil').hidden = etat.i > 0;
+    $('q-pos').textContent = 'Question ' + (etat.i + 1) + ' sur ' + n;
+    $('q-barre').style.width = Math.round((etat.i + 1) / n * 100) + '%';
+    $('q-titre').textContent = q.titre(r);
+    $('q-aide').textContent = q.aide ? q.aide(r) : ''; $('q-aide').hidden = !q.aide;
+    $('q-retour').hidden = etat.i === 0;
+    var zone = $('q-options'); zone.innerHTML = ''; zone.dataset.question = q.id;
+    var plusieurs = q.type === 'plusieurs', texte = q.type === 'texte';
+    $('q-suite').hidden = !(plusieurs || texte);
+    $('q-suite').textContent = texte ? 'Voir mon bilan' : 'Continuer';
+    if (texte) {
+      zone.innerHTML = '<label for="q-champ" class="petit">Nom de l’entreprise <span style="font-weight:400">(facultatif)</span></label><input id="q-champ" type="text" maxlength="60" autocomplete="organization" value="' + h(r[q.id] || '') + '">';
+      $('q-champ').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); suite(); } });
+    } else q.options(r).forEach(function (o) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'opt' + (plusieurs ? ' multi' : '');
+      var choisi = plusieurs ? (r[q.id] || []).indexOf(o.code) > -1 : r[q.id] === o.code;
+      b.setAttribute('aria-pressed', choisi ? 'true' : 'false'); b.dataset.code = o.code;
+      b.innerHTML = '<span class="coche" aria-hidden="true"></span><span>' + clair(o.texte) + (o.aide ? '<small>' + h(o.aide) + '</small>' : '') + '</span>';
+      b.addEventListener('click', function () { choisir(q, o.code, b); });
+      zone.appendChild(b);
+    });
+    if (focus) $('q-titre').focus({ preventScroll: false });
+    if (focus) window.scrollTo(0, 0);
   }
 
-  // champs qui n'apparaissent que selon la réponse
-  function majLiens(){
-    form.querySelectorAll('[data-si]').forEach(el => {
-      const [nom, vals] = el.dataset.si.split('='), ok = vals.split('|');
-      const coches = [...form.querySelectorAll('[name="'+nom+'"]:checked')].map(x => x.value);
-      el.classList.toggle('on', coches.some(v => ok.includes(v)));
+  function choisir(q, code, bouton) {
+    var r = etat.r;
+    if (q.type === 'plusieurs') {
+      var liste = (r[q.id] || []).slice(), i = liste.indexOf(code);
+      if (code === 'nsp') liste = i > -1 ? [] : ['nsp'];              // « je ne sais pas » remplace le reste
+      else { liste = liste.filter(function (c) { return c !== 'nsp'; }); i = liste.indexOf(code); if (i > -1) liste.splice(i, 1); else liste.push(code); }
+      r[q.id] = liste; garder();
+      [].forEach.call($('q-options').children, function (b) { b.setAttribute('aria-pressed', liste.indexOf(b.dataset.code) > -1 ? 'true' : 'false'); });
+      return;
+    }
+    r[q.id] = code; garder(); suite();
+  }
+
+  function suite() {
+    var x = question();
+    if (x.q.type === 'texte') etat.r[x.q.id] = ($('q-champ').value || '').trim().slice(0, 60);
+    if (x.q.type === 'plusieurs' && !(etat.r[x.q.id] || []).length) etat.r[x.q.id] = ['nsp'];
+    var p = D.parcours(etat.r);                      // le parcours peut changer avec la réponse
+    if (etat.i >= p.length - 1) return montrerBilan(true);
+    etat.i += 1; montrerQuestion(true);
+  }
+  $('q-suite').addEventListener('click', suite);
+  $('q-retour').addEventListener('click', function () { etat.i -= 1; montrerQuestion(true); });
+
+  /* ----- L'exemple avant / après : dessiné ici, toujours fictif ----- */
+  var AVANT_APRES = {
+    fiche: ['<div class="mini"><b>Atelier Exemple</b><span class="gris">Horaires : non renseignés<br>Téléphone : ancien numéro<br>Photo : aucune</span></div><p>On vous trouve, mais on ne sait pas quand venir.</p>',
+            '<div class="mini"><b>Atelier Exemple</b><span class="ok">Ouvert aujourd’hui, jusqu’à 19 h</span><br><span class="bt">Appeler</span><span class="bt">Itinéraire</span></div><p>La même fiche, à jour. Un geste suffit.</p>'],
+    supports: ['<div class="tuiles"><div class="tuile" style="background:#ddd;font-family:Georgia,serif"><b>EXEMPLE</b><small>enseigne</small></div><div class="tuile" style="background:#fff;font-family:cursive"><b>l’exemple</b><small>carte</small></div><div class="tuile" style="background:#bbb;font-family:monospace"><b>Ex.</b><small>page</small></div></div><p>Trois supports, trois entreprises.</p>',
+               '<div class="tuiles"><div class="tuile" style="background:#FFC21A"><b>Exemple</b><small>enseigne</small></div><div class="tuile" style="background:#FFC21A"><b>Exemple</b><small>carte</small></div><div class="tuile" style="background:#FFC21A"><b>Exemple</b><small>page</small></div></div><p>Le même logo, les mêmes couleurs, partout.</p>'],
+    photos: ['<div class="tuiles"><div class="tuile gris" style="background:#ddd">IMG 0412</div><div class="tuile" style="background:#ccc">IMG 0413</div><div class="tuile" style="background:#ddd">IMG 0414</div></div><p>Des photos qui dorment dans un téléphone.</p>',
+             '<div class="tuiles"><div class="tuile" style="background:#FFC21A"><b>Avant</b></div><div class="tuile" style="background:#fff"><b>Le détail</b></div><div class="tuile" style="background:#1EA672"><b>Après</b></div></div><p>Trois photos choisies, qui racontent un travail.</p>'],
+    calendrier: ['<div class="mois"><span>janv.</span><span>févr.</span><span>mars</span><span>avr.</span><span>mai</span><span class="tard">juin</span><span>juil.</span><span>août</span><span>sept.</span><span>oct.</span><span>nov.</span><span>déc.</span></div><p>Un seul temps fort annoncé, la veille.</p>',
+                 '<div class="mois"><span>janv.</span><span class="fort">févr.</span><span>mars</span><span class="fort">avr.</span><span>mai</span><span class="fort">juin</span><span>juil.</span><span>août</span><span class="fort">sept.</span><span>oct.</span><span>nov.</span><span class="fort">déc.</span></div><p>Les temps forts de l’année, notés à l’avance.</p>']
+  };
+
+  /* ----- Le bilan ----- */
+  var numeroPli = 0, dateDuJour = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  function pli(titre, contenu, ecranSeul) { var id = 'pli-' + (++numeroPli); return '<button type="button" class="pli-btn" aria-expanded="false" aria-controls="' + id + '">' + h(titre) + '</button><div class="pli ferme' + (ecranSeul ? ' pas-imprimer' : '') + '" id="' + id + '">' + contenu + '</div>'; }
+  function listeHtml(t) { return '<ul class="liste">' + t.map(function (x) { return '<li>' + h(x) + '</li>'; }).join('') + '</ul>'; }
+
+  function carteOffre(cap, o, reco, vide) {
+    var s = '<div class="carte"><p class="cap">' + cap + '</p>';
+    if (o) s += '<h3>' + h(o.nom) + '</h3><p class="prix">' + h(G.euros(o.prix)) + (o.periode === 'par mois' ? ' par mois' : ', une fois') + '</p>';
+    else s += '<h3>' + vide + '</h3>';
+    s += '<p>' + clair(reco.raison) + '</p>';
+    if (reco.pasPlus) s += '<p class="pas"><b>Pourquoi pas davantage.</b> ' + clair(reco.pasPlus) + '</p>';
+    if (reco.aVerifier) s += '<p class="petit"><b>À vérifier ensemble.</b> ' + clair(reco.aVerifier) + '</p>';
+    if (o && reco.contribution && reco.contribution.length) s += '<p class="petit"><b>Ce que vous apportez.</b> ' + h(reco.contribution.join(' · ')) + '.</p>';
+    if (o) s += pli('Ce que ça comprend', listeHtml(o.inclus) + '<p class="petit">' + h(G.tva) + '</p>', true) + '<p class="pied-impression">Prix affiché le ' + dateDuJour + '. ' + h(G.tva) + ' Le détail est sur falala.fr, page Tarifs.</p>';
+    return s + '</div>';
+  }
+
+  function montrerBilan(focus) {
+    var r = etat.r, b = D.bilan(r, G), local = b.orientation === 'local';
+    etat.fini = true; garder(); numeroPli = 0;
+    var date = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    var titre = local ? (b.nom ? 'Premier bilan pour ' + h(b.nom) : 'Votre premier bilan') : h(b.titre);
+    var s = '<p class="sur">Premier bilan automatique · ' + date + (!local && b.nom ? ' · ' + h(b.nom) : '') + '</p><h1 tabindex="-1" id="b-titre">' + titre + '</h1>'
+      + '<p class="intro">Ce bilan est automatique. Il repose sur vos seules réponses : personne n’a encore regardé vos supports.</p>'
+      + '<div class="outils pas-imprimer"><button type="button" class="btn" data-action="imprimer">Imprimer ou enregistrer en PDF</button><button type="button" class="lien" data-action="corriger">Corriger mes réponses</button><button type="button" class="lien" data-action="recommencer">Recommencer</button></div>';
+
+    s += '<div class="carte sources bloc"><div><b>Vous m’avez indiqué</b>' + h(b.sources.indique) + '</div><div><b>J’ai pu vérifier</b>' + h(b.sources.verifie) + '</div><div><b>À vérifier ensemble</b>'
+      + (b.sources.aVerifier.length ? clair(b.sources.aVerifier.join(' ')) : 'Rien de plus pour l’instant.') + '</div></div>';
+
+    s += '<div class="carte marche bloc"><h2>Ce qui marche déjà</h2>' + listeHtml(b.marcheDeja) + '</div>';
+
+    if (local) {
+      s += '<div class="carte dims bloc"><h2 class="titre-dims">Vous m’avez indiqué</h2>' + b.dimensions.map(function (d) {
+        return '<div class="dim"><b>' + h(d.nom) + '</b><span class="etat ' + d.etat + '">' + h(D.ETATS[d.etat]) + '</span><p>' + h(d.raison) + '</p>' + (d.source === 'a_verifier' ? '<span class="src">À vérifier ensemble</span>' : '') + '</div>';
+      }).join('') + '</div>';
+    } else s += '<div class="carte bloc"><h2>Pourquoi pas le bilan habituel</h2><p style="margin:0">' + h(b.demarrage.raison) + '</p></div>';
+
+    s += '<div class="carte bloc" id="priorites"><h2>' + (b.priorites.length > 1 ? 'Vos ' + b.priorites.length + ' priorités' : 'Votre priorité') + '</h2><ol class="prio">' + b.priorites.map(function (p) {
+      return '<li>' + (p.seulAujourdhui ? '<span class="seul">À faire seul, aujourd’hui</span>' : '') + '<h3>' + h(p.titre) + '</h3>'
+        + (local && p.constat ? '<p>' + h(p.constat) + '</p>' : '')
+        + (function (detail) { return p.seulAujourdhui ? detail : pli('Pourquoi, et comment faire', detail); })(
+          (p.consequence ? '<p><b>Ce que ça peut vous coûter.</b> ' + h(p.consequence) + '</p>' : '') + '<p><b>Le geste.</b> ' + h(p.geste) + '</p>') + '</li>';
+    }).join('') + '</ol></div>';
+
+    if (local && b.avantApres) { var ex = AVANT_APRES[b.avantApres];
+      s += '<div class="carte bloc"><h2>À quoi ça ressemble <span class="fictif">exemple fictif</span></h2><div class="aa"><figure><figcaption>Avant</figcaption>' + ex[0] + '</figure><figure class="apres"><figcaption>Après</figcaption>' + ex[1] + '</figure></div><p class="petit" style="margin:8px 0 0">Ce dessin illustre votre première priorité. Ce n’est ni votre entreprise, ni un résultat promis.</p></div>'; }
+
+    if (local) s += '<div class="reco bloc">' + carteOffre('Pour démarrer', b.demarrage.id && G.par(b.demarrage.id), b.demarrage, 'Aucun démarrage à acheter')
+      + carteOffre('Dans la durée · à part, jamais obligatoire', b.suivi.id && G.par(b.suivi.id), b.suivi, 'Aucun suivi conseillé') + '</div>';
+    else s += '<div class="carte bloc"><h2>Rien à acheter dans la grille</h2><p style="margin:0">' + h(b.demarrage.pasPlus) + ' ' + h(b.suivi.raison) + '</p></div>';
+
+    var g = b.prochainGeste, lien = '';
+    if (g.type === 'offre') { var o = G.par(g.cible); lien = '<a class="btn" href="offres.html#' + o.ancre + '"' + cible + '>' + h(g.bouton) + '</a>'; }
+    else if (g.cible.charAt(0) === '#' && g.bouton) lien = '<button type="button" class="btn" data-ouvre="' + g.cible.slice(1) + '">' + h(g.bouton) + '</button>';
+    else if (g.bouton) lien = '<a class="btn" href="' + g.cible + '"' + cible + '>' + h(g.bouton) + '</a>';
+    s += '<div class="geste bloc"><p><span class="cap">Votre prochain geste</span>' + clair(g.texte) + '</p><span class="pas-imprimer">' + lien + '</span></div>';
+
+    /* Ensuite seulement : trois choix séparés */
+    var avecRegard = local, avecDevis = local || b.orientation === 'outil';
+    s += '<div class="carte bloc pas-imprimer" id="ensuite"><h2>Et maintenant ?</h2><p style="margin:0" class="petit">Rien d’obligatoire. Choisissez seulement ce qui vous sert.</p><div class="choix">'
+      + '<button type="button" aria-expanded="false" aria-controls="p-garder" data-choix="garder">Garder mon bilan<small>L’imprimer ou me l’envoyer</small></button>'
+      + (avecRegard ? '<button type="button" aria-expanded="false" aria-controls="p-regard" data-choix="regard">Demander un regard de Fanny<small>Sur vos vrais supports</small></button>' : '')
+      + (avecDevis ? '<button type="button" aria-expanded="false" aria-controls="p-devis" data-choix="devis">Demander un devis<small>Écrit, sans engagement</small></button>' : '')
+      + '</div>';
+    var cases = function (p) { return '<label class="case"><input type="checkbox" name="consentement_contact" id="' + p + '-c1"> <span>J’accepte que Fanny me recontacte plus tard pour me proposer ses services.</span></label>'
+      + '<label class="case"><input type="checkbox" name="inscription_nouvelles" id="' + p + '-c2"> <span>Je m’inscris aux nouvelles de FALALA par email.</span></label>'
+      + '<p class="petit" style="margin:0">Les deux cases sont facultatives. Sans les cocher, vous recevez seulement ce que vous demandez ici.</p>'; };
+    var email = function (p) { return '<div><label for="' + p + '-email">Votre email</label><input id="' + p + '-email" name="email" type="email" autocomplete="email" required></div>'; };
+
+    s += '<div class="panneau" id="p-garder" hidden><p style="margin:0"><button type="button" class="btn clair" data-action="imprimer">Imprimer ou enregistrer en PDF</button></p>'
+      + '</div>';
+
+    if (avecRegard) s += '<div class="panneau" id="p-regard" hidden><p style="margin:0">Je regarde moi-même vos liens publics. Quinze minutes au plus : ce n’est pas un audit. Je vous écris ensuite ce que j’ai pu vérifier, et ce qui reste à voir ensemble. Réponse sous 5 jours ouvrés <span class="propose">délai proposé</span>. Fanny</p>'
+      + '<form novalidate data-demande="regard">' + email('r')
+      + '<div class="deux"><div><label for="r-site">Votre site <span>(facultatif)</span></label><input id="r-site" name="lien_site" type="text" inputmode="url" placeholder="https://"></div><div><label for="r-google">Votre fiche Google <span>(facultatif)</span></label><input id="r-google" name="lien_google" type="text" inputmode="url" placeholder="https://"></div>'
+      + '<div><label for="r-insta">Instagram <span>(facultatif)</span></label><input id="r-insta" name="lien_instagram" type="text" inputmode="url" placeholder="https://"></div><div><label for="r-fb">Facebook <span>(facultatif)</span></label><input id="r-fb" name="lien_facebook" type="text" inputmode="url" placeholder="https://"></div></div>'
+      + '<div><label for="r-capture">Une capture d’écran <span>(facultatif)</span></label><input id="r-capture" type="file" accept="image/*"><p class="petit" style="margin:4px 0 0">Seulement des liens publics, jamais de mot de passe. Joignez-la à l’email qui va s’ouvrir.</p><div id="r-apercu"></div></div>'
+      + cases('r') + '<p class="erreur" role="alert" hidden></p><div><button class="btn">Demander un regard</button></div></form><div class="simu" role="status" hidden></div></div>';
+
+    if (avecDevis) s += '<div class="panneau" id="p-devis" hidden><p style="margin:0">Je vous réponds par email avec un devis écrit. Rien n’est engagé tant que vous ne l’avez pas accepté. Fanny</p>'
+      + '<form novalidate data-demande="devis"><div class="deux"><div><label for="d-nom">Votre nom</label><input id="d-nom" name="contact_nom" type="text" autocomplete="name" required></div>' + email('d')
+      + '<div><label for="d-tel">Téléphone <span>(facultatif)</span></label><input id="d-tel" name="telephone" type="tel" autocomplete="tel"></div><div><label for="d-ville">Ville <span>(facultatif)</span></label><input id="d-ville" name="ville" type="text" autocomplete="address-level2"></div></div>'
+      + '<div><label for="d-msg">Votre demande, en quelques mots</label><textarea id="d-msg" name="message" rows="3"></textarea></div>'
+      + (local ? '<p class="petit" style="margin:0">Votre bilan sera joint : ' + (b.demarrage.id ? clair('[[' + b.demarrage.id + ']]') : 'aucun démarrage conseillé') + ', ' + (b.suivi.id ? clair('[[' + b.suivi.id + ']]') : 'aucun suivi conseillé') + '. Vous pouvez demander autre chose.</p>' : '')
+      + cases('d') + '<p class="erreur" role="alert" hidden></p><div><button class="btn">Demander un devis</button></div></form><div class="simu" role="status" hidden></div></div>';
+    s += '</div>';
+
+    var zone = $('bilan'); zone.innerHTML = s; zone.hidden = false; $('questions').hidden = true; capture = null;
+    if (focus) { window.scrollTo(0, 0); $('b-titre').focus(); }
+    zone._bilan = b;
+  }
+
+  /* ----- Clics dans le bilan ----- */
+  function ouvrirChoix(nom) {
+    [].forEach.call(document.querySelectorAll('[data-choix]'), function (bt) {
+      var ouvert = bt.dataset.choix === nom && bt.getAttribute('aria-expanded') !== 'true';
+      bt.setAttribute('aria-expanded', ouvert ? 'true' : 'false'); $('p-' + bt.dataset.choix).hidden = !ouvert;
+      if (ouvert) { var c = $('p-' + nom).querySelector('input,button'); $('ensuite').scrollIntoView({ block: 'start' }); if (c) c.focus({ preventScroll: true }); }
     });
   }
-  form.addEventListener('change', e => {
-    const t = e.target;
-    if (t.name === 'reseaux'){ // « Aucun » décoche le reste, et inversement
-      const boxes = form.querySelectorAll('[name=reseaux]');
-      if (t.value === 'Aucun' && t.checked) boxes.forEach(b => { if (b !== t) b.checked = false; });
-      if (t.value !== 'Aucun' && t.checked) form.querySelector('[name=reseaux][value=Aucun]').checked = false;
-    }
-    majLiens();
+  $('bilan').addEventListener('click', function (e) {
+    var t = e.target.closest('button'); if (!t) return;
+    if (t.classList.contains('pli-btn')) { var p = $(t.getAttribute('aria-controls')), ouvert = t.getAttribute('aria-expanded') === 'true'; t.setAttribute('aria-expanded', ouvert ? 'false' : 'true'); p.classList.toggle('ferme', ouvert); }
+    else if (t.dataset.action === 'imprimer') window.print();
+    else if (t.dataset.action === 'corriger') { etat.i = D.parcours(etat.r).length - 1; montrerQuestion(true); }
+    else if (t.dataset.action === 'recommencer') { etat = { r: {}, i: 0, fini: false }; garder(); montrerQuestion(true); }
+    else if (t.dataset.choix) ouvrirChoix(t.dataset.choix);
+    else if (t.dataset.ouvre) { var bt = document.querySelector('[data-choix="' + t.dataset.ouvre + '"]'); if (bt && bt.getAttribute('aria-expanded') !== 'true') ouvrirChoix(t.dataset.ouvre); else $('ensuite').scrollIntoView(); }
   });
 
-  function valide(){
-    const sec = etapes[i];
-    const groupes = new Set([...sec.querySelectorAll('.choix input')].map(x => x.name));
-    for (const g of groupes) if (!sec.querySelector('[name="'+g+'"]:checked')) return 'Choisissez une réponse pour continuer.';
-    for (const c of sec.querySelectorAll('input[required]')){
-      if (!c.value.trim()) return 'Il manque : ' + c.closest('label').firstChild.textContent.trim().replace(/\s*$/, '') + '.';
-      if (c.type === 'email' && !/^\S+@\S+\.\S+$/.test(c.value.trim())) return 'Cet email ne semble pas complet.';
-    }
-    return '';
-  }
-
-  function avance(){
-    const err = valide(); if (err){ erreur.textContent = err; return; }
-    if (+etapes[i].dataset.q === nbQ) return envoie();
-    montre(i + 1);
-  }
-
-  const OFFRES = {
-    'Le Coup de propre': {p:'« On me voit. »', t:'Votre fiche Google, votre Instagram et votre Facebook mis au propre en 48 h : les mêmes infos partout, les bonnes photos de profil, des horaires à jour. Le Petit Guide FAbuleux (PDF) est offert.', prix:'129\u00a0€'},
-    'La Saison FAbuleuse': {p:'« On me reconnaît. »', t:'Une mini-charte à partir de votre logo, puis du com préparé pour vous chaque mois : 8 posts par mois, 1 actu Google, les réponses aux avis et un bilan chiffré chaque mois.', prix:'390\u00a0€ le premier mois (création de la charte), puis 129\u00a0€/mois du mois 2 au mois 6 (engagement de 6 mois).'},
-    'Sur demande': {p:'« Je veux tout refaire. »', t:'Une refonte complète de votre image et de votre site, sur demande : on en parle au téléphone.', prix:'Sur demande'}};
-  const val = n => [...form.querySelectorAll('[name="'+n+'"]:checked')].map(x => x.value).join(', ');
-  function calcule(){
-    const g = {'À jour':30,'Jamais touchée':15,'Je ne sais pas':5,'Pas de fiche':0}[val('fiche_google')] || 0;
-    const r = val('reseaux'), res = (r.includes('Instagram') ? 10 : 0) + (r.includes('Facebook') ? 10 : 0);
-    const pub = {'Chaque semaine':20,"Quand j'y pense":10,'Jamais':0}[val('publication')] || 0;
-    const img = {'Logo et couleurs partout':20,'Juste un logo':10,'Rien':0}[val('image')] || 0;
-    const site = {'Oui':10,'Non, pas besoin':5}[val('site')] || 0;
-    const score = g + res + pub + img + site, souci = val('souci');
-    const offre = (val('site').includes('voudrais') || souci.includes('site')) ? 'Sur demande'
-      : (souci.includes('poster') || souci.includes('image')) ? 'La Saison FAbuleuse' : 'Le Coup de propre';
-    const mot = score < 40 ? 'On part presque de zéro : bonne nouvelle, tout est à gagner.'
-      : score < 70 ? 'Vous avez des bases : il reste une belle marge pour vous faire remarquer.'
-      : 'Belle présence ! On peut la rendre encore plus forte.';
-    return {score, offre, mot};
-  }
-  function poste(extra){
-    const fd = new FormData(form), p = new URLSearchParams(), multi = {};
-    for (const [k, v] of fd){ if (k === 'site-web') continue; (multi[k] = multi[k] || []).push(v); }
-    for (const k in extra) multi[k] = [extra[k]];
-    p.append('form_name', extra.action ? 'diagnostic-action' : 'diagnostic-questionnaire');
-    for (const k in multi) p.append('data[' + k + ']', multi[k].join(', '));
-    p.append('data[page]', location.href);
-    const opts = {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:p.toString()};
-    if (!extra.action) fetch(FICHE, opts).catch(() => {});
-    return fetch(HOOK, opts);
-  }
-  let res = null;
-  function envoie(){
-    if (form.querySelector('[name="site-web"]').value) return montre(etapes.length - 1);
-    suiv.disabled = true; suiv.textContent = 'Calcul…';
-    res = calcule();
-    poste({score: res.score, offre: res.offre})
-      .then(() => affiche())
-      .catch(() => { suiv.disabled = false; suiv.textContent = 'Mon résultat →'; erreur.textContent = 'Oups, l’envoi n’a pas marché. Vérifiez votre connexion et réessayez.'; });
-  }
-  function affiche(){
-    const o = OFFRES[res.offre];
-    document.getElementById('fin-prenom').textContent = form.prenom.value.trim();
-    document.getElementById('score-mot').textContent = res.mot;
-    document.getElementById('offre-nom').textContent = res.offre;
-    document.getElementById('offre-promesse').textContent = o.p;
-    document.getElementById('offre-texte').textContent = o.t;
-    document.getElementById('offre-prix').textContent = o.prix;
-    const direct = res.offre === 'Le Coup de propre';
-    const bCmd = document.querySelector('[data-action="commande"]'), bApp = document.querySelector('[data-action="appel"]');
-    bCmd.hidden = !direct;
-    bApp.className = direct ? 'btn btn2' : 'btn';
-    if (!direct && RESA) bApp.textContent = 'Je réserve mon appel de 15 min →';
-    montre(etapes.length - 1); confettis();
-    const el = document.getElementById('score'), fin = res.score;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent = fin; return; }
-    let t0 = null; const pas = t => { t0 = t0 || t; const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(fin * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(pas); }; requestAnimationFrame(pas);
-  }
-  const merci = document.getElementById('merci-action'), telBox = document.getElementById('tel-appel');
-  const PAIEMENT = 'https://buy.stripe.com/7sY6oJ5T55Yf9iGd2vcMM01';
-  function payer(){
-    document.getElementById('actions').hidden = true;
-    merci.hidden = false; merci.textContent = 'Je vous emmène vers le paiement sécurisé…';
-    const go = () => { try { (window.top || window).location.href = PAIEMENT; } catch(e){ location.href = PAIEMENT; } };
-    poste({score: res.score, offre: res.offre, action: 'Je commande (va payer)', telephone: form.telephone.value}).finally(go);
-    setTimeout(go, 2500);
-  }
-  function action(type, tel){
-    document.getElementById('actions').hidden = true; telBox.hidden = true;
-    poste({score: res.score, offre: res.offre, action: type === 'commande' ? 'Je commande' : 'Je veux un appel', telephone: tel || form.telephone.value})
-      .finally(() => {
-        merci.hidden = false;
-        merci.textContent = type === 'commande'
-          ? 'Super ! Je vous envoie le devis et le lien de paiement par email sous 24 h. — Fanny'
-          : 'C’est noté ! Je vous appelle sous 24 h. — Fanny';
-      });
-  }
-  const resaBox = document.getElementById('resa');
-  if (!RESA) document.querySelector('[data-action="appel"]').textContent = 'Je préfère un appel';
-  function reserver(){
-    document.getElementById('actions').hidden = true;
-    const f = document.getElementById('resa-agenda');
-    f.src = RESA + (RESA.includes('?') ? '&' : '?') + 'gv=true';
-    resaBox.hidden = false; resaBox.scrollIntoView({behavior:'smooth', block:'start'});
-    poste({score: res.score, offre: res.offre, action: 'Ouvre la réservation d’un appel', telephone: form.telephone.value});
-  }
-  document.getElementById('resa-tel').addEventListener('click', () => {
-    resaBox.hidden = true;
-    if (form.telephone.value.trim()) return action('appel');
-    telBox.hidden = false; document.getElementById('tel2').focus();
+  // La capture volontaire : lue et montrée ici, jamais transmise.
+  $('bilan').addEventListener('change', function (e) {
+    if (e.target.id !== 'r-capture') return;
+    var f = e.target.files && e.target.files[0], z = $('r-apercu'); capture = null; z.innerHTML = '';
+    if (!f || !/^image\//.test(f.type)) return;
+    var lecteur = new FileReader();
+    lecteur.onload = function () { capture = { nom: f.name, image: lecteur.result }; z.innerHTML = '<img class="apercu-capture" alt="Votre capture d’écran" src="' + lecteur.result + '"><button type="button" class="lien" id="r-retirer">Retirer la capture</button>'; };
+    lecteur.readAsDataURL(f);
   });
-  document.querySelectorAll('[data-action]').forEach(b => b.addEventListener('click', () => {
-    if (b.dataset.action === 'commande' && res.offre === 'Le Coup de propre') return payer();
-    if (b.dataset.action === 'appel' && RESA) return reserver();
-    if (b.dataset.action === 'appel' && !form.telephone.value.trim()){ document.getElementById('actions').hidden = true; telBox.hidden = false; document.getElementById('tel2').focus(); return; }
-    action(b.dataset.action);
-  }));
-  document.getElementById('tel-ok').addEventListener('click', () => {
-    const t = document.getElementById('tel2').value.trim();
-    if (t.replace(/\D/g, '').length < 9){ document.getElementById('tel2').focus(); return; }
-    action('appel', t);
+  $('bilan').addEventListener('click', function (e) { if (e.target.id === 'r-retirer') { capture = null; $('r-capture').value = ''; $('r-apercu').innerHTML = ''; } });
+
+  /* ----- Les demandes partent par email, depuis la messagerie du visiteur ----- */
+  $('bilan').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, demande = f.dataset.demande, erreur = f.querySelector('.erreur'), simu = f.parentNode.querySelector('.simu');
+    var v = function (n) { var c = f.elements[n]; return c ? (c.type === 'checkbox' ? c.checked : c.value.trim()) : ''; };
+    var probleme = '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) probleme = 'Il manque une adresse email valide.';
+    else if (demande === 'devis' && !v('contact_nom')) probleme = 'Il manque votre nom.';
+    else if (demande === 'regard' && !v('lien_site') && !v('lien_google') && !v('lien_instagram') && !v('lien_facebook') && !capture) probleme = 'Donnez au moins un lien public ou une capture.';
+    erreur.hidden = !probleme; erreur.textContent = probleme; simu.hidden = true;
+    if (probleme) { var faute = !/@/.test(v('email')) || /email/.test(probleme) ? f.elements.email : demande === 'devis' ? f.elements.contact_nom : f.elements.lien_site; faute.focus(); return; }
+    var maintenant = new Date().toISOString();
+    var envoi = D.resume($('bilan')._bilan, etat.r, G);
+    envoi.demande = demande; envoi.email = v('email');
+    ['contact_nom', 'telephone', 'ville', 'message', 'lien_site', 'lien_google', 'lien_instagram', 'lien_facebook'].forEach(function (n) { if (f.elements[n]) envoi[n] = v(n) || 'non renseigné'; });
+    envoi.consentement_contact = v('consentement_contact') ? 'oui' : 'non'; envoi.consentement_contact_date = v('consentement_contact') ? maintenant : '';
+    envoi.inscription_nouvelles = v('inscription_nouvelles') ? 'oui' : 'non'; envoi.inscription_nouvelles_date = v('inscription_nouvelles') ? maintenant : '';
+    if (demande === 'regard') envoi.capture_fournie = capture ? 'oui (restée dans le navigateur)' : 'non';
+    delete envoi.reponses; delete envoi.resume_bilan;
+    var noms = { contact_nom: 'Nom', email: 'Email', telephone: 'Téléphone', ville: 'Ville', message: 'Ma demande', lien_site: 'Site', lien_google: 'Fiche Google', lien_instagram: 'Instagram', lien_facebook: 'Facebook', nom_entreprise: 'Entreprise', priorites: 'Priorités du bilan', demarrage_conseille: 'Démarrage conseillé', suivi_conseille: 'Suivi conseillé' };
+    var corps = 'Bonjour Fanny,\n\n' + (demande === 'devis' ? 'Je voudrais un devis.' : 'Pouvez-vous jeter un regard sur mes pages ?') + '\n';
+    Object.keys(noms).forEach(function (k) { if (envoi[k] && envoi[k] !== 'non renseigné' && envoi[k] !== 'aucun') corps += '\n' + noms[k] + ' : ' + String(envoi[k]).replace(/\[\[|\]\]/g, ''); });
+    if (envoi.inscription_nouvelles === 'oui') corps += '\nJe m’inscris aux nouvelles de FALALA.';
+    var u = 'mailto:contact@falala.fr?subject=' + encodeURIComponent((demande === 'devis' ? 'Demande de devis' : 'Demande de regard') + ', diagnostic') + '&body=' + encodeURIComponent(corps);
+    simu.innerHTML = '<b>Plus qu’un clic.</b> Votre messagerie doit s’ouvrir : appuyez sur Envoyer. <a href="' + h(u) + '">Ouvrir mon email</a>. Sinon, écrivez à contact@falala.fr.';
+    location.href = u;
+    simu.hidden = false; simu.scrollIntoView({ block: 'nearest' });
   });
 
-  form.querySelectorAll('.suivant').forEach(b => b.addEventListener('click', () => montre(i + 1)));
-  suiv.addEventListener('click', avance);
-  prec.addEventListener('click', () => montre(i - 1));
-  form.addEventListener('submit', e => { e.preventDefault(); avance(); });
-  form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'radio' && e.target.type !== 'checkbox'){ e.preventDefault(); avance(); } });
-  majLiens();
+  /* ----- Départ ----- */
+  if (etat.fini) montrerBilan(false); else montrerQuestion(false);
 })();
 </script>
 </body>

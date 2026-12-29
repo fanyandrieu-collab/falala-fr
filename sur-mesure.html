@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sur mesure et outils IA · FALALA</title>
 <meta name="description" content="Un site sur mesure, et des outils IA qui vous font gagner du temps : « Votre temps » commence par un diagnostic gratuit.">
-<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="canonical" href="https://falala.fr/sur-mesure.html">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@700;900&display=swap">
 <style>
@@ -123,7 +123,7 @@ h1,h2{text-transform:none}
   <section>
     <div class="total"><span class="t">Commencez par le diagnostic</span><span class="v" style="font-size:20px">Gratuit</span></div>
     <a class="btn" href="mailto:contact@falala.fr?subject=Diagnostic%20temps%20gratuit">Demander mon diagnostic temps</a>
-    <p class="note"><a href="vitrine-a-la-demande.html">← Votre vitrine à la demande</a> · <a href="index.html">Retour au site</a></p>
+    <p class="note"><a href="offres.html#sur-devis">← Les besoins à part</a> · <a href="index.html">Retour au site</a></p>
   </section>
 </main>
 
@@ -132,7 +132,7 @@ h1,h2{text-transform:none}
 <script>
 const base = 990;
 const devis = document.getElementById('devis');
-const lien = devis.getAttribute('href');
+const lien = devis ? devis.getAttribute('href') : '';
 function maj(){
   let once = base, mois = 0, n = 0;
   document.querySelectorAll('input[type=checkbox]').forEach(c=>{
@@ -145,8 +145,8 @@ function maj(){
   document.getElementById('mois').textContent = mois ? '+ ' + mois + ' € par mois (mise à jour)' : '';
   devis.setAttribute('href', lien + (n ? '%0D%0ATotal indicatif : ' + once + ' €' : ''));
 }
-document.querySelectorAll('input[type=checkbox]').forEach(c=>c.addEventListener('change',maj));
-maj();
+if (devis) document.querySelectorAll('input[type=checkbox]').forEach(c=>c.addEventListener('change',maj));
+if (devis) maj();
 </script>
 </body>
 </html>

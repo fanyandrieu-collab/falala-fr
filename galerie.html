@@ -12,10 +12,10 @@
 <meta property="og:description" content="Identités visuelles, affiches et scénographies.">
 <meta property="og:image" content="https://falala.fr/image-partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#12201A">
 <script type="application/ld+json">
 {
@@ -157,7 +157,7 @@ footer .note{font-size:13px}
 footer .liens a{color:inherit}
 body{margin:0}img{max-width:100%}
 @media (max-width:560px){#menu .m-liste .q{display:none}}
-@media (max-width:860px) and (min-width:601px){header nav a.nav-offres{display:inline}}
+@media (max-width:860px) and (min-width:601px){header nav a.nav-offres[href="offres.html"]{display:inline}}
 
 /* ---------- galerie ---------- */
 section{scroll-margin-top:130px}
@@ -199,18 +199,29 @@ section{scroll-margin-top:130px}
 .pm{display:none;width:36px;height:36px;border:2px solid currentColor;border-radius:50%;position:relative;transform:rotate(45deg)}
 .pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2.5px;background:currentColor;transform:translate(-50%,-50%)}
 .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
-.dos.dos[open]{grid-column:1/-1;border:1.5px solid var(--encre);border-radius:18px;background:var(--fond,var(--blanc));color:var(--encre);padding:18px 22px 24px;scroll-margin-top:150px}
-.dos[open] .vig{display:none}.dos[open] .pm{display:block}.dos[open] .nom b{font-size:19px}
+.dos.dos[open]{grid-column:1/-1;border:1.5px solid var(--encre);border-radius:18px;background:var(--fond,#12201A);color:#EEE8E2;padding:clamp(20px,3.4vw,46px);scroll-margin-top:150px}
+.dos[open] .vig{display:none}.dos[open] .pm{display:block}.dos[open] .nom b{font-weight:900;font-size:clamp(22px,3.1vw,42px);line-height:1.1;text-transform:uppercase;margin:4px 0 6px}.dos[open] .nom small{font-size:16px}
 .mot{margin:10px 0 0;font-size:16.5px;line-height:1.45;max-width:42em}
 .rang{display:flex;gap:14px;margin-top:18px;align-items:flex-start}
 .rang .v{flex:var(--r) 1 0;border:0;border-radius:8px;box-shadow:none}.rang .v:hover{transform:translateY(-4px);box-shadow:0 8px 18px rgba(16,16,16,.28)}
 .rang .v img{height:auto}
-/* identités : un mockup par marque */
-#identites{background:var(--lilas);color:var(--encre)}
-#identites .grille{grid-template-columns:repeat(3,minmax(0,1fr))}
-.id .vig{aspect-ratio:4/3}
-.id .rang .v img{height:100%}
-.id .rang.r6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.id .rang.r6 .v{aspect-ratio:5/4}
+/* identités visuelles : un univers par lieu, la couverture faite de ses vraies pièces */
+#identites{background:var(--papier);color:var(--encre)}
+#identites .grille{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px}
+.un .vig{aspect-ratio:4/3;border:0;border-radius:18px}
+.dos.un[open] .vig{display:none}
+.un .nom b{font-weight:900;font-size:clamp(20px,2vw,28px);line-height:1.1}.un .nom small{font-size:16px}
+.un .vig.mur{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-content:center}.un .vig.mur img{height:auto;border-radius:5px;transform:none}
+.un .vig.mur:not(.large){position:relative}.un .vig.mur:not(.large){gap:12px;padding:0}.un .vig.mur img:nth-of-type(even){position:relative;top:-22px}.un .vig.mur.large img:nth-of-type(even){top:14px}
+.un .vig.mur.large{padding:0 8%;gap:2.6%}.un .vig.mur.large img{aspect-ratio:5/7;object-fit:cover;object-position:50% 0}
+.un .vig.trio{display:grid;grid-template-columns:.4fr .71fr .4fr;align-items:center;padding:0}.un .vig.trio img{height:auto}
+.un .vig.bandes{display:grid;grid-template-rows:1.12fr 1fr}.un .vig.bandes img{min-height:0;object-fit:cover}
+.fig{flex:var(--r) 1 0;min-width:0}.fig .v{width:100%;border-radius:4px}.fig small{display:block;font-size:15px;line-height:1.35;margin-top:10px}
+.un .rang{gap:clamp(12px,1.6vw,22px);margin-top:26px}
+.un .rang.plaque{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:start}.plaque .fig:first-child{grid-row:1/span 3}
+.recit{display:grid;grid-template-columns:1fr 1fr;gap:10px 34px;margin-top:26px;max-width:900px}.recit h3{margin:0 0 3px;font-size:16px}.recit p,.cred{margin:0;font-size:16px;line-height:1.45}.cred{margin-top:16px;font-size:14.5px}
+.vers{margin:34px 0 0;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}.vers a:not(.btn){font-weight:700;color:inherit}
+@media(max-width:760px){.recit{grid-template-columns:1fr}.un .rang{display:flex;flex-wrap:wrap}.un .rang .fig{flex:0 0 calc(50% - 6px)}.un .rang:has(.large) .fig{flex:var(--r) 1 0}.un .rang .fig.large.large{flex:0 0 100%}.un .rang.plaque{display:grid;grid-template-columns:minmax(0,1fr)}.plaque .fig:first-child{grid-row:auto}.un .nom b{font-size:20px}}
 /* affiches : une mosaïque par famille de couleur, le dernier carreau ouvre */
 #affiches{background:var(--bg);color:var(--fg)}
 #affiches .grille{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -220,11 +231,12 @@ section{scroll-margin-top:130px}
 .ouvre{display:grid;place-content:center;justify-items:center;gap:14px;color:var(--encre)}.af.nuit .ouvre{color:var(--papier)}
 .ouvre .plus{position:relative;right:auto;bottom:auto;width:clamp(56px,5.6vw,84px);height:clamp(56px,5.6vw,84px)}.ouvre .plus::before,.ouvre .plus::after{width:44%;height:7px}
 .ouvre em{font:700 clamp(13px,1.15vw,17px)/1.1 var(--f-body);text-align:center}
-.af[open]{--fond:var(--c)}.af.nuit[open]{color:var(--papier)}
+.af.dos.dos[open]{--fond:var(--c);color:var(--encre)}.af.nuit.dos.dos[open]{color:var(--papier)}
 /* scénographie : la nuit, dans les deux modes */
 #scenographie{background:var(--nuit);color:var(--papier)}
 #scenographie .big .w{color:var(--soleil)}
-#scenographie .grille{grid-template-columns:repeat(4,minmax(0,1fr))}
+#cartes .vig{aspect-ratio:4/5;padding:14px}#cartes .vig img{object-fit:contain}
+#scenographie .grille{grid-template-columns:repeat(4,minmax(0,1fr))}#cartes .grille{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sc .vig{aspect-ratio:3/2;border-color:transparent}.sc.gr{grid-column:span 2}.sc.gr .vig{aspect-ratio:16/9}
 .dos.sc[open]{--fond:var(--nuit-2);color:var(--papier);border-color:var(--c)}.dos.sc[open] .pm{color:var(--c)}
 .sc .rang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.sc .rang.r2,.sc .rang.r4{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -238,19 +250,23 @@ section{scroll-margin-top:130px}
 .zoom p{margin:0;line-height:1.3;min-width:0}.zoom p b{display:block;font-family:var(--f-display);font-weight:900;font-size:17px}.zoom p span{font-size:15px}
 .zoom button{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--encre);background:var(--soleil);color:var(--encre);font:900 21px/1 var(--f-body);cursor:pointer}
 .zoom .z-x{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top,0px));background:var(--rouge);color:var(--blanc);z-index:2}
-@media (max-width:1000px){#affiches .grille,#scenographie .grille{grid-template-columns:repeat(2,minmax(0,1fr))}.af,.af:nth-child(-n+2){grid-column:auto}.af:first-child{grid-column:1/-1}}
+@media (max-width:1000px){#affiches .grille,#scenographie .grille,#cartes .grille{grid-template-columns:repeat(2,minmax(0,1fr))}.af,.af:nth-child(-n+2){grid-column:auto}.af:first-child{grid-column:1/-1}}
 @media (max-width:760px){
   .g-hero{padding-block:34px 28px}.d2{display:none}.d1{top:auto;bottom:22px;right:16px;width:84px;height:84px}.g-hero p{padding-right:76px}
   .filtres{top:calc(63px + env(safe-area-inset-top,0px))}.filtres button{font-size:15px;padding:11px 15px}
-  .grille{gap:22px 14px}#identites .grille,#affiches .grille{grid-template-columns:minmax(0,1fr)}.id .nom b{font-size:17px}
+  .grille{gap:22px 14px}#identites .grille,#affiches .grille{grid-template-columns:minmax(0,1fr)}
   .sc .plus{width:40px;height:40px;right:8px;bottom:8px}.sc .plus::before,.sc .plus::after{width:18px;height:4px}
   .nom b{font-size:14px}.nom small{font-size:13.5px}
   .dos[open]{padding:16px 14px 18px}.dos[open] .nom b{font-size:17px}
-  .rang,.id .rang.r6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sc .rang,.sc .rang.r2,.sc .rang.r4{grid-template-columns:minmax(0,1fr)}
+  .rang{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sc .rang,.sc .rang.r2,.sc .rang.r4{grid-template-columns:minmax(0,1fr)}
   .diag .wrap{grid-template-columns:minmax(0,1fr)}
   .zoom .z-img{padding:74px 10px 8px}
 }
 @media (prefers-reduced-motion:reduce){.v,.v:hover{transition:none;transform:none}html{scroll-behavior:auto}}
+.tiroir>.tete{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.tiroir>.tete .nom{display:block;min-width:0}.tiroir>.tete .nom b,.tiroir>.tete .nom small{display:block}.tiroir>.tete .pm{flex:none;background:none;color:inherit;cursor:pointer;padding:0}
+.tiroir.dos.dos[open]{scroll-margin-top:150px;animation:tirer .28s ease-out}@keyframes tirer{from{opacity:0;transform:translateY(-10px)}}
+.dos.ouvert>summary .vig{outline:4px solid var(--rouge);outline-offset:4px}.dos.ouvert>summary .plus{transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.tiroir.dos.dos[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -280,6 +296,7 @@ section{scroll-margin-top:130px}
     <nav aria-label="Navigation principale">
       <a class="nav-offres" href="index.html#visages">Qui suis-je</a>
       <a class="nav-offres" href="galerie.html" aria-current="page">Mes projets</a>
+      <a class="nav-offres" href="offres.html">Tarifs</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Menu</span></button>
       <button class="mode" id="mode" type="button" aria-label="Passer en mode clair"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg></button>
       <a class="btn small" href="#contact">Me contacter</a>
@@ -297,9 +314,11 @@ section{scroll-margin-top:130px}
       <li><a href="index.html#visages"><b>Qui suis-je</b><span class="q">Moi, c’est Fanny</span></a></li>
       <li><a href="index.html#parcours"><b>Mon parcours</b><span class="q">De la scénographie aux réseaux</span></a></li>
       <li><a href="galerie.html"><b>Mes projets</b><span class="q">Identités, affiches, décors</span></a></li>
+      <li><a href="offres.html"><b>Tarifs</b><span class="q">Une base, puis un suivi si vous voulez</span></a></li>
+      <li><a href="brief-campagne.html"><b>Mes affiches</b><span class="q">Festivals, communes, associations</span></a></li>
       <li><a href="index.html#offres"><b>Ce que je fais</b><span class="q">Un problème, une solution</span></a></li>
       <li><a href="index.html#questions"><b>Vos questions</b><span class="q">Temps, image, visuels</span></a></li>
-      <li><a href="index.html#diagnostic"><b>Me contacter</b><span class="q">contact@falala.fr</span></a></li>
+      <li><a href="index.html#contact"><b>Me contacter</b><span class="q">contact@falala.fr</span></a></li>
     </ul>
   </div>
   
@@ -311,35 +330,75 @@ section{scroll-margin-top:130px}
     <svg class="deco d1" aria-hidden="true"><use href="#s-mascot"/></svg><svg class="deco d2" aria-hidden="true"><use href="#s-flower"/></svg>
     <div class="wrap">
       <h1>Mes<br><span class="blk">projets</span></h1>
-      <p>Des logos, des affiches, des décors. Pour des lieux où l’on mange, où l’on danse, et pour des commerçants qui veulent qu’on les voie. Touchez un dossier pour l’ouvrir.</p>
+      <p>Des logos, des affiches, des décors. Pour des lieux où l’on mange, où l’on danse, et pour des commerçants qui veulent qu’on les voie. Touchez un projet pour l’ouvrir.</p>
     </div>
   </section>
 
   <div class="filtres" role="group" aria-label="Choisir un type de projet">
     <div class="wrap">
-      <button type="button" data-f="tout" aria-pressed="true" style="--c:var(--rose)">Tout</button>
+      <button type="button" data-f="tout" aria-pressed="true" style="--c:var(--papier)">Tout</button>
       <button type="button" data-f="identites" aria-pressed="false" style="--c:var(--lilas)">Identités visuelles</button>
+      <button type="button" data-f="cartes" aria-pressed="false" style="--c:#A5DCC3">Cartes et menus</button>
       <button type="button" data-f="affiches" aria-pressed="false" style="--c:var(--soleil)">Affiches</button>
       <button type="button" data-f="scenographie" aria-pressed="false" style="--c:var(--rouge)">Scénographie</button>
     </div>
   </div>
 
+<!-- PROJETS debut -->
   <section class="bloc-g" id="identites">
     <div class="wrap">
-      <h2 class="big">Identités<br><span class="w">visuelles</span></h2>
-      <p class="intro">Un logo, des couleurs, et la même image partout : sur le sac, sur l’affiche, sur le téléphone.</p>
+      <h2 class="big">Identités <span class="w">visuelles</span></h2>
+      <p class="intro">Un lieu, un caractère, et tout ce qui le raconte. Touchez une image pour voir l’ensemble.</p>
       <div class="grille">
-      <details class="dos id" style="--c:#C98F52">
-        <summary><span class="vig"><img src="galerie/mk_malvern-p.webp" width="720" height="540" alt="" loading="lazy"><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>Le Malvern</b><small>Discothèque, Arzon</small></span><i class="pm" aria-hidden="true"></i></summary>
-        <div class="corps"><p class="mot">Un logo rond qui se reconnaît de loin, une collection de sweats, et un feed où chaque soirée a son affiche.</p><div class="rang r6"><button class="v " type="button" style="--r:1.333" data-g="mk_malvern" data-t="Le Malvern, sweat, profil et feed" data-s="Mise en situation"><img src="galerie/mk_malvern-p.webp" width="720" height="540" alt="Le Malvern, sweat, profil et feed, Mise en situation" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.000" data-g="mk_malvern_dance" data-t="Le Malvern, sweat Dance" data-s="Collection de la boutique"><img src="galerie/mk_malvern_dance-p.webp" width="720" height="720" alt="Le Malvern, sweat Dance, Collection de la boutique" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.000" data-g="mk_malvern_rose" data-t="Le Malvern, sweat rose" data-s="Collection de la boutique"><img src="galerie/mk_malvern_rose-p.webp" width="720" height="720" alt="Le Malvern, sweat rose, Collection de la boutique" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.000" data-g="mk_malvern_jaune" data-t="Le Malvern, sweat jaune" data-s="Collection de la boutique"><img src="galerie/mk_malvern_jaune-p.webp" width="720" height="720" alt="Le Malvern, sweat jaune, Collection de la boutique" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.500" data-g="mk_malvern_sac" data-t="Le Malvern, sac et autocollant" data-s="Mise en situation"><img src="galerie/mk_malvern_sac-p.webp" width="720" height="480" alt="Le Malvern, sac et autocollant, Mise en situation" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.500" data-g="mk_malvern_tee" data-t="Le Malvern, T-shirts" data-s="Mise en situation"><img src="galerie/mk_malvern_tee-p.webp" width="720" height="480" alt="Le Malvern, T-shirts, Mise en situation" loading=lazy decoding="async"></button></div></div>
+      <details class="dos un" id="malvern" style="--c:#0B0A0C">
+        <summary><span class="vig plein"><img src="galerie/mk_malvern-p.webp" width="720" height="540" alt=""><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>Le Malvern</b><small>Discothèque, Arzon</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">Une discothèque d’Arzon, et chaque soirée a son monde. Sur le téléphone, sur un sweat ou sur un sac, on reconnaît le Malvern.</p><div class="rang n2"><div class="fig large" style="--r:1.333"><button class="v" type="button" data-g="mk_malvern" data-t="Le fil et le sweat" data-s="Le Malvern"><img src="galerie/mk_malvern-p.webp" width="720" height="540" alt="Le fil et le sweat, Le Malvern" loading="lazy" decoding="async"></button><small>Le fil et le sweat</small></div><div class="fig" style="--r:0.707"><button class="v" type="button" data-g="m1" data-t="L’affiche des samedis" data-s="Le Malvern"><img src="galerie/m1-p.webp" width="720" height="1018" alt="L’affiche des samedis, Le Malvern" loading="lazy" decoding="async"></button><small>L’affiche des samedis</small></div></div><div class="rang n2"><div class="fig" style="--r:1.000"><button class="v" type="button" data-g="malvern-logo" data-t="Le logo" data-s="Le Malvern"><img src="galerie/malvern-logo-p.webp" width="720" height="720" alt="Le logo, Le Malvern" loading="lazy" decoding="async"></button><small>Le logo</small></div><div class="fig large" style="--r:1.500"><button class="v" type="button" data-g="mk_malvern_sac" data-t="Le sac et le badge" data-s="Le Malvern"><img src="galerie/mk_malvern_sac-p.webp" width="720" height="480" alt="Le sac et le badge, Le Malvern" loading="lazy" decoding="async"></button><small>Le sac et le badge</small></div></div>
+        <div class="recit"><div><h3>Le parti pris</h3><p>Le logo en médaillon reste le repère. Autour, chaque soirée change de couleur et de lettrage.</p></div><div><h3>Le détail</h3><p>Au dos du sweat, un interrupteur&nbsp;: «&nbsp;On a allumé la nuit&nbsp;».</p></div></div><p class="cred">Logo, affiches, réseaux et objets, montrés en maquette. Création pour nos lieux. Direction artistique&nbsp;: Fanny.</p></div>
       </details>
-      <details class="dos id" style="--c:#1B5A8C">
-        <summary><span class="vig"><img src="galerie/mk_ucaa-p.webp" width="720" height="540" alt="" loading="lazy"><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>UCAA</b><small>Commerçants et artisans d’Arzon</small></span><i class="pm" aria-hidden="true"></i></summary>
-        <div class="corps"><p class="mot">Un logo tout rond, un motif qui rappelle les vagues, et des objets à emporter partout.</p><div class="rang r3"><button class="v " type="button" style="--r:1.333" data-g="mk_ucaa" data-t="UCAA, sac, profil et feed" data-s="Mise en situation"><img src="galerie/mk_ucaa-p.webp" width="720" height="540" alt="UCAA, sac, profil et feed, Mise en situation" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.500" data-g="mk_ucaa_cles" data-t="UCAA, porte-clés" data-s="Mise en situation"><img src="galerie/mk_ucaa_cles-p.webp" width="720" height="480" alt="UCAA, porte-clés, Mise en situation" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.500" data-g="mk_ucaa_stick" data-t="UCAA, autocollants" data-s="Mise en situation"><img src="galerie/mk_ucaa_stick-p.webp" width="720" height="480" alt="UCAA, autocollants, Mise en situation" loading=lazy decoding="async"></button></div></div>
+      <details class="dos un" id="marcellin" style="--c:#FFDC0E">
+        <summary><span class="vig plein"><img src="galerie/mk_marcellin-p.webp" width="720" height="540" alt=""><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>Le Marcellin</b><small>Bar de nuit, port du Crouesty</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">Le Marcellin est le bar de nuit du port. Pour 2026, cinq créatures marines en tenue de fête portent toute la campagne, de l’affiche à la façade.</p><div class="rang n2"><div class="fig large" style="--r:1.333"><button class="v" type="button" data-g="mk_marcellin" data-t="L’affiche et le fil" data-s="Le Marcellin"><img src="galerie/mk_marcellin-p.webp" width="720" height="540" alt="L’affiche et le fil, Le Marcellin" loading="lazy" decoding="async"></button><small>L’affiche et le fil</small></div><div class="fig large" style="--r:1.333"><button class="v" type="button" data-g="mc-facade" data-t="Les cinq panneaux, mis en situation sur la façade" data-s="Le Marcellin"><img src="galerie/mc-facade-p.webp" width="1000" height="750" alt="Les cinq panneaux, mis en situation sur la façade, Le Marcellin" loading="lazy" decoding="async"></button><small>Les cinq panneaux, mis en situation sur la façade</small></div></div><div class="rang n2"><div class="fig" style="--r:1.000"><button class="v" type="button" data-g="logo-marcellin" data-t="Le logo" data-s="Le Marcellin"><img src="galerie/logo-marcellin-p.webp" width="720" height="720" alt="Le logo, Le Marcellin" loading="lazy" decoding="async"></button><small>Le logo</small></div><div class="fig large" style="--r:1.500"><button class="v" type="button" data-g="mk_marcellin_bock" data-t="Les sous-bocks" data-s="Le Marcellin"><img src="galerie/mk_marcellin_bock-p.webp" width="720" height="480" alt="Les sous-bocks, Le Marcellin" loading="lazy" decoding="async"></button><small>Les sous-bocks</small></div></div>
+        <div class="recit"><div><h3>Le parti pris</h3><p>Ses clients sont des poissons à paillettes, un requin au micro, une pieuvre en lunettes de star. Le port, version disco.</p></div><div><h3>Le détail</h3><p>Le jaune plein de la fiesta se voit de loin. Le poisson déborde sur le texte, comme quelqu’un qui arrive déjà en dansant.</p></div></div><p class="cred">Logo, affiches, réseaux, sous-bocks et façade, montrés en maquette. Création pour nos lieux. Direction artistique&nbsp;: Fanny.</p></div>
       </details>
-      <details class="dos id" style="--c:#FFDE00">
-        <summary><span class="vig"><img src="galerie/mk_marcellin-p.webp" width="720" height="540" alt="" loading="lazy"><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>Le Marcellin</b><small>Bar de nuit, port du Crouesty</small></span><i class="pm" aria-hidden="true"></i></summary>
-        <div class="corps"><p class="mot">Des lettres qui dansent et des couleurs franches, de l’affiche au dessous de verre.</p><div class="rang r3"><button class="v " type="button" style="--r:1.333" data-g="mk_marcellin" data-t="Le Marcellin, affiche, profil et feed" data-s="Mise en situation"><img src="galerie/mk_marcellin-p.webp" width="720" height="540" alt="Le Marcellin, affiche, profil et feed, Mise en situation" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.333" data-g="mk_marcellin_rue" data-t="Le Marcellin, l’affiche dans la rue" data-s="Mise en situation"><img src="galerie/mk_marcellin_rue-p.webp" width="720" height="540" alt="Le Marcellin, l’affiche dans la rue, Mise en situation" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.500" data-g="mk_marcellin_bock" data-t="Le Marcellin, dessous de verre" data-s="Mise en situation"><img src="galerie/mk_marcellin_bock-p.webp" width="720" height="480" alt="Le Marcellin, dessous de verre, Mise en situation" loading=lazy decoding="async"></button></div></div>
+      <details class="dos un" id="ucaa" style="--c:#1B5A8C">
+        <summary><span class="vig plein"><img src="galerie/mk_ucaa-p.webp" width="720" height="540" alt=""><i class="plus" aria-hidden="true"></i></span><span class="nom"><b>UCAA</b><small>Commerçants et artisans d’Arzon</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">L’union des commerçants et artisans d’Arzon&nbsp;: un logo, des affiches pour ses rendez-vous, et des objets qu’on emporte.</p><div class="rang n2"><div class="fig large" style="--r:1.333"><button class="v" type="button" data-g="mk_ucaa" data-t="Le fil et le sac" data-s="UCAA"><img src="galerie/mk_ucaa-p.webp" width="720" height="540" alt="Le fil et le sac, UCAA" loading="lazy" decoding="async"></button><small>Le fil et le sac</small></div><div class="fig" style="--r:0.800"><button class="v" type="button" data-g="u2" data-t="L’affiche du Marché Nocturne" data-s="UCAA"><img src="galerie/u2-p.webp" width="720" height="900" alt="L’affiche du Marché Nocturne, UCAA" loading="lazy" decoding="async"></button><small>L’affiche du Marché Nocturne</small></div></div><div class="rang n2"><div class="fig" style="--r:1.000"><button class="v" type="button" data-g="logo-ucaa" data-t="Le logo" data-s="UCAA"><img src="galerie/logo-ucaa-p.webp" width="720" height="720" alt="Le logo, UCAA" loading="lazy" decoding="async"></button><small>Le logo</small></div><div class="fig large" style="--r:1.500"><button class="v" type="button" data-g="mk_ucaa_cles" data-t="Les porte-clés" data-s="UCAA"><img src="galerie/mk_ucaa_cles-p.webp" width="720" height="480" alt="Les porte-clés, UCAA" loading="lazy" decoding="async"></button><small>Les porte-clés</small></div></div>
+        <div class="recit"><div><h3>Le parti pris</h3><p>Je dessine le vrai port, à quatre moments. Même ciel en dégradé, même lettrage, une couleur par rendez-vous.</p></div><div><h3>Le détail</h3><p>Les mâts et les maisons à pignon reviennent d’une affiche à l’autre. C’est eux qui disent «&nbsp;Arzon&nbsp;» avant le texte.</p></div></div><p class="cred">Logo, affiches, réseaux et objets, montrés en maquette. Direction artistique&nbsp;: Fanny, FALALA.</p></div>
+      </details>
+      </div>
+      <p class="vers"><a class="btn" href="offres.html#le-nouveau-depart">Je veux un nouveau départ</a> <a href="offres.html">Voir les tarifs</a></p>
+    </div>
+  </section>
+<!-- PROJETS fin -->
+
+  <section class="bloc-g" id="cartes">
+    <div class="wrap">
+      <h2 class="big">Cartes <span class="w">et menus</span></h2>
+      <p class="intro">Pour qu'on s'y retrouve vite, et qu'on ait envie de tout goûter.</p>
+      <div class="grille">
+      <details class="dos pj" style="--c:#F6A52C">
+        <summary><span class="vig"><img src="galerie/carte-malvern-1.webp" alt="" loading="lazy"></span><span class="nom"><b>Le Malvern</b><small>La carte du bar, juin 2026</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">Le recto, le verso et la version poteau.</p><div class="rang n3"><button class="v" type="button" style="--r:0.409" data-g="carte-malvern-1" data-t="Le recto" data-s="Le Malvern"><img src="galerie/carte-malvern-1.webp" width="654" height="1600" alt="Le recto, Le Malvern" loading="lazy" decoding="async"></button><button class="v" type="button" style="--r:0.409" data-g="carte-malvern-2" data-t="Le verso" data-s="Le Malvern"><img src="galerie/carte-malvern-2.webp" width="654" height="1600" alt="Le verso, Le Malvern" loading="lazy" decoding="async"></button><button class="v" type="button" style="--r:0.262" data-g="carte-malvern-3" data-t="La carte du poteau" data-s="Le Malvern"><img src="galerie/carte-malvern-3.webp" width="419" height="1600" alt="La carte du poteau, Le Malvern" loading="lazy" decoding="async"></button></div></div>
+      </details>
+      <details class="dos pj" style="--c:#D7362C">
+        <summary><span class="vig"><img src="galerie/carte-marcellin-2.webp" alt="" loading="lazy"></span><span class="nom"><b>Le Marcellin</b><small>Les cocktails de l’été 2026</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">La carte des cocktails, signatures et mocktails.</p><div class="rang n2"><button class="v" type="button" style="--r:0.361" data-g="carte-marcellin-2" data-t="Le dos" data-s="Le Marcellin"><img src="galerie/carte-marcellin-2.webp" width="560" height="1551" alt="Le dos, Le Marcellin" loading="lazy" decoding="async"></button><button class="v" type="button" style="--r:0.361" data-g="carte-marcellin-1" data-t="Les cocktails" data-s="Le Marcellin"><img src="galerie/carte-marcellin-1.webp" width="560" height="1551" alt="Les cocktails, Le Marcellin" loading="lazy" decoding="async"></button></div></div>
+      </details>
+      <details class="dos pj" style="--c:#FFC21A">
+        <summary><span class="vig"><img src="galerie/carte-atlantic.webp" alt="" loading="lazy"></span><span class="nom"><b>Atlantic Beach</b><small>Un menu à feuilleter</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">La couverture et les pages intérieures.</p><div class="rang n1"><button class="v" type="button" style="--r:1.000" data-g="carte-atlantic" data-t="Le menu" data-s="Atlantic Beach"><img src="galerie/carte-atlantic.webp" width="800" height="800" alt="Le menu, Atlantic Beach" loading="lazy" decoding="async"></button></div></div>
+      </details>
+      <details class="dos pj" style="--c:#C6A4F4">
+        <summary><span class="vig"><img src="galerie/carte-maisonb.webp" alt="" loading="lazy"></span><span class="nom"><b>Maison B</b><small>La carte du bar</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">La carte, ouverte et fermée.</p><div class="rang n1"><button class="v" type="button" style="--r:1.000" data-g="carte-maisonb" data-t="La carte du bar" data-s="Maison B"><img src="galerie/carte-maisonb.webp" width="800" height="800" alt="La carte du bar, Maison B" loading="lazy" decoding="async"></button></div></div>
+      </details>
+      <details class="dos pj" style="--c:#D9A441">
+        <summary><span class="vig"><img src="galerie/carte-secret-1.webp" alt="" loading="lazy"></span><span class="nom"><b>Secret</b><small>Wine gallery, la carte</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">La couverture et les pages intérieures, en maquette.</p><div class="rang n2"><button class="v" type="button" style="--r:0.947" data-g="carte-secret-1" data-t="La couverture" data-s="Secret"><img src="galerie/carte-secret-1.webp" width="1231" height="1300" alt="La couverture, Secret" loading="lazy" decoding="async"></button><button class="v" type="button" style="--r:0.820" data-g="carte-secret-2" data-t="Les pages intérieures" data-s="Secret"><img src="galerie/carte-secret-2.webp" width="1066" height="1300" alt="Les pages intérieures, Secret" loading="lazy" decoding="async"></button></div></div>
+      </details>
+      <details class="dos pj" style="--c:#A5DCC3">
+        <summary><span class="vig"><img src="galerie/carte-ty-0.webp" alt="" loading="lazy"></span><span class="nom"><b>Ty Bowl</b><small>Port du Crouesty, 2025</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><p class="mot">Un dépliant à trois volets.</p><div class="rang n4"><button class="v" type="button" style="--r:0.473" data-g="carte-ty-0" data-t="La couverture" data-s="Ty Bowl"><img src="galerie/carte-ty-0.webp" width="620" height="1310" alt="La couverture, Ty Bowl" loading="lazy" decoding="async"></button><button class="v" type="button" style="--r:0.473" data-g="carte-ty-1" data-t="Les formules" data-s="Ty Bowl"><img src="galerie/carte-ty-1.webp" width="620" height="1310" alt="Les formules, Ty Bowl" loading="lazy" decoding="async"></button><button class="v" type="button" style="--r:0.473" data-g="carte-ty-2" data-t="Les pokés signature" data-s="Ty Bowl"><img src="galerie/carte-ty-2.webp" width="620" height="1310" alt="Les pokés signature, Ty Bowl" loading="lazy" decoding="async"></button><button class="v" type="button" style="--r:0.473" data-g="carte-ty-3" data-t="Les pokés vegan et sur mesure" data-s="Ty Bowl"><img src="galerie/carte-ty-3.webp" width="620" height="1310" alt="Les pokés vegan et sur mesure, Ty Bowl" loading="lazy" decoding="async"></button></div></div>
       </details>
       </div>
     </div>
@@ -355,8 +414,8 @@ section{scroll-margin-top:130px}
         <div class="corps"><div class="rang r6"><button class="v " type="button" style="--r:0.808" data-g="m15" data-t="Été 2026" data-s="Le Malvern"><img src="galerie/m15-p.webp" width="720" height="891" alt="Été 2026, Le Malvern" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.710" data-g="m2" data-t="Été 2025" data-s="Le Malvern"><img src="galerie/m2-p.webp" width="720" height="1014" alt="Été 2025, Le Malvern" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.800" data-g="u3" data-t="Les Défilés du Crouesty" data-s="UCAA"><img src="galerie/u3-p.webp" width="720" height="900" alt="Les Défilés du Crouesty, UCAA" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.707" data-g="b6" data-t="Les 30 ans du Marcellin" data-s="Le Marcellin"><img src="galerie/b6-p.webp" width="720" height="1019" alt="Les 30 ans du Marcellin, Le Marcellin" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.707" data-g="m9" data-t="Teen’s Party" data-s="Le Malvern"><img src="galerie/m9-p.webp" width="720" height="1019" alt="Teen’s Party, Le Malvern" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.714" data-g="m5" data-t="MAMA" data-s="Soirée au Malvern"><img src="galerie/m5-p.webp" width="720" height="1009" alt="MAMA, Soirée au Malvern" loading=lazy decoding="async"></button></div></div>
       </details>
       <details class="dos af" style="--c:#FFC21A">
-        <summary aria-label="Voir les 6 affiches : La fiesta, Les Après-midis dansants, Nouvel an 2024, Spring Braises, Les 33 ans du Malvern, La saison 2024"><span class="vig"><img src="galerie/b2-p.webp" width="720" height="1009" alt="" loading="lazy"><img src="galerie/m6-p.webp" width="720" height="1009" alt="" loading="lazy"><img src="galerie/b8-p.webp" width="720" height="1019" alt="" loading="lazy"><img src="galerie/s1-p.webp" width="619" height="1100" alt="" loading="lazy"><img src="galerie/m4-p.webp" width="720" height="1019" alt="" loading="lazy"><span class="ouvre" aria-hidden="true"><i class="plus"></i><em>6 affiches</em></span></span><span class="nom"><b>6 affiches</b><small>Touchez pour agrandir</small></span><i class="pm" aria-hidden="true"></i></summary>
-        <div class="corps"><div class="rang r6"><button class="v " type="button" style="--r:0.714" data-g="b2" data-t="La fiesta" data-s="Le Marcellin"><img src="galerie/b2-p.webp" width="720" height="1009" alt="La fiesta, Le Marcellin" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.714" data-g="m6" data-t="Les Après-midis dansants" data-s="Le Malvern"><img src="galerie/m6-p.webp" width="720" height="1009" alt="Les Après-midis dansants, Le Malvern" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.707" data-g="b8" data-t="Nouvel an 2024" data-s="Le Marcellin"><img src="galerie/b8-p.webp" width="720" height="1019" alt="Nouvel an 2024, Le Marcellin" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.563" data-g="s1" data-t="Spring Braises" data-s="Braises Sonores"><img src="galerie/s1-p.webp" width="619" height="1100" alt="Spring Braises, Braises Sonores" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.707" data-g="m4" data-t="Les 33 ans du Malvern" data-s="Le Malvern"><img src="galerie/m4-p.webp" width="720" height="1019" alt="Les 33 ans du Malvern, Le Malvern" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.800" data-g="p1" data-t="La saison 2024" data-s="Le Petit Port’Na, affiche"><img src="galerie/p1-p.webp" width="720" height="900" alt="La saison 2024, Le Petit Port’Na, affiche" loading=lazy decoding="async"></button></div></div>
+        <summary aria-label="Voir les 9 affiches : La fiesta, Les Après-midis dansants, Nouvel an 2024, Spring Braises, Les 33 ans du Malvern, La saison 2024, Les Sunsets du vendredi, La soirée d’ouverture, La journée pirates"><span class="vig"><img src="galerie/b2-p.webp" width="720" height="1009" alt="" loading="lazy"><img src="galerie/m6-p.webp" width="720" height="1009" alt="" loading="lazy"><img src="galerie/b8-p.webp" width="720" height="1019" alt="" loading="lazy"><img src="galerie/s1-p.webp" width="619" height="1100" alt="" loading="lazy"><img src="galerie/m4-p.webp" width="720" height="1019" alt="" loading="lazy"><span class="ouvre" aria-hidden="true"><i class="plus"></i><em>9 affiches</em></span></span><span class="nom"><b>9 affiches</b><small>Touchez pour agrandir</small></span><i class="pm" aria-hidden="true"></i></summary>
+        <div class="corps"><div class="rang r5"><button class="v " type="button" style="--r:0.714" data-g="b2" data-t="La fiesta" data-s="Le Marcellin"><img src="galerie/b2-p.webp" width="720" height="1009" alt="La fiesta, Le Marcellin" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.714" data-g="m6" data-t="Les Après-midis dansants" data-s="Le Malvern"><img src="galerie/m6-p.webp" width="720" height="1009" alt="Les Après-midis dansants, Le Malvern" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.707" data-g="b8" data-t="Nouvel an 2024" data-s="Le Marcellin"><img src="galerie/b8-p.webp" width="720" height="1019" alt="Nouvel an 2024, Le Marcellin" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.563" data-g="s1" data-t="Spring Braises" data-s="Braises Sonores"><img src="galerie/s1-p.webp" width="619" height="1100" alt="Spring Braises, Braises Sonores" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.707" data-g="m4" data-t="Les 33 ans du Malvern" data-s="Le Malvern"><img src="galerie/m4-p.webp" width="720" height="1019" alt="Les 33 ans du Malvern, Le Malvern" loading=lazy decoding="async"></button></div><div class="rang r4"><button class="v " type="button" style="--r:0.800" data-g="p1" data-t="La saison 2024" data-s="Le Petit Port’Na, affiche"><img src="galerie/p1-p.webp" width="720" height="900" alt="La saison 2024, Le Petit Port’Na, affiche" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:0.562" data-g="pn-sunsets" data-t="Les Sunsets du vendredi" data-s="Le Petit Port’Na"><img src="galerie/pn-sunsets-p.webp" width="506" height="900" alt="Les Sunsets du vendredi, Le Petit Port’Na" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.000" data-g="pn-ouverture" data-t="La soirée d’ouverture" data-s="Le Petit Port’Na"><img src="galerie/pn-ouverture-p.webp" width="720" height="720" alt="La soirée d’ouverture, Le Petit Port’Na" loading=lazy decoding="async"></button><button class="v " type="button" style="--r:1.000" data-g="pn-journee" data-t="La journée pirates" data-s="Le Petit Port’Na"><img src="galerie/pn-journee-p.webp" width="720" height="720" alt="La journée pirates, Le Petit Port’Na" loading=lazy decoding="async"></button></div></div>
       </details>
       <details class="dos af" style="--c:#8FC9E8">
         <summary aria-label="Voir les 5 affiches : Les Lundis du Crouesty, Fun Park, Les Jours Fous, Faites la fête, Unity, édition hiver"><span class="vig"><img src="galerie/u5-p.webp" width="720" height="1018" alt="" loading="lazy"><img src="galerie/m8-p.webp" width="720" height="1008" alt="" loading="lazy"><img src="galerie/u4-p.webp" width="619" height="1100" alt="" loading="lazy"><img src="galerie/b3-p.webp" width="720" height="967" alt="" loading="lazy"><img src="galerie/m14-p.webp" width="720" height="900" alt="" loading="lazy"><span class="ouvre" aria-hidden="true"><i class="plus"></i><em>5 affiches</em></span></span><span class="nom"><b>5 affiches</b><small>Touchez pour agrandir</small></span><i class="pm" aria-hidden="true"></i></summary>
@@ -441,7 +500,7 @@ section{scroll-margin-top:130px}
     </div>
     <div style="display:grid;gap:6px;text-align:right">
       <p>Fanny, graphiste à Arzon (Morbihan)</p>
-      <p class="liens"><a href="offres.html">Offres et prix</a> · <a href="diagnostic.html">Diagnostic gratuit</a></p>
+      <p class="liens"><a href="offres.html">Tarifs</a> · <a href="diagnostic.html">Diagnostic gratuit</a></p>
       <p class="note liens">© 2026 FALALA · <a href="cgv.html">Conditions générales de vente</a></p>
     </div>
   </div>
@@ -472,22 +531,53 @@ section{scroll-margin-top:130px}
   $$('a', m).forEach(a => a.addEventListener('click', ferme));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('open')) { ferme(); b.focus(); } });
 
-  /* un seul dossier ouvert par rubrique */
-  const doss = $$('.dos');
-  doss.forEach(d => d.firstElementChild.addEventListener('click', e => {
-    e.preventDefault(); const ouvre = !d.open;
-    $$('.dos[open]', d.parentElement).forEach(o => o.open = false);
-    d.open = ouvre; d.scrollIntoView({block: ouvre ? 'start' : 'nearest', behavior: 'instant'});
-  }));
+  /* le projet s'ouvre sous sa rangée : la vignette reste à sa place */
+  const doss = $$('.dos'); let tiroir = null, actif = null;
+  const finRangee = d => { let fin = d; for (let n = d.nextElementSibling; n; n = n.nextElementSibling) { if (n === tiroir) continue; if (Math.abs(n.offsetTop - d.offsetTop) > 4) break; fin = n; } return fin; };
+  const range = () => {
+    if (!tiroir) return;
+    const g = actif.parentElement; tiroir.style.display = 'none';
+    const fin = finRangee(actif); tiroir.style.display = '';
+    if (fin.nextElementSibling !== tiroir) g.insertBefore(tiroir, fin.nextElementSibling);
+  };
+  const referme = () => {
+    if (!tiroir) return;
+    actif.appendChild($('.corps', tiroir)); actif.classList.remove('ouvert');
+    actif.firstElementChild.setAttribute('aria-expanded', 'false');
+    tiroir.remove(); tiroir = actif = null;
+  };
+  const ouvre = d => {
+    referme(); actif = d; d.classList.add('ouvert'); d.firstElementChild.setAttribute('aria-expanded', 'true');
+    tiroir = document.createElement('div'); tiroir.className = d.className.replace(' ouvert', '') + ' tiroir';
+    tiroir.setAttribute('open', ''); tiroir.setAttribute('style', d.getAttribute('style') || '');
+    const tete = document.createElement('div'); tete.className = 'tete';
+    tete.innerHTML = '<span class="nom">' + $('.nom', d.firstElementChild).innerHTML + '</span><button type="button" class="pm" aria-label="Refermer"></button>';
+    $('button', tete).addEventListener('click', () => { const s = d.firstElementChild; referme(); s.focus({preventScroll: true}); if (s.getBoundingClientRect().top < 140) s.scrollIntoView({block: 'center'}); });
+    tiroir.append(tete, $('.corps', d)); d.parentElement.appendChild(tiroir); range();
+  };
+  doss.forEach(d => { d.firstElementChild.setAttribute('aria-expanded', 'false'); d.firstElementChild.addEventListener('click', e => {
+    e.preventDefault(); const s = d.firstElementChild, avant = s.getBoundingClientRect().top;
+    if (actif === d) referme(); else ouvre(d);
+    scrollBy({top: s.getBoundingClientRect().top - avant, behavior: 'instant'});
+    if (tiroir && tiroir.getBoundingClientRect().top > innerHeight - 170) {
+      const marge = $('header.top').offsetHeight + $('.filtres').offsetHeight + 12;
+      scrollBy({top: Math.max(0, Math.min(s.getBoundingClientRect().top - marge, tiroir.getBoundingClientRect().top - innerHeight * .55)), behavior: 'smooth'});
+    }
+  }); });
+  addEventListener('resize', range);
 
   /* filtres */
   const secs = $$('.bloc-g'), fs = $$('.filtres button');
   const filtre = (f, bouge) => {
-    fs.forEach(x => x.setAttribute('aria-pressed', x.dataset.f === f));
+    referme(); fs.forEach(x => x.setAttribute('aria-pressed', x.dataset.f === f));
     secs.forEach(s => s.hidden = f !== 'tout' && s.id !== f);
     if (bouge) { const y = $('.g-hero').getBoundingClientRect().bottom + scrollY - $('header.top').offsetHeight; if (scrollY > y) scrollTo({top: y, behavior: 'instant'}); }
   };
   fs.forEach(x => x.addEventListener('click', () => { filtre(x.dataset.f, true); x.scrollIntoView({inline: 'center', block: 'nearest'}); }));
+
+  /* lien direct vers un projet */
+  const cible = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.matches('.dos')) { ouvre(d); d.scrollIntoView({block: 'start'}); } };
+  addEventListener('hashchange', cible); cible();
 
   /* agrandir */
   const z = $('#zoom'), zi = $('.z-img img', z); let liste = [], i = 0;

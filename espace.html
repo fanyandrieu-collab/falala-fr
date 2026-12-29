@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#12201A">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Unbounded:wght@700;900&display=swap">
@@ -244,7 +244,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
 
 <div class="haut">
   <div class="large barre-haut">
-    <a class="logo" href="/" aria-label="FALALA, accueil"><b>FA</b>LALA<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#etoile"/></svg></a>
+    <a class="logo" href="index.html" aria-label="FALALA, accueil"><b>FA</b>LALA<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#etoile"/></svg></a>
     <span class="prive">🔒 Espace privé</span>
   </div>
   <div class="large affiche" id="affiche" hidden>
@@ -286,7 +286,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
   <section class="carte afaire plein" id="afaire" hidden>
     <h2><span class="pastille">✍️</span>À vous de jouer</h2>
     <p>Il me manque vos infos pour démarrer : votre logo, vos photos, vos horaires… Comptez 10 minutes, tout ce que je sais déjà est pré-rempli.</p>
-    <a class="btn clair" id="vers-form" href="/demarrage">Je remplis mon formulaire</a>
+    <a class="btn clair" id="vers-form" href="demarrage.html">Je remplis mon formulaire</a>
   </section>
 
   <section class="carte valider plein" id="valider" hidden aria-labelledby="t-valider">
@@ -427,7 +427,7 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
       etapes:e('Recevoir vos accès Google et vos photos|✅ Livré|14/12~Nettoyer votre fiche Google|🟡 En cours|15/12~Ajouter 10 belles photos|🔴 À faire|16/12~Vous livrer l\'avant/après|🔴 À faire|16/12'),
       rdv:e('le 17/12 à 10h30'), valider:e("Arrivage de mandarines ce matin, sur le comptoir dès 9 h. Venez les goûter !"), urgents:e('0/1'), posts:e('Nos horaires des fêtes|Programmé|18/12|Google, Instagram||' + encodeURIComponent("Pendant les fêtes, le primeur est ouvert du lundi au samedi, 8 h - 19 h, et le dimanche matin. Passez nous voir !") + '~Arrivage de mandarines|À valider|20/12|Instagram||' + encodeURIComponent("Arrivage de mandarines ce matin, sur le comptoir dès 9 h. Venez les goûter !") + '~Les clémentines sont arrivées|Posté|13/12|Instagram, Facebook||' + encodeURIComponent('Les premières clémentines de la saison sont là. Sucrées, juteuses, locales !')),
       google:e('https://maps.app.goo.gl/exemple'), instagram:e('https://instagram.com/primeurduport'), facebook:e('https://facebook.com/primeurduport'), site:'', drive:e('https://drive.google.com/drive/folders/exemple')};
-    if (c === 'ESSAI2026') return {ok:true, deja:'0', nom:'Camille', commerce:e('Le Primeur du Port'), ville:'Arzon', forfait:e('La Saison FAbuleuse')};
+    if (c === 'ESSAI2026') return {ok:true, deja:'0', nom:'Camille', commerce:e('Le Primeur du Port'), ville:'Arzon', forfait:e('On fait vivre votre commerce')};
     return {ok:false};
   }
 
@@ -467,7 +467,13 @@ footer button{background:none;border:0;font:inherit;color:inherit;text-decoratio
 
     // Forfait : le nom interne est traduit en nom d'offre
     var fo = dec(r.forfait), F = ['Votre accompagnement FALALA', '', 'Je m’occupe de votre visibilité, vous vous occupez de vos clients.'];
-    if (/coup de propre|pack google/i.test(fo)) F = ['Le Coup de propre', 'On me voit', 'Votre fiche Google, votre Instagram et votre Facebook remis au propre.'];
+    // Offres du 28/12/2026. Les anciennes restent dessous, pour les clients qui les ont signées.
+    if (/mise en valeur/i.test(fo)) F = ['La Mise en valeur', 'On me reconnaît', 'Votre logo gardé, et tout le reste remis en harmonie.'];
+    else if (/on garde le contact/i.test(fo)) F = ['On garde le contact', '4 publications par mois', 'Vos pages restent vivantes, une seule validation pour le mois.'];
+    else if (/fait vivre votre commerce/i.test(fo)) F = ['On fait vivre votre commerce', '8 publications par mois', 'Vos temps forts sont préparés et annoncés à l’heure.'];
+    else if (/prend les devants/i.test(fo)) F = ['On prend les devants', '8 publications, plus 2 selon l’actualité', 'Votre année est préparée, vos avis suivis, une idée commerciale chaque mois.'];
+    else if (/nouveau d[ée]part/i.test(fo) && /2026-12-28|identit[ée]/i.test(fo)) F = ['Le Nouveau Départ', 'Une identité dessinée pour vous', 'Votre logo, votre charte et vos modèles, prêts à être lancés.'];
+    else if (/coup de propre|pack google/i.test(fo)) F = ['Le Coup de propre', 'On me voit', 'Votre fiche Google, votre Instagram et votre Facebook remis au propre.'];
     else if (/saison|plan fabuleux|mise [àa] neuf|suivi/i.test(fo)) F = ['La Saison FAbuleuse', 'On me reconnaît', 'Votre image mise au carré, puis vos publications chaque mois.'];
     else if (/nouveau d[ée]part|pack de marque|forfait complet/i.test(fo)) F = ['Le Nouveau Départ', 'On me choisit', 'Votre marque et votre site refaits à neuf, puis vos publications chaque mois.'];
     var ct = dec(r.contrat); $('forfait-contrat').textContent = ct ? 'Contrat signé : ' + ct : ''; $('forfait-contrat').hidden = !ct;
