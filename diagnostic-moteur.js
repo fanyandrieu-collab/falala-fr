@@ -68,6 +68,7 @@
 
   function profilDe(r) { return ACTION[r.profil] ? r.profil : 'autre'; }
   function cree(r) { return r.objectif === 'lancer' && r.lancement === 'creation'; }
+  function demandeDirecte(r) { return ['campagne', 'carte', 'dossier', 'outil'].indexOf(r.objectif) > -1; }
   function horsGrille(r) { return orientationDe(r) !== 'local'; }
   var NSP = { code: 'nsp', texte: 'Je ne sais pas' };
 
@@ -80,6 +81,8 @@
         { code: 'temps_forts', texte: 'Annoncer mes temps forts à temps' },
         { code: 'deleguer', texte: 'Ne plus m’en occuper moi-même' },
         { code: 'campagne', texte: 'Une affiche ou un visuel de campagne' },
+        { code: 'carte', texte: 'Une carte ou un menu' },
+        { code: 'dossier', texte: 'Un gros dossier à mettre en page' },
         { code: 'outil', texte: 'Un outil ou un site' },
         { code: 'autre', texte: 'Autre chose, ou je ne sais pas encore' }]; } },
 
@@ -89,7 +92,7 @@
         { code: 'site', texte: 'Un site internet simple' },
         { code: 'autre', texte: 'Autre chose' }]; } },
 
-    { id: 'profil', si: function (r) { return r.objectif !== 'campagne' && r.objectif !== 'outil'; },
+    { id: 'profil', si: function (r) { return !demandeDirecte(r); },
       titre: function () { return 'Vous êtes plutôt…'; },
       options: function () { return [
         { code: 'commerce', texte: 'Un commerce avec une vitrine', aide: 'Boulangerie, primeur, boutique' },
@@ -101,7 +104,7 @@
         { code: 'entreprise_com', texte: 'Une entreprise avec son service communication' },
         { code: 'autre', texte: 'Autre' }]; } },
 
-    { id: 'dejaClient', si: function (r) { return r.objectif !== 'campagne' && r.objectif !== 'outil' && r.profil !== 'collectivite' && r.profil !== 'entreprise_com'; },
+    { id: 'dejaClient', si: function (r) { return !demandeDirecte(r) && r.profil !== 'collectivite' && r.profil !== 'entreprise_com'; },
       titre: function () { return 'Travaillez-vous déjà avec FALALA ?'; },
       options: function () { return [{ code: 'non', texte: 'Non, pas encore' }, { code: 'oui', texte: 'Oui, je suis déjà client' }]; } },
 
@@ -241,11 +244,26 @@
     if (r.dejaClient === 'oui') return 'deja_client';
     if (r.objectif === 'campagne' || r.profil === 'collectivite') return 'campagne';
     if (r.profil === 'entreprise_com') return 'direction_com';
+    if (r.objectif === 'carte' || r.objectif === 'dossier') return r.objectif;
     if (r.objectif === 'outil') return 'outil';
     return 'local';
   }
 
   var HORS_GRILLE = {
+    carte: {
+      titre: 'Vous voulez une carte ou un menu',
+      raison: 'Une carte se chiffre à part, sur devis. Le bilan local ne s’applique pas.',
+      marche: 'Votre demande est claire.',
+      priorite: { titre: 'Rassembler vos plats et vos prix', geste: 'Notez vos plats, vos prix, le format souhaité et photographiez votre carte actuelle.' },
+      geste: { type: 'devis', cible: 'demande.html?b=carte-ou-menu', texte: 'Demandez un devis pour votre carte.', bouton: 'Demander un devis' }
+    },
+    dossier: {
+      titre: 'Vous avez un dossier à mettre en page',
+      raison: 'Un dossier se chiffre à part, sur devis. Le bilan local ne s’applique pas.',
+      marche: 'La matière est là. Il reste à la rendre lisible.',
+      priorite: { titre: 'Rassembler vos textes et vos photos', geste: 'Mettez tout dans un même dossier, même en vrac, et notez la date de remise.' },
+      geste: { type: 'devis', cible: 'demande.html?b=dossier', texte: 'Demandez un devis pour votre dossier.', bouton: 'Demander un devis' }
+    },
     campagne: {
       titre: 'Votre demande relève d’une campagne',
       raison: 'Une affiche, un festival ou la communication d’une commune se chiffrent sur devis, à partir d’un brief. Le bilan local ne s’applique pas.',
@@ -533,7 +551,7 @@
     if (dim === 'preuves') {
       var geste = r.photos === 'vrac' ? 'Choisissez dix photos dans votre téléphone et mettez-les dans un album à part. Vérifiez que vous avez le droit de les montrer.'
         : a(['peu', 'non'], r.photos) || inconnu(r.photos) ? (p === 'artisan' ? 'Photographiez votre prochain chantier, avant et après, du même endroit.'
-          : p === 'restaurant' ? 'Photographiez la salle et deux plats à la lumière du jour.'
+          : p === 'restaurant' ? 'Photographiez la salle et deux plats à la lumière du jour. Si vos plats ne donnent pas faim en photo, je peux créer une photo de shooting à partir de la vôtre (en option, sur devis).'
           : p === 'commerce' ? 'Photographiez votre vitrine et trois produits à la lumière du jour.'
           : 'Prenez trois photos de votre travail cette semaine, à la lumière du jour.')
         : 'Demandez un avis à trois clients contents cette semaine. De vive voix, tout simplement.';
